@@ -1,0 +1,39 @@
+GUERRA DE JATO - SITE INSTALAVEL (PWA)
+=====================================
+Esse pacote e o jogo em site proprio. Instalando por ele, o atalho e do JOGO
+(icone do jato laranja), nao pede conta de outro app. Quando sair versao
+nova e o site for atualizado, o app instalado atualiza sozinho ao abrir
+(precisa de internet pra pegar a versao nova).
+
+SUBIR NO RENDER PELO CELULAR (um passo de cada vez, manda print se travar)
+---------------------------------------------------------------------------
+1. Entra em github.com no Chrome, logado na tua conta.
+2. Toca em + (canto de cima) > New repository. Nome: guerra-de-jato-site.
+   Deixa Public e toca em Create repository.
+3. Na pagina do repositorio novo, toca em "uploading an existing file".
+4. Escolhe os arquivos DESTA pasta (index.html, manifest.webmanifest,
+   sw.js, icon-192.png, icon-512.png, render.yaml) e toca em Commit changes.
+   (Se o Chrome nao deixar escolher varios, manda print que a gente resolve.)
+5. Entra em render.com, logado. Toca em New + > Static Site.
+6. Conecta o repositorio guerra-de-jato-site.
+7. Name: guerra-de-jato | Publish Directory: . (so um ponto)
+   Build Command: deixa vazio. Toca em Create Static Site.
+8. Espera ficar "Live". O Render te da o link, tipo
+   https://guerra-de-jato.onrender.com - esse e o link do jogo.
+
+INSTALAR NO CELULAR
+-------------------
+1. Abre o link do Render no Chrome.
+2. Toca nos tres pontinhos > Instalar app (ou Adicionar a tela inicial).
+3. Pronto: abre tela cheia deitado, igual aplicativo, sem barra do Chrome.
+
+ALTERNATIVA: GITHUB PAGES
+-------------------------
+No repositorio: Settings > Pages > Branch: main, pasta / (root) > Save.
+O link fica https://TEU-USUARIO.github.io/guerra-de-jato-site/
+Instala do mesmo jeito pelo Chrome.
+
+ATUALIZAR DEPOIS
+----------------
+Troca o index.html no repositorio (upload de novo por cima) e o Render
+publica sozinho. No celular e so fechar e abrir o app instalado.
