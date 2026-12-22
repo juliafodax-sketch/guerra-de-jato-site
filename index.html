@@ -11,8 +11,7 @@
 <meta name="application-name" content="Guerra de Jato">
 <meta name="description" content="Guerra de Jato">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <title>Guerra de Jato</title>
 <style>
 :root{color-scheme:dark;--vw:1vw;--vh:1vh;--vmin:1vmin;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--navy:#0a183a;--gold:#ffc837;--mut:#c8e4ff;--line:rgba(140,200,255,.75);--green:#19a855}
@@ -523,15 +522,15 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
 <section class="screen" id="scrLobby">
   <div class="topbar lobbyTop">
     <div class="profile" id="profileChip"></div>
-    <div class="lobbyLogo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.6l2.1 7.2 7.3 5.7v2.1l-7-1.7v4.3l2.2 2.1v1.9L12 21.9l-4.6 1.3v-1.9l2.2-2.1v-4.3l-7 1.7v-2.1l7.3-5.7z"/></svg><span>GUERRA DE JATO</span></div>
     <div class="currency" data-currency></div>
   </div>
+  <div id="offlineBar" class="hidden">Sem internet · joga contra bots neste aparelho. Amigos e salas voltam com a conexão.</div>
   <div id="dragZone" title="Arrasta pra girar o jato"></div>
 
   <div id="lobbyLeft">
     <div class="modeSel" role="tablist" aria-label="Modo de jogo">
       <button class="modeBtn" data-kind="sala" type="button">
-        <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zm3 3v3h3V8zm7 0v3h3V8zm-7 7v3h3v-3zm7 0v3h3v-3z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M12 2.6a8.4 8.4 0 0 1 6 2.5l-1.7 1.7A6 6 0 0 0 12 5a6 6 0 0 0-4.3 1.8L6 5.1a8.4 8.4 0 0 1 6-2.5zm0 4.3a4 4 0 0 1 2.8 1.2L12 11 9.2 8.1A4 4 0 0 1 12 6.9zM7.4 13.6a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2zm9 .3a2.7 2.7 0 1 1 1.5-5 2.7 2.7 0 0 1-1.5 5zM2.2 21.4c.4-2.8 2.6-4.3 5.2-4.3s4.8 1.5 5.2 4.3zm12-.2c-.2-1.7-1-3-2.3-3.8 2.3-.3 4.5 1.1 4.9 3.8z"/></svg>
         <span>Sala livre</span></button>
       <button class="modeBtn" data-kind="historia" type="button">
         <svg viewBox="0 0 24 24"><path d="M12 2l2.4 5.3 5.6.7-4.1 3.9 1.1 5.6L12 14.8 7 17.5l1.1-5.6L4 8l5.6-.7zM5 20.5h14V22H5z"/></svg>
@@ -544,6 +543,11 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
       <span class="playMain"><svg viewBox="0 0 24 24"><path d="M6 3l16 9-16 9z"/></svg>JOGAR</span>
       <small id="salaMode">1V1 · Deserto (dia)</small></button>
     <div class="salaDetail" id="salaDetail">3 bots · Normal</div>
+    <button class="dailyCard" id="dailyCard" type="button">
+      <span class="dailyTop"><span class="dailyTitle">Missão do dia</span><span class="dailyProg" id="dailyProg">0/3</span></span>
+      <span class="dailyBar"><i id="dailyFill"></i></span>
+      <span class="dailySub" id="dailySub">Jogar 3 partidas hoje · +300 ouro</span>
+    </button>
   </div>
 
   <nav id="iconRail" aria-label="Menu">
@@ -555,24 +559,27 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
       <span>Eventos</span><span class="dotBadge" id="eventDot"></span></button>
     <button class="railBtn rel" id="btnMissions" type="button" title="Missões">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.2a6.8 6.8 0 1 1 0 13.6 6.8 6.8 0 0 1 0-13.6zm0 3.4a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg>
-      <span>Missões</span><span class="badge hidden" id="missionBadge">0</span></button>
+      <span>Missões</span><span class="railBar"><i id="missionFill"></i></span><span class="badge hidden" id="missionBadge">0</span></button>
     <button class="railBtn" id="btnConfig" type="button" title="Configurações">
       <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-1.7-1L14.9 3H9.1L8.7 6a7.7 7.7 0 0 0-1.7 1l-2.4-1-2 3.4L4.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 1.7 1l.4 3h5.8l.4-3a7.7 7.7 0 0 0 1.7-1l2.4 1 2-3.4zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
       <span>Ajustes</span></button>
-    <button class="railBtn danger" id="btnLogout" type="button" title="Sair da conta">
-      <svg viewBox="0 0 24 24"><path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5v-2H5V5h5zm7.6 5.4L16.2 7l5 5-5 5-1.4-1.4L18.2 12H9v-2h9.2z"/></svg>
-      <span>Sair</span></button>
   </nav>
+  <div id="friendPop" class="hidden" aria-label="Convites de amigos"></div>
 
   <button class="skinArrow" id="skinL" type="button" aria-label="Avião anterior">‹</button>
   <button class="skinArrow" id="skinR" type="button" aria-label="Próximo avião">›</button>
 
-  <div class="plate lobbyPlate">
-    <div class="plateTop"><span id="plateName">Cinza Furtivo</span><span class="plateClass" id="plateClass">Caçador</span><span class="plateCount" id="skinVal">1/1</span></div>
+  <div class="plate lobbyPlate" id="lobbyPlate">
+    <div class="plateTop"><span id="plateName">Cinza Furtivo</span><span class="plateRarity r0" id="plateRarity">Comum</span><span class="plateLock hidden" id="plateLock"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg></span></div>
+    <div class="plateClass" id="plateClass">Caçador</div>
     <div class="statBars">
-      <div class="stat"><span>Vida</span><i><b id="statHp"></b></i></div>
-      <div class="stat"><span>Velocidade</span><i><b id="statSp"></b></i></div>
-      <div class="stat"><span>Dano</span><i><b id="statDmg"></b></i></div>
+      <div class="stat"><span>Vida <b id="statHpNum">50</b></span><i><b id="statHp"></b></i></div>
+      <div class="stat"><span>Velocidade <b id="statSpNum">55</b></span><i><b id="statSp"></b></i></div>
+      <div class="stat"><span>Dano <b id="statDmgNum">55</b></span><i><b id="statDmg"></b></i></div>
+    </div>
+    <div class="plateFoot">
+      <span class="plateDots" id="plateDots"></span>
+      <button class="plateAction equipped" id="plateAction" type="button">Equipado ✓</button>
     </div>
   </div>
 
@@ -584,7 +591,16 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
     <button class="dockBtn" id="btnCofre" type="button">
       <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></svg><span>Cofre</span></button>
   </div>
-  <div class="lobbyVer">v53</div>
+  <div class="lobbyVer">v54</div>
+
+  <div id="dailyPop" class="hidden">
+    <div class="dailyPopCard">
+      <div class="dailyPopIco"><span class="coin"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 7.6L23 9.3l-6.2 5.2 2 7.9L12 17.8 5.2 22.4l2-7.9L1 9.3l8.1-.7z"/></svg></span></div>
+      <h3>Recompensa do dia</h3>
+      <p id="dailyPopTxt">+250 ouro por entrar hoje</p>
+      <button class="btn green" id="btnDailyClaim" type="button">RESGATAR</button>
+    </div>
+  </div>
 
   <div id="lobbySheet" class="hidden" aria-label="Painel do menu">
     <div class="sheetCard">
@@ -622,7 +638,13 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
             <button class="btn blue" id="btnAssist" type="button">Mira LEVE</button>
           </div>
           <button class="btn blue sheetWide" id="btnSoundLobby" type="button">Som: LIGADO</button>
-          <div class="sheetNote">Guerra de Jato · v53</div>
+          <div class="secLbl">TELA</div>
+          <div class="row2">
+            <button class="btn blue" id="btnCfgFull" type="button">Tela cheia</button>
+            <button class="btn blue" id="btnCfgRotate" type="button">Virar tela</button>
+          </div>
+          <button class="btn red sheetWide" id="btnCfgLogout" type="button">Sair da conta</button>
+          <div class="sheetNote">Guerra de Jato · v54</div>
         </div>
         <div class="sheetPane hidden" id="paneCofre">
           <div class="listCol" id="cofreList"></div>
@@ -646,7 +668,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
   <div class="gridScr" id="roomGrid">
     <div class="panel scrollY"><h3>MODO DE JOGO</h3>
       <div class="listCol" id="roomModes"></div>
-      <div class="teamLbl">SALA DE TIMES - RESPAWN - 10 PONTOS</div>
+      <div class="teamLbl">SALA DE TIMES · RESPAWN · 10 PONTOS</div>
       <div class="teamRow" id="roomTeams"></div>
     </div>
     <div class="panel scrollY"><h3>MAPA</h3><div id="roomMaps"></div></div>
@@ -686,7 +708,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
         </div>
       </div>
       <button class="btn orange pulse" id="btnStart" type="button">INICIAR PARTIDA
-        <small id="startSub">TREINO VS BOTS - Deserto (dia)</small></button>
+        <small id="startSub">TREINO VS BOTS · Deserto (dia)</small></button>
     </div>
   </div>
 </section>
@@ -717,7 +739,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
   <div class="gridScr" id="garageGrid" style="pointer-events:none">
     <div class="panel scrollY" style="pointer-events:auto"><h3>MEUS AVIÕES</h3><div class="listCol" id="garageSkins"></div></div>
     <div></div>
-    <div class="panel scrollY" style="pointer-events:auto"><h3>OFICINA - MELHORIAS</h3>
+    <div class="panel scrollY" style="pointer-events:auto"><h3>OFICINA · MELHORIAS</h3>
       <div class="ptsHead"><span id="ptsHead">Pontos de oficina: 0</span><small>cada partida dá +2 pontos</small></div>
       <div class="listCol" id="upList"></div>
       <button class="btn purple" id="btnCustomGarage" type="button" style="width:100%;margin-top:11px;padding:13px">
@@ -778,7 +800,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
   <div class="topbar"><div></div><div class="currency" data-currency></div></div>
   <div class="panel centerCard"><h3>FIM DE PARTIDA</h3>
     <div class="resCause" id="resCause">TREINO VS BOTS</div>
-    <div class="resMode" id="resMode">TREINO VS BOTS - Deserto (dia)</div>
+    <div class="resMode" id="resMode">TREINO VS BOTS · Deserto (dia)</div>
     <div id="resRows"></div>
     <div class="resBtns">
       <button class="btn orange" id="btnAgain" type="button">JOGAR DE NOVO</button>
@@ -1108,6 +1130,246 @@ body:not(.forcedLandscape) .xpBar{width:58px}}
 #scrLobby.on .lobbyTop,#scrLobby.on #lobbyLeft,#scrLobby.on #iconRail,
 #scrLobby.on .lobbyPlate,#scrLobby.on #bottomBar,#scrLobby.on .skinArrow{animation:none}}
 
+/* ===== menu v3: textos maiores, placa maior, ícones pequenos no topo ===== */
+/* tela cheia / virar / instalar: ícone pequeno no topo, só quando precisa */
+#screenBtns{top:calc(8px + var(--sat));bottom:auto;gap:7px}
+#btnRotate,#btnFull,#btnInstall{width:41px;height:41px;padding:0;border-radius:13px;justify-content:center;
+background:rgba(10,24,52,.74);border:1.5px solid rgba(140,200,255,.55);
+box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+#btnRotate span,#btnFull span,#btnInstall span{display:none}
+#btnRotate svg,#btnFull svg,#btnInstall svg{width:20px;height:20px;fill:#d7ecff}
+body.forcedLandscape #btnRotate{background:rgba(14,80,44,.8);border-color:rgba(120,255,180,.6)}
+body.isFs #btnFull{background:rgba(14,80,44,.8);border-color:rgba(120,255,180,.6)}
+body.match #screenBtns{display:none}
+/* no login os ícones vão pro canto, pra não cobrir o logo */
+body[data-screen="scrLogin"] #screenBtns,body[data-screen="scrLoading"] #screenBtns{
+left:auto;right:calc(10px + var(--sar));transform:none}
+body.immersive #btnFull{min-height:0;padding:0}
+@media (max-width:560px){#btnRotate,#btnFull,#btnInstall{width:41px;height:41px;padding:0}
+#btnRotate svg,#btnFull svg,#btnInstall svg{width:20px;height:20px}}
+/* perfil com XP 0/100 e status de conexão discreto */
+#scrLobby .profile .nm{font-size:18px;display:flex;align-items:center;gap:7px}
+#scrLobby .profile .lvl{font-size:12.5px;gap:8px}
+.xpBar{width:96px;height:7px}
+.xpNum{color:#b9d6f2;font-size:11.5px}
+.connDot{width:10px;height:10px;border-radius:50%;flex:none;background:#8fb0d4;
+box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.connDot.on{background:#35e065;box-shadow:0 0 8px rgba(53,224,101,.9)}
+.connDot.wait{background:#ffb020;box-shadow:0 0 8px rgba(255,176,32,.9);animation:connPulse 1s ease-in-out infinite}
+.connDot.down{background:#ffb020;box-shadow:0 0 8px rgba(255,176,32,.7)}
+.connDot.off{background:#ff5040;box-shadow:0 0 8px rgba(255,80,64,.85)}
+@keyframes connPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.35)}}
+.connTxt{color:#9fc3e8;font-size:11px;font-weight:800;letter-spacing:.02em}
+#offlineBar{position:absolute;left:50%;transform:translateX(-50%);z-index:6;
+top:calc(70px + var(--sat));max-width:calc(92*var(--vw));text-align:center;
+background:rgba(70,26,6,.92);border:1.5px solid rgba(255,170,70,.8);color:#ffe1b8;
+font-weight:800;font-size:13px;border-radius:12px;padding:8px 16px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+/* moedas e gemas do mesmo tamanho, as duas com + */
+.curChip{font-size:15.5px;padding:6px 8px 6px 7px;gap:8px}
+.curChip .curVal{min-width:3ch}
+.curPlus{width:25px;height:25px;font-size:18px}
+.coin{width:27px;height:27px}.gem{width:27px;height:20px}
+/* coluna esquerda: modos e JOGAR maiores */
+#lobbyLeft{width:min(276px,calc(28*var(--vw)));gap:11px}
+.modeBtn{font-size:13px;padding:10px 2px 8px;gap:5px;transition:transform .1s,background .2s,color .2s}
+.modeBtn svg{width:24px;height:24px}
+.modeBtn.sel{background:linear-gradient(180deg,#ffb020,#f06400);color:#2a1500;
+box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 5px 16px rgba(240,100,0,.5)}
+.modeBtn.sel svg{fill:#2a1500;filter:none}
+.modeBtn.sel:after{background:#2a1500;box-shadow:none}
+#btnPlay small{font-size:15.5px;font-weight:900;color:#eafff1;text-shadow:0 1px 4px rgba(0,50,20,.85)}
+.salaDetail{font-size:14.5px}
+.salaDetail.empty{display:none}
+/* missão do dia */
+.dailyCard{display:flex;flex-direction:column;gap:5px;width:100%;text-align:left;color:#fff;
+background:var(--glass);border:1.5px solid var(--glassLine);border-radius:15px;padding:10px 13px 9px;
+box-shadow:0 6px 20px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.15);transition:transform .1s}
+.dailyTop{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.dailyTitle{font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#ffb35c}
+.dailyProg{font-size:14px;font-weight:900;color:#ffe1b8}
+.dailyBar{display:block;height:9px;border-radius:5px;background:rgba(120,170,230,.26);overflow:hidden}
+.dailyBar i{display:block;height:100%;width:0;border-radius:5px;
+background:linear-gradient(90deg,#ffb020,#ff6e00);transition:width .65s cubic-bezier(.2,.9,.3,1)}
+.dailySub{font-size:13.5px;font-weight:800;color:#d7e9fb;line-height:1.25}
+.dailyCard.ready{border-color:rgba(255,190,80,.95);animation:dailyGlow 1.5s ease-in-out infinite}
+.dailyCard.ready .dailySub{color:#ffe1b8}
+@keyframes dailyGlow{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.42),0 0 0 0 rgba(255,170,40,.55)}
+50%{box-shadow:0 6px 20px rgba(0,0,0,.42),0 0 22px 3px rgba(255,170,40,.5)}}
+/* coluna direita maior, bolinhas pulsando */
+#iconRail{gap:10px}
+.railBtn{width:69px;padding:10px 2px 8px;font-size:12.5px;gap:4px}
+.railBtn svg{width:25px;height:25px}
+.railBar{display:block;width:38px;height:6px;border-radius:3px;background:rgba(120,170,230,.3);overflow:hidden}
+.railBar i{display:block;height:100%;width:0;border-radius:3px;
+background:linear-gradient(90deg,#ffb020,#ff6e00);transition:width .65s cubic-bezier(.2,.9,.3,1)}
+.dotBadge,#iconRail .badge{animation:badgePulse 1.35s ease-in-out infinite}
+@keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+/* convite rápido de amigos */
+#friendPop{position:absolute;right:calc(94px + var(--sar));top:calc(96px + var(--sat));z-index:11;
+width:min(292px,calc(74*var(--vw)));border-radius:17px;padding:13px;
+background:linear-gradient(180deg,rgba(14,34,72,.97),rgba(6,15,36,.98));
+border:1.5px solid var(--glassLine);box-shadow:0 18px 46px rgba(0,0,0,.6);
+animation:popIn .26s cubic-bezier(.2,1.25,.35,1)}
+@keyframes popIn{from{opacity:0;transform:translateX(20px) scale(.96)}to{opacity:1;transform:none}}
+#friendPop h4{margin:0 0 10px;font-size:15.5px;font-weight:900;color:#ffe1b8}
+#friendPop{max-height:calc(100% - 110px);overflow-y:auto;scrollbar-width:thin}
+#friendPop .person{margin-bottom:8px;flex-wrap:wrap}
+#friendPop .person .grow{flex:1 1 150px}
+#friendPop .person .mini{flex:1;padding:10px 6px;font-size:13px}
+#friendPop .popFoot{display:flex;gap:8px;margin-top:4px}
+#friendPop .popFoot .btn{flex:1;padding:10px 4px;font-size:12.5px}
+/* setas maiores */
+.skinArrow{width:53px;height:53px;font-size:34px;top:43%}
+#skinR{right:calc(97px + var(--sar))}
+/* placa do avião maior */
+.lobbyPlate{bottom:calc(88px + var(--sab));padding:12px 22px 13px;border-radius:18px;
+min-width:min(408px,calc(47*var(--vw)))}
+.plateTop{gap:11px}
+#plateName{font-size:23px}
+.plateRarity{font-size:11.5px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;
+border-radius:999px;padding:4px 11px;border:1.5px solid;color:#d7e9fb;background:rgba(120,170,230,.16)}
+.plateRarity.r0{color:#c8d8ea;border-color:rgba(180,205,235,.7)}
+.plateRarity.r1{color:#7cc4ff;border-color:rgba(80,170,255,.85);background:rgba(30,110,240,.2)}
+.plateRarity.r2{color:#d3a6ff;border-color:rgba(165,60,230,.9);background:rgba(120,40,200,.24)}
+.plateRarity.r3{color:#ffd94a;border-color:rgba(255,200,55,.95);background:rgba(200,140,0,.24)}
+.plateRarity.r4{color:#ff9ecf;border-color:rgba(255,90,170,.95);background:rgba(200,30,110,.26)}
+.plateLock{display:inline-flex}
+.plateLock svg{width:18px;height:18px;fill:#ffb35c;filter:drop-shadow(0 2px 5px rgba(0,0,0,.6))}
+.plateClass{font-size:13px;font-weight:900;color:#ffb35c;letter-spacing:.1em;text-transform:uppercase;
+text-align:center;margin-top:2px}
+.statBars{gap:16px;margin-top:10px}
+.stat{gap:5px}
+.stat span{font-size:11.5px;display:flex;justify-content:space-between;align-items:baseline}
+.stat span b{font-size:14px;color:#fff;letter-spacing:0}
+.stat i{height:11px;border-radius:6px}
+.stat i b{border-radius:6px;transition:width .65s cubic-bezier(.2,.9,.3,1)}
+.plateFoot{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.plateDots{display:flex;align-items:center;gap:5px}
+.plateDots button{width:17px;height:22px;display:flex;align-items:center;justify-content:center;padding:0}
+.plateDots i{display:block;width:8px;height:8px;border-radius:50%;background:rgba(150,190,235,.45);
+transition:all .25s}
+.plateDots button.owned i{background:#b9d6f2}
+.plateDots button.on i{width:22px;border-radius:5px;background:linear-gradient(90deg,#ffb020,#ff6e00);
+box-shadow:0 0 9px rgba(255,150,40,.85)}
+.plateAction{flex:none;min-width:158px;padding:11px 18px;border-radius:13px;font-size:15px;font-weight:900;
+color:#fff;border:1.5px solid rgba(255,255,255,.75);
+box-shadow:0 4px 0 rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.45);
+text-shadow:0 2px 2px rgba(0,0,0,.5);transition:transform .1s}
+.plateAction.equip{background:linear-gradient(180deg,#2f7fe8,#123f8c)}
+.plateAction.unlock{background:linear-gradient(180deg,#ffb020,#f06400)}
+.plateAction.equipped{background:linear-gradient(180deg,#22b85e,#0c6e34)}
+.plateAction:active{transform:scale(.95)}
+#lobbyPlate.swapL .plateTop,#lobbyPlate.swapL .plateClass,#lobbyPlate.swapL .statBars{animation:plateSwapL .38s ease}
+#lobbyPlate.swapR .plateTop,#lobbyPlate.swapR .plateClass,#lobbyPlate.swapR .statBars{animation:plateSwapR .38s ease}
+@keyframes plateSwapL{from{opacity:.25;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes plateSwapR{from{opacity:.25;transform:translateX(-26px)}to{opacity:1;transform:none}}
+/* barra inferior encosta embaixo (sem os botões grandes de tela) */
+#bottomBar{bottom:calc(13px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dockBtn{width:113px;padding:9px 4px 8px;font-size:14.5px;gap:3px}
+.dockBtn svg{width:24px;height:24px}
+.lobbyVer{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px}
+/* recompensa diária */
+#dailyPop{position:absolute;inset:0;z-index:14;display:flex;align-items:center;justify-content:center;
+background:rgba(3,9,26,.62);padding:18px}
+#dailyPop.hidden{display:none}
+.dailyPopCard{width:min(360px,calc(92*var(--vw)));text-align:center;border-radius:20px;padding:24px 22px 20px;
+background:linear-gradient(180deg,rgba(20,44,92,.97),rgba(7,17,42,.98));
+border:1.5px solid rgba(255,190,80,.85);box-shadow:0 24px 60px rgba(0,0,0,.65);
+animation:dailyPopIn .42s cubic-bezier(.18,1.35,.3,1)}
+@keyframes dailyPopIn{from{opacity:0;transform:translateY(34px) scale(.92)}to{opacity:1;transform:none}}
+.dailyPopIco{display:flex;justify-content:center;margin-bottom:8px}
+.dailyPopIco .coin{width:64px;height:64px;border-width:5px;animation:coinSpin 1.6s ease-in-out infinite}
+.dailyPopIco .coin svg{width:32px;height:32px}
+@keyframes coinSpin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.25)}}
+.dailyPopCard h3{margin:0;font-size:24px;font-weight:900;color:#ffe1b8}
+.dailyPopCard p{margin:8px 0 18px;font-size:17px;font-weight:800;color:#d7e9fb}
+#btnDailyClaim{width:100%;padding:15px;font-size:18px;letter-spacing:.06em}
+/* toque afunda */
+.modeBtn:active,.dailyCard:active,.claimBtn:active,.hTab:active,.card:active,.phaseRow:active{transform:scale(.965)}
+.claimBtn,.hTab,.card,.phaseRow{transition:transform .1s}
+/* entrada em cascata sem quebrar o centramento da placa e da barra */
+@keyframes lobbyInC{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translateX(-50%)}}
+#scrLobby.on .lobbyPlate{animation:lobbyInC .5s ease .2s backwards}
+#scrLobby.on #bottomBar{animation:lobbyInC .5s ease .28s backwards}
+/* tela baixa deitada (celular) */
+@media (max-height:540px){
+#lobbyLeft{top:calc(64px + var(--sat));gap:8px}
+.modeBtn{font-size:12px;padding:8px 2px 7px}.modeBtn svg{width:21px;height:21px}
+#btnPlay{padding:10px 8px 9px}
+#btnPlay small{font-size:13.5px}
+.salaDetail{font-size:13px}
+.dailyCard{padding:8px 11px 7px;gap:4px}
+.dailyTitle{font-size:11.5px}.dailyProg{font-size:13px}
+.dailyBar{height:8px}.dailySub{font-size:12.5px}
+#iconRail{top:calc(66px + var(--sat));gap:7px}
+.railBtn{width:62px;padding:7px 2px 6px;font-size:11.5px}
+.railBtn svg{width:21px;height:21px}
+.railBar{width:34px;height:5px}
+#friendPop{top:calc(66px + var(--sat))}
+.skinArrow{width:47px;height:47px;font-size:30px;top:42%}
+#skinR{right:calc(88px + var(--sar))}
+.lobbyPlate{bottom:calc(72px + var(--sab));padding:9px 18px 10px}
+#plateName{font-size:20px}
+.plateClass{font-size:12px}
+.statBars{margin-top:7px;gap:13px}
+.stat i{height:9px}
+.plateFoot{margin-top:9px}
+.plateAction{min-width:142px;padding:9px 14px;font-size:14px}
+#bottomBar{bottom:calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dockBtn{width:104px;padding:7px 4px 6px;font-size:13px}
+.dockBtn svg{width:21px;height:21px}
+.lobbyVer{bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#offlineBar{top:calc(58px + var(--sat));font-size:12px;padding:6px 12px}}
+/* virado por CSS (retrato forçado deitado): mesmos tamanhos da tela baixa */
+body.forcedLandscape #lobbyLeft{top:calc(64px + var(--sat));gap:8px}
+body.forcedLandscape .modeBtn{font-size:12px;padding:8px 2px 7px}
+body.forcedLandscape .modeBtn svg{width:21px;height:21px}
+body.forcedLandscape #btnPlay small{font-size:13.5px}
+body.forcedLandscape .salaDetail{font-size:13px}
+body.forcedLandscape .dailyCard{padding:8px 11px 7px;gap:4px}
+body.forcedLandscape .dailySub{font-size:12.5px}
+body.forcedLandscape #iconRail{top:calc(66px + var(--sat));gap:7px}
+body.forcedLandscape .railBtn{width:62px;padding:7px 2px 6px;font-size:11.5px}
+body.forcedLandscape .railBtn svg{width:21px;height:21px}
+body.forcedLandscape .skinArrow{width:47px;height:47px;font-size:30px;top:42%}
+body.forcedLandscape #skinR{right:calc(88px + var(--sar))}
+body.forcedLandscape .lobbyPlate{bottom:calc(72px + var(--sab));padding:9px 18px 10px}
+body.forcedLandscape #plateName{font-size:20px}
+body.forcedLandscape .stat i{height:9px}
+body.forcedLandscape .plateAction{min-width:142px;padding:9px 14px;font-size:14px}
+body.forcedLandscape #bottomBar{bottom:calc(9px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.forcedLandscape .dockBtn{width:104px;padding:7px 4px 6px;font-size:13px}
+body.forcedLandscape .dockBtn svg{width:21px;height:21px}
+/* retrato */
+@media (max-aspect-ratio:1/1){
+body:not(.forcedLandscape) #lobbyLeft{right:calc(94px + var(--sar));bottom:calc(244px + var(--sab))}
+body:not(.forcedLandscape) .lobbyPlate{bottom:calc(80px + var(--sab));min-width:min(352px,calc(88*var(--vw)))}
+body:not(.forcedLandscape) #skinR{right:calc(94px + var(--sar))}
+body:not(.forcedLandscape) #friendPop{right:calc(94px + var(--sar));top:calc(84px + var(--sat))}
+body:not(.forcedLandscape) .connTxt{display:none}
+body:not(.forcedLandscape) .xpBar{width:62px}
+body:not(.forcedLandscape) .plateDots button{width:14px}
+body:not(.forcedLandscape) .plateAction{min-width:132px}
+/* retrato: topo respira, ícones descem pra baixo da barra */
+body[data-screen="scrLobby"]:not(.forcedLandscape) #screenBtns{top:calc(64px + var(--sat))}
+body:not(.forcedLandscape) #scrLobby .profile{max-width:47vw;padding:4px 10px 5px 5px;gap:7px}
+body:not(.forcedLandscape) #scrLobby .avatar{width:31px;height:31px;font-size:15px}
+body:not(.forcedLandscape) #scrLobby .profile .nm{font-size:15px}
+body:not(.forcedLandscape) #scrLobby .profile .lvl{font-size:11px;gap:6px}
+body:not(.forcedLandscape) .xpBar{width:46px}
+body:not(.forcedLandscape) .xpNum{font-size:10.5px}
+body:not(.forcedLandscape) .curChip{font-size:13.5px;padding:4px 6px 4px 5px;gap:6px}
+body:not(.forcedLandscape) .coin{width:23px;height:23px}
+body:not(.forcedLandscape) .gem{width:23px;height:17px}
+body:not(.forcedLandscape) .curPlus{width:21px;height:21px;font-size:16px}
+body:not(.forcedLandscape) #offlineBar{top:calc(110px + var(--sat))}
+body:not(.forcedLandscape) .skinArrow{top:30%}
+body:not(.forcedLandscape) .lobbyVer{bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+@media (prefers-reduced-motion:reduce){
+.dotBadge,#iconRail .badge,.dailyCard.ready,.dailyPopCard,.dailyPopIco .coin,.connDot.wait,
+#lobbyPlate.swapL .plateTop,#lobbyPlate.swapR .plateTop{animation:none}}
+
+
 </style>
 
 <div id="hud">
@@ -1141,7 +1403,7 @@ body:not(.forcedLandscape) .xpBar{width:58px}}
   <div id="motor"><div id="motorPct">60%</div>
     <div id="motorTrack"><div id="motorFill"></div><div id="motorKnob"></div></div>
     <div class="lab">MOTOR</div></div>
-  <button class="actBtn" id="btnCam" type="button" aria-label="Camera">
+  <button class="actBtn" id="btnCam" type="button" aria-label="Câmera">
     <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13.5" r="3.6"/><path d="M8.5 7l1.4-2.6h4.2L15.5 7"/></svg></button>
   <button class="actBtn" id="btnLock" type="button" aria-label="Travar">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4.5M12 17.5V22M2 12h4.5M17.5 12H22"/><circle cx="12" cy="12" r="1.4" fill="#fff"/></svg>
@@ -1152,7 +1414,7 @@ body:not(.forcedLandscape) .xpBar{width:58px}}
   <button class="actBtn" id="btnFlare" type="button" aria-label="Flare">
     <svg viewBox="0 0 24 24"><path d="M12 2.5c1.2 3.6 5 6.2 5 10.6a5 5 0 0 1-10 0c0-2 1-3.6 2.1-5.2.5 1.2 1.3 2 2.4 2.5C11 7.6 11.2 5 12 2.5z"/></svg>
     <span class="cap" id="flareCap">FLARE 6</span></button>
-  <button class="actBtn" id="btnMissile" type="button" aria-label="Missil">
+  <button class="actBtn" id="btnMissile" type="button" aria-label="Míssil">
     <svg viewBox="0 0 24 24"><path d="M12 1.8c2.7 2.7 3.8 6.4 3.8 10.7L12 16.3l-3.8-3.8C8.2 8.2 9.3 4.5 12 1.8zM8.4 13.5L4.6 19l3.9-1.2M15.6 13.5L19.4 19l-3.9-1.2M10.6 16.8h2.8l-.5 4.7h-1.8z"/></svg>
     <span class="cap">MÍSSIL</span></button>
   <button class="actBtn" id="btnFire" type="button" aria-label="Fogo">
@@ -1170,6 +1432,10 @@ body:not(.forcedLandscape) .xpBar{width:58px}}
     <div class="resBtns">
       <button class="btn green" id="btnResume" type="button">CONTINUAR</button>
       <button class="btn blue" id="btnPauseSound" type="button">SOM: LIGADO</button>
+      <div class="row2">
+        <button class="btn blue" id="btnPauseFull" type="button">TELA CHEIA</button>
+        <button class="btn blue" id="btnPauseRotate" type="button">VIRAR TELA</button>
+      </div>
       <button class="btn orange" id="btnFinish" type="button">ENCERRAR PARTIDA (+2 pts)</button>
     </div>
     <div class="note">FOGO = canhão infinito &nbsp; MÍSSIL = toque &nbsp; BOMBA = segura o MÍSSIL<br>
@@ -1193,7 +1459,7 @@ body:not(.forcedLandscape) .xpBar{width:58px}}
 <button id="btnRotate" type="button" aria-label="Virar a tela">
 <svg viewBox="0 0 24 24"><path d="M17.7 3.3A9.5 9.5 0 1 0 21.5 12h-2.2a7.3 7.3 0 1 1-2.6-5.5L14 9.2h6.4V2.8z"/></svg>
 <span id="btnRotateTxt">VIRAR TELA</span></button>
-<button id="btnInstall" type="button" aria-label="Instalar na tela de inicio">
+<button id="btnInstall" type="button" aria-label="Instalar na tela de início">
 <svg viewBox="0 0 24 24"><path d="M12 3v10.6l3.6-3.6 1.7 1.7L12 17l-5.3-5.3 1.7-1.7L12 13.6V3zM5 19h14v2.4H5z"/></svg>
 <span>INSTALAR</span></button>
 </div>
@@ -1207,7 +1473,7 @@ body:not(.forcedLandscape) .xpBar{width:58px}}
 <script>
 "use strict";
 window.addEventListener("error",function(e){var b=document.getElementById("errbox");
-  if(b){b.style.display="block";b.textContent="Algo deu errado: "+(e.message||"erro")+". Recarrega a pagina.";}});
+  if(b){b.style.display="block";b.textContent="Algo deu errado: "+(e.message||"erro")+". Recarrega a página.";}});
 var $=function(id){return document.getElementById(id)};
 var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
 var rand=function(a,b){return a+Math.random()*(b-a)};
@@ -1228,6 +1494,8 @@ function setForced(on){
   forcedLandscape=!!on;
   document.body.classList.toggle("forcedLandscape",forcedLandscape);
   var t=$("btnRotateTxt");if(t)t.textContent=forcedLandscape?"VOLTAR TELA":"VIRAR TELA";
+  var cr=$("btnCfgRotate");if(cr)cr.textContent=forcedLandscape?"Voltar tela":"Virar tela";
+  syncScreenBtns();
   if(typeof onResize==="function"&&typeof camera!=="undefined"&&camera)onResize();
   if(forcedLandscape){
     $("rotateHint").classList.remove("on");
@@ -1273,6 +1541,22 @@ function syncFsBtn(){
   var t=$("btnFullTxt");if(t)t.textContent=on?"SAIR DA TELA CHEIA":"TELA CHEIA";
   var b=$("btnFull");if(b)b.setAttribute("aria-label",on?"Sair da tela cheia":"Tela cheia");
   var n=$("btnFullNow");if(n)n.textContent=on?"SAIR DA TELA CHEIA":"TELA CHEIA";
+  var cf=$("btnCfgFull");if(cf)cf.textContent=on?"Sair da tela cheia":"Tela cheia";
+  var pf=$("btnPauseFull");if(pf)pf.textContent=on?"SAIR DA TELA CHEIA":"TELA CHEIA";
+  syncScreenBtns();
+}
+/* ícones pequenos no topo: virar só em retrato, tela cheia só fora dela,
+   instalar só fora do app instalado; na partida e nas telas com barra, somem */
+function syncScreenBtns(){
+  var scr=(typeof curScreen!=="undefined")?curScreen:"scrLoading";
+  var showHere=["scrLoading","scrLogin","scrLobby"].indexOf(scr)>=0&&
+    !document.body.classList.contains("match");
+  var standalone=document.body.classList.contains("standalone");
+  var portrait=window.innerHeight>window.innerWidth;
+  var r=$("btnRotate"),f=$("btnFull"),i=$("btnInstall");
+  if(r)r.style.display=(showHere&&portrait)?"":"none";
+  if(f)f.style.display=(showHere&&!standalone&&!fsElement()&&!immersive)?"":"none";
+  if(i)i.style.display=(showHere&&!standalone)?"":"none";
 }
 function fsResizeSoon(){
   requestAnimationFrame(function(){
@@ -1418,12 +1702,13 @@ function toggleFullscreen(){
   requestFsChain(attempt);
 }
 window.addEventListener("resize",function(){
+  syncScreenBtns();
   if(fsExitRelandscape&&Date.now()<fsExitRelandscape&&window.innerHeight>window.innerWidth){
     fsExitRelandscape=0;setForced(true);return}
   if(forcedLandscape&&window.innerWidth>=window.innerHeight)setForced(false);
   else if(typeof onResize==="function"&&typeof camera!=="undefined"&&camera)onResize();});
 window.addEventListener("orientationchange",function(){
-  setTimeout(function(){
+  setTimeout(function(){syncScreenBtns();
     if(forcedLandscape&&window.innerWidth>=window.innerHeight)setForced(false);
     else if(typeof onResize==="function"&&typeof camera!=="undefined"&&camera)onResize();
     if(immersive)hideBrowserBar();
@@ -1448,6 +1733,7 @@ syncFsBtn();
      window.matchMedia("(display-mode: fullscreen)").matches))||
     window.navigator.standalone===true;
   if(standalone)document.body.classList.add("standalone");
+  syncScreenBtns();
   var deferred=null;
   window.addEventListener("beforeinstallprompt",function(e){
     e.preventDefault();deferred=e;});
@@ -1458,11 +1744,11 @@ syncFsBtn();
     if(deferred){deferred["prompt"]();deferred=null;return}
     $("installSteps").innerHTML=isIOS?
       "1. Toca em <b>Compartilhar</b> no Safari<br>"+
-      "2. Toca em <b>Adicionar a Tela de Inicio</b><br>"+
-      "3. Abre pelo icone novo: o jogo abre <b>sem as barras do Safari</b>":
+      "2. Toca em <b>Adicionar à Tela de Início</b><br>"+
+      "3. Abre pelo ícone novo: o jogo abre <b>sem as barras do Safari</b>":
       "1. Abre o <b>menu do navegador</b><br>"+
       "2. Toca em <b>Instalar app</b> ou <b>Adicionar a tela inicial</b><br>"+
-      "3. Abre pelo icone novo: o jogo abre <b>sem as barras do navegador</b>";
+      "3. Abre pelo ícone novo: o jogo abre <b>sem as barras do navegador</b>";
     $("installHint").classList.add("on");
   });
   $("btnInstallClose").addEventListener("click",function(){
@@ -1503,7 +1789,7 @@ function customColor(cat,idx){if(cat===0)return SKIN_COL[Math.min(idx,10)];
   if(idx===0)return DEFAULT_COLS[cat];return PALETTE[(idx+cat*3)%12]}
 var BOT_NAMES=["Falcão","Tubarão","Relâmpago","Cobra","Águia","Lobo","Tigre","Fênix"];
 function botId(i){return "GJ-BOT0"+(i+1)}
-var RADIO_CATS=[["Esquadrao no ar, cacada comecou!", "Todos em formacao, olho no radar!", "Decolamos! Ninguem volta sem lutar!", "Hoje o deserto vai tremer, pilotos!", "Motores no maximo, vamos pra cima dele!", "Radio limpo, mira firme, sem piedade!", "Ele entrou no nosso territorio, erro dele!", "Formacao aberta, cada um no seu setor!", "Sinto cheiro de vitoria no ar seco!", "Preparem os misseis, a festa comecou!", "Nao deixem ele respirar nem um segundo!", "Altitude boa, visibilidade perfeita, atacar!", "Hoje tem cacador virando caca!", "Sincronizem as miras, ele e nosso!", "Vento a favor, coracao acelerado, vai!", "Quem derrubar primeiro ganha o respeito!", "Nada de recuar, ordem do comando!", "O sol ta forte e nossa mira tambem!", "Ele nao sabe o que espera por ele!", "Todos os sistemas verdes, liberar armas!", "Deserto limpo, ceu nosso, bora!", "Escutem meu sinal e ataquem juntos!", "Ele voa sozinho contra um esquadrao!", "Hoje a gente escreve historia aqui!", "Turbo pronto, dedo no gatilho!", "Mantenham distancia e esperem meu comando!", "A cacada mais bonita do deserto comecou!", "Olho vivo, ele adora aparecer do nada!", "Sem conversa mole, so trabalho bem feito!", "Que comecem os jogos, piloto solitario!", "Formacao em V, avancar sem medo!", "Deus nos proteja, mas a mira e nossa!"], ["Contato visual! Ele ta na minha frente!", "Achei ele! Setor norte, descendo rapido!", "Inimigo avistado, preparando ataque!", "Ele apareceu no radar, bem ali!", "Olho nele, ta voando baixo sobre as dunas!", "Contato! Nao percam ele de vista!", "Ele ta na minha mira, quase la!", "Avistei o jato dele brilhando no sol!", "Ele veio pra cima, corajoso ou maluco!", "Radar confirmou, e ele mesmo!", "Ta ali, entre as nuvens, eu vi!", "Ele ta tentando flanquear a gente!", "Contato a esquerda, virando pra ele!", "Peguei o rastro dele, seguindo!", "Ele ta subindo, quer pegar altura!", "Inimigo na area, todos atentos!", "Vi a fumaca do motor dele, e ele!", "Ele ta longe mas eu ja marquei!", "Contato visual confirmado, atacar!", "Ele ta dancando no ceu, mas eu achei!", "Olha ele ali, nem disfarcou!", "Ele entrou no meu setor, azar o dele!", "Marcado no radar, nao escapa!", "Ele ta vindo direto pra gente!", "Avistei, avistei! Preparem-se!", "O jato dele ta refletindo o sol, ali!", "Ele ta atras da duna grande, cuidado!", "Contato firme, nao vou soltar!", "Ele achou que ia passar despercebido!", "Ta no meu campo de visao, perfeito!", "Inimigo localizado, comecar a cacada!", "Ele ta voando em circulo, esperando o que?"], ["Ai! Fui atingido, fumaca saindo!", "Ele me acertou, mas ainda to voando!", "Impacto na asa, segurando firme!", "Droga, ele atira bem demais!", "Recebi dano, preciso de cobertura!", "Meu escudo caiu, cuidado com ele!", "Ele rasgou minha fuselagem!", "To vazando combustivel, mas nao desisto!", "Acerto direto, motor falhando!", "Ele me pegou de surpresa, maldito!", "Dano pesado aqui, alguem ajuda!", "Minha cauda ta pegando fogo!", "Ele nao erra uma, que piloto e esse?", "Fui atingido, manobra evasiva agora!", "O canhao dele canta alto demais!", "Perdi um pedaco da asa, ainda controlo!", "Impacto, impacto! Segurando o manche!", "Ele me acertou no meio da curva!", "Sistema de armas danificado aqui!", "To com fumaca preta, ele me marcou!", "Ai ai ai, esse doeu de verdade!", "Ele ta grudado em mim, tira ele daqui!", "Recebi uma rajada inteira, socorro!", "Meu jato ta tremendo todo, aguenta!", "Ele acertou meu tanque externo!", "Dano critico se continuar assim!", "Nao vou cair facil, pode vir!", "Ele me pegou, mas eu revido!", "Fumaca no cockpit, visao ruim!", "Acerto na entrada de ar, motor tossindo!", "Ele e bom, admito, mas eu sou teimoso!", "Segurando na raca, nao me deixem sozinho!"], ["Missil lancado, corre pra ele!", "Travado! Soltei o missil, vai buscar!", "Missil no ar, que ele nao escape!", "Lancamento confirmado, rezem por ele!", "Vai, missil, direto no alvo!", "Trava perfeita, missil a caminho!", "Ele vai ter que suar pra fugir desse!", "Missil fora, fumaca no ceu!", "Soltei! Agora e torcer pra acertar!", "Esse missil tem nome e endereco!", "Lancado, lancado! Olho no impacto!", "Ele ouviu o alarme, ja era pra ele!", "Missil quente no rastro dele!", "Vai buscar, garoto, nao volta sem ele!", "Trava solida, missil liberado!", "Ele pode soltar flare, eu tenho mais!", "Missil no ar, contagem regressiva!", "Esse vai doer, pode acreditar!", "Lancamento limpo, trajetoria perfeita!", "Ele ta na mira do missil, perfeito!", "Soltei o bicho, agora corre!", "Missil perseguindo, ele ta desesperado!", "A trava cantou, missil voando!", "Vai, vai, vai, pega ele!", "Missil lancado do setor leste!", "Ele nao tem pra onde fugir agora!", "Outro missil no ar, pressao total!", "Travei ele, missil a caminho!", "Que o deserto receba esse presente!", "Missil fora, impacto em segundos!", "Ele viu o missil, tarde demais!", "Lancado! E hoje que ele cai!"], ["To caindo... foi uma honra voar com voces...", "Motor morreu, nao consigo segurar...", "Ejetando, ejetando! Adeus, esquadrao...", "Ele me derrubou... que piloto incrivel...", "Fogo em tudo, nao tem mais jeito...", "Caindo em espiral, perdendo o controle...", "Meu jato virou bola de fogo...", "Nao acredito que perdi pra ele...", "Asas partidas, caindo pro deserto...", "Radio falhando... boa sorte, companheiros...", "Ele venceu dessa vez... dessa vez...", "To descendo rapido demais, socorro...", "Explosao no motor, acabou pra mim...", "Vou cair, mas cai lutando...", "O ceu ta girando, nao vejo mais nada...", "Adeus, meu jato, voce foi bravo...", "Ele acertou o tanque, tudo pegando fogo...", "Perdendo altitude, perdendo tudo...", "Nao era pra terminar assim...", "Ejetar nao funciona, que azar...", "Caindo... digam que lutei ate o fim...", "O deserto vai me receber agora...", "Ele e melhor do que eu pensava...", "Minha ultima manobra falhou...", "Fumaca e fogo, e o fim da linha...", "To caindo, mas o esquadrao continua...", "Que tiro perfeito o dele, droga...", "Nao consigo mais, o manche travou...", "Adeus, ceu azul, foi bom enquanto durou...", "Ele me pegou no ponto fraco...", "Caindo em chamas, nao olhem pra tras...", "Ultima transmissao... vinguem meu jato..."], ["So isso, piloto? Esperava mais de voce!", "Voce voa igual passarinho assustado!", "Vem ca, vou te ensinar a voar!", "Teu jato e bonito, pena que vai cair!", "Ta com medo? O deserto e grande, foge!", "Eu ja derrubei pilotos melhores que voce!", "Voce atira igual quem ta de olhos fechados!", "Corre, corre, que eu to chegando!", "Esse teu turbo nao te salva de mim!", "Voce e o piloto? Entao luta como piloto!", "Ta dancando no ceu pra me impressionar?", "Minha avo voa melhor que voce!", "Vem pro duelo, sem esconder atras de nuvem!", "Voce so acerta quando eu deixo!", "Olha pra tras, eu to bem ai!", "Teu radar ta quebrado ou e medo mesmo?", "Hoje voce aprende quem manda no deserto!", "Voa direito, rapaz, ta vergonhoso!", "Eu conto ate tres e voce cai!", "Voce trouxe um jato pra luta de verdade?", "Ta suando ai dentro do cockpit?", "Nem teu flare te salva de mim!", "Voce e rapido, mas eu sou paciente!", "Vem, vem, meu canhao ta com fome!", "Ja pode ir rezando, piloto!", "Voce voa em circulo igual barata tonta!", "Teu nome vai virar piada no esquadrao!", "Eu nem esquentei o motor ainda!", "Desiste logo e poupa meu combustivel!", "Voce e corajoso, pena que e so isso!", "Olha a fumaca saindo de voce, que lindo!", "Ultima chance de fugir, aproveita!"], ["Preciso recuar, dano demais aqui!", "Saindo da area, volto ja com tudo!", "Fumaca pesada, vou ganhar distancia!", "Recuando pra respirar, nao desistam!", "Ele ta forte demais, reagrupar!", "Vou subir e voltar por cima dele!", "Preciso de um minuto, motor sofrendo!", "Afastando, afastando, cobertura!", "Ele grudou em mim, vou despistar!", "Recuo tatico, nao e fuga, e estrategia!", "Vou dar a volta e pegar ele de surpresa!", "Dano alto, saindo do alcance dele!", "Turbo no maximo, preciso de espaco!", "Ele atira demais, vou esfriar o motor!", "Reagrupando com o esquadrao, aguentem!", "Saindo baixo entre as dunas!", "Preciso recuperar o escudo, ja volto!", "Ele me marcou, vou sumir nas nuvens!", "Recuando, mas volto pra vinganca!", "Altitude, altitude, sair da mira dele!", "Meu jato pede socorro, afastando!", "Vou contornar a montanha e voltar!", "Ele venceu essa passagem, a proxima e minha!", "Saindo pra reparar o orgulho ferido!", "Distancia, distancia, ele ta colado!", "Vou respirar e voltar com raiva!", "Recuo agora pra atacar melhor depois!", "Ele ta impossivel hoje, reagrupar!", "Fumaca saindo, preciso de tempo!", "Afastando pelo leste, cubram minha saida!", "Nao e adeus, e ate ja, piloto!", "Vou sumir um pouco, mas eu volto!"], ["Torre, aqui e o esquadrao, tudo sob controle!", "Combustivel pela metade, mas da pra lutar!", "Alguem viu onde ele foi? Perdi o contato!", "Mantenham o radio limpo, foco na cacada!", "Vento cruzado forte aqui em cima!", "Minha mira ta calibrada, so esperando!", "Ele gosta de voar baixo, fiquem de olho!", "Relatorio: deserto quente e inimigo esperto!", "Alguem tem missil sobrando? To no fim!", "A vista daqui de cima e linda demais!", "Nao voem sozinhos, ele pega um por um!", "Escutei o motor dele, ta perto!", "Formacao, reportem posicao!", "Ele usa o sol pra se esconder, cuidado!", "Meu radar ta limpo por enquanto!", "Que dia bonito pra uma batalha aerea!", "Alguem confirma o setor dele?", "To com o dedo no gatilho, so chamar!", "Ele muda de direcao igual raio!", "Cuidado com as montanhas, voo baixo e risco!", "Esquadrao, mantenham a pressao nele!", "O deserto ta quieto demais, estranho!", "Vi um brilho la longe, pode ser ele!", "Todos vivos? Reportem, pilotos!", "Ele conhece esse mapa melhor que a gente!", "Preparando nova passagem, cubram!", "O ceu e nosso, nao entreguem facil!", "Alguem mais ta com o coracao acelerado?", "Ele nao para de se mexer, que agonia!", "Posicao boa aqui, esperando ele passar!", "Radio checando, todo mundo ouvindo?", "A cacada continua, nao relaxem!"]];
+var RADIO_CATS=[["Esquadrão no ar, caçada começou!", "Todos em formação, olho no radar!", "Decolamos! Ninguém volta sem lutar!", "Hoje o deserto vai tremer, pilotos!", "Motores no máximo, vamos pra cima dele!", "Rádio limpo, mira firme, sem piedade!", "Ele entrou no nosso território, erro dele!", "Formação aberta, cada um no seu setor!", "Sinto cheiro de vitória no ar seco!", "Preparem os mísseis, a festa começou!", "Não deixem ele respirar nem um segundo!", "Altitude boa, visibilidade perfeita, atacar!", "Hoje tem caçador virando caça!", "Sincronizem as miras, ele e nosso!", "Vento a favor, coração acelerado, vai!", "Quem derrubar primeiro ganha o respeito!", "Nada de recuar, ordem do comando!", "O sol tá forte e nossa mira também!", "Ele não sabe o que espera por ele!", "Todos os sistemas verdes, liberar armas!", "Deserto limpo, céu nosso, bora!", "Escutem meu sinal e ataquem juntos!", "Ele voa sozinho contra um esquadrão!", "Hoje a gente escreve história aqui!", "Turbo pronto, dedo no gatilho!", "Mantenham distância e esperem meu comando!", "A caçada mais bonita do deserto começou!", "Olho vivo, ele adora aparecer do nada!", "Sem conversa mole, só trabalho bem feito!", "Que comecem os jogos, piloto solitario!", "Formação em V, avancar sem medo!", "Deus nos proteja, mas a mira e nossa!"], ["Contato visual! Ele tá na minha frente!", "Achei ele! Setor norte, descendo rápido!", "Inimigo avistado, preparando ataque!", "Ele apareceu no radar, bem ali!", "Olho nele, tá voando baixo sobre as dunas!", "Contato! Não percam ele de vista!", "Ele tá na minha mira, quase lá!", "Avistei o jato dele brilhando no sol!", "Ele veio pra cima, corajoso ou maluco!", "Radar confirmou, e ele mesmo!", "Tá ali, entre as nuvens, eu vi!", "Ele tá tentando flanquear a gente!", "Contato a esquerda, virando pra ele!", "Peguei o rastro dele, seguindo!", "Ele tá subindo, quer pegar altura!", "Inimigo na área, todos atentos!", "Vi a fumaça do motor dele, e ele!", "Ele tá longe mas eu já marquei!", "Contato visual confirmado, atacar!", "Ele tá dancando no céu, mas eu achei!", "Olha ele ali, nem disfarcou!", "Ele entrou no meu setor, azar o dele!", "Marcado no radar, não escapa!", "Ele tá vindo direto pra gente!", "Avistei, avistei! Preparem-se!", "O jato dele tá refletindo o sol, ali!", "Ele tá atrás da duna grande, cuidado!", "Contato firme, não vou soltar!", "Ele achou que ia passar despercebido!", "Tá no meu campo de visão, perfeito!", "Inimigo localizado, comecar a caçada!", "Ele tá voando em circulo, esperando o que?"], ["Ai! Fui atingido, fumaça saindo!", "Ele me acertou, mas ainda tô voando!", "Impacto na asa, segurando firme!", "Droga, ele atira bem demais!", "Recebi dano, preciso de cobertura!", "Meu escudo caiu, cuidado com ele!", "Ele rasgou minha fuselagem!", "Tô vazando combustível, mas não desisto!", "Acerto direto, motor falhando!", "Ele me pegou de surpresa, maldito!", "Dano pesado aqui, alguem ajuda!", "Minha cauda tá pegando fogo!", "Ele não erra uma, que piloto e esse?", "Fui atingido, manobra evasiva agora!", "O canhão dele canta alto demais!", "Perdi um pedaco da asa, ainda controlo!", "Impacto, impacto! Segurando o manche!", "Ele me acertou no meio da curva!", "Sistema de armas danificado aqui!", "Tô com fumaça preta, ele me marcou!", "Ai ai ai, esse doeu de verdade!", "Ele tá grudado em mim, tira ele daqui!", "Recebi uma rajada inteira, socorro!", "Meu jato tá tremendo todo, aguenta!", "Ele acertou meu tanque externo!", "Dano crítico se continuar assim!", "Não vou cair fácil, pode vir!", "Ele me pegou, mas eu revido!", "Fumaça no cockpit, visão ruim!", "Acerto na entrada de ar, motor tossindo!", "Ele e bom, admito, mas eu sou teimoso!", "Segurando na raca, não me deixem sozinho!"], ["Míssil lancado, corre pra ele!", "Travado! Soltei o míssil, vai buscar!", "Míssil no ar, que ele não escape!", "Lancamento confirmado, rezem por ele!", "Vai, míssil, direto no alvo!", "Trava perfeita, míssil a caminho!", "Ele vai ter que suar pra fugir desse!", "Míssil fora, fumaça no céu!", "Soltei! Agora e torcer pra acertar!", "Esse míssil tem nome e endereco!", "Lancado, lancado! Olho no impacto!", "Ele ouviu o alarme, já era pra ele!", "Míssil quente no rastro dele!", "Vai buscar, garoto, não volta sem ele!", "Trava solida, míssil liberado!", "Ele pode soltar flare, eu tenho mais!", "Míssil no ar, contagem regressiva!", "Esse vai doer, pode acreditar!", "Lancamento limpo, trajetoria perfeita!", "Ele tá na mira do míssil, perfeito!", "Soltei o bicho, agora corre!", "Míssil perseguindo, ele tá desesperado!", "A trava cantou, míssil voando!", "Vai, vai, vai, pega ele!", "Míssil lancado do setor leste!", "Ele não tem pra onde fugir agora!", "Outro míssil no ar, pressão total!", "Travei ele, míssil a caminho!", "Que o deserto receba esse presente!", "Míssil fora, impacto em segundos!", "Ele viu o míssil, tarde demais!", "Lancado! E hoje que ele cai!"], ["Tô caindo... foi uma honra voar com voces...", "Motor morreu, não consigo segurar...", "Ejetando, ejetando! Adeus, esquadrão...", "Ele me derrubou... que piloto incrível...", "Fogo em tudo, não tem mais jeito...", "Caindo em espiral, perdendo o controle...", "Meu jato virou bola de fogo...", "Não acredito que perdi pra ele...", "Asas partidas, caindo pro deserto...", "Rádio falhando... boa sorte, companheiros...", "Ele venceu dessa vez... dessa vez...", "Tô descendo rápido demais, socorro...", "Explosão no motor, acabou pra mim...", "Vou cair, mas cai lutando...", "O céu tá girando, não vejo mais nada...", "Adeus, meu jato, você foi bravo...", "Ele acertou o tanque, tudo pegando fogo...", "Perdendo altitude, perdendo tudo...", "Não era pra terminar assim...", "Ejetar não funciona, que azar...", "Caindo... digam que lutei até o fim...", "O deserto vai me receber agora...", "Ele e melhor do que eu pensava...", "Minha última manobra falhou...", "Fumaça e fogo, e o fim da linha...", "Tô caindo, mas o esquadrão continua...", "Que tiro perfeito o dele, droga...", "Não consigo mais, o manche travou...", "Adeus, céu azul, foi bom enquanto durou...", "Ele me pegou no ponto fraco...", "Caindo em chamas, não olhem pra tras...", "Última transmissao... vinguem meu jato..."], ["Só isso, piloto? Esperava mais de você!", "Você voa igual passarinho assustado!", "Vem ca, vou te ensinar a voar!", "Teu jato e bonito, pena que vai cair!", "Tá com medo? O deserto e grande, foge!", "Eu já derrubei pilotos melhores que você!", "Você atira igual quem tá de olhos fechados!", "Corre, corre, que eu tô chegando!", "Esse teu turbo não te salva de mim!", "Você e o piloto? Então luta como piloto!", "Tá dancando no céu pra me impressionar?", "Minha avo voa melhor que você!", "Vem pro duelo, sem esconder atrás de nuvem!", "Você só acerta quando eu deixo!", "Olha pra tras, eu tô bem ai!", "Teu radar tá quebrado ou e medo mesmo?", "Hoje você aprende quem manda no deserto!", "Voa direito, rapaz, tá vergonhoso!", "Eu conto até três e você cai!", "Você trouxe um jato pra luta de verdade?", "Tá suando ai dentro do cockpit?", "Nem teu flare te salva de mim!", "Você e rápido, mas eu sou paciente!", "Vem, vem, meu canhão tá com fome!", "Já pode ir rezando, piloto!", "Você voa em circulo igual barata tonta!", "Teu nome vai virar piada no esquadrão!", "Eu nem esquentei o motor ainda!", "Desiste logo e poupa meu combustível!", "Você e corajoso, pena que e só isso!", "Olha a fumaça saindo de você, que lindo!", "Última chance de fugir, aproveita!"], ["Preciso recuar, dano demais aqui!", "Saindo da área, volto já com tudo!", "Fumaça pesada, vou ganhar distância!", "Recuando pra respirar, não desistam!", "Ele tá forte demais, reagrupar!", "Vou subir e voltar por cima dele!", "Preciso de um minuto, motor sofrendo!", "Afastando, afastando, cobertura!", "Ele grudou em mim, vou despistar!", "Recuo tático, não e fuga, e estratégia!", "Vou dar a volta e pegar ele de surpresa!", "Dano alto, saindo do alcance dele!", "Turbo no máximo, preciso de espaço!", "Ele atira demais, vou esfriar o motor!", "Reagrupando com o esquadrão, aguentem!", "Saindo baixo entre as dunas!", "Preciso recuperar o escudo, já volto!", "Ele me marcou, vou sumir nas nuvens!", "Recuando, mas volto pra vingança!", "Altitude, altitude, sair da mira dele!", "Meu jato pede socorro, afastando!", "Vou contornar a montanha e voltar!", "Ele venceu essa passagem, a próxima e minha!", "Saindo pra reparar o orgulho ferido!", "Distancia, distância, ele tá colado!", "Vou respirar e voltar com raiva!", "Recuo agora pra atacar melhor depois!", "Ele tá impossível hoje, reagrupar!", "Fumaça saindo, preciso de tempo!", "Afastando pelo leste, cubram minha saída!", "Não e adeus, e até já, piloto!", "Vou sumir um pouco, mas eu volto!"], ["Torre, aqui e o esquadrão, tudo sob controle!", "Combustivel pela metade, mas da pra lutar!", "Alguem viu onde ele foi? Perdi o contato!", "Mantenham o rádio limpo, foco na caçada!", "Vento cruzado forte aqui em cima!", "Minha mira tá calibrada, só esperando!", "Ele gosta de voar baixo, fiquem de olho!", "Relatorio: deserto quente e inimigo esperto!", "Alguem tem míssil sobrando? Tô no fim!", "A vista daqui de cima e linda demais!", "Não voem sozinhos, ele pega um por um!", "Escutei o motor dele, tá perto!", "Formação, reportem posição!", "Ele usa o sol pra se esconder, cuidado!", "Meu radar tá limpo por enquanto!", "Que dia bonito pra uma batalha aerea!", "Alguem confirma o setor dele?", "Tô com o dedo no gatilho, só chamar!", "Ele muda de direção igual raio!", "Cuidado com as montanhas, voo baixo e risco!", "Esquadrão, mantenham a pressão nele!", "O deserto tá quieto demais, estranho!", "Vi um brilho lá longe, pode ser ele!", "Todos vivos? Reportem, pilotos!", "Ele conhece esse mapa melhor que a gente!", "Preparando nova passagem, cubram!", "O céu e nosso, não entreguem fácil!", "Alguem mais tá com o coração acelerado?", "Ele não para de se mexer, que agonia!", "Posição boa aqui, esperando ele passar!", "Rádio checando, todo mundo ouvindo?", "A caçada continua, não relaxem!"]];
 
 /* ===== conta local (neste aparelho, sem servidor) ===== */
 var DB_KEY="guerraDeJatoCloneV2",OLD_KEY="guerraDeJatoWebV1";
@@ -1545,7 +1831,7 @@ function toast(m){var t=$("toast");t.textContent=m;t.style.opacity="1";
 function copyText(txt,done){
   function fb(){var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
     document.body.appendChild(ta);ta.select();
-    try{document.execCommand("copy");done()}catch(e){toast("Teu ID e "+txt)}
+    try{document.execCommand("copy");done()}catch(e){toast("Teu ID é "+txt)}
     document.body.removeChild(ta)}
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();}
 
@@ -1583,8 +1869,10 @@ function engineSpeed(r){if(!engineN)return;engineN.o.frequency.value=58+r*95;eng
 var SCREENS=["scrLoading","scrLogin","scrLobby","scrRoom","scrShop","scrGarage","scrCustom","scrFriends","scrResult","pauseScr"];
 var curScreen="scrLoading";
 var lobbyEnterAt=0;
-function show(id){curScreen=id;SCREENS.forEach(function(s){$(s).classList.toggle("on",s===id)});
+function show(id){curScreen=id;document.body.setAttribute("data-screen",id);
+  SCREENS.forEach(function(s){$(s).classList.toggle("on",s===id)});
   if(id==="scrLobby"){lobbyEnterAt=performance.now();lobbyIdle=0}
+  syncScreenBtns();
   document.body.classList.toggle("match",id==="none");
   $("hud").classList.toggle("on",id==="none");
   if(id!=="none"&&id!=="pauseScr"){lobbyGroup.visible=true;matchGroup.visible=false;stopEngine()}}
@@ -1596,8 +1884,8 @@ function currencyHTML(){var c=me?me.coins:2000,g=me&&(me.gems||0);
   return '<span class="curChip" title="Ouro"><span class="coin"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 7.6L23 9.3l-6.2 5.2 2 7.9L12 17.8 5.2 22.4l2-7.9L1 9.3l8.1-.7z"/></svg></span>'+
   '<span class="curVal">'+fmtNum(shownCoins===null?c:shownCoins)+'</span>'+
   '<button class="curPlus" data-cur-plus type="button" aria-label="Conseguir ouro na loja">+</button></span>'+
-  '<span class="curChip" title="Gemas"><span class="gem"></span><span>'+fmtNum(g)+'</span></span>'+
-  '<span class="curChip ammo" title="Munição do canhão: infinita"><svg viewBox="0 0 24 24"><path d="M8.5 2.5h7L17 9H7zm-1 8h9v11h-9z"/></svg><span>∞</span></span>'}
+  '<span class="curChip" title="Gemas"><span class="gem"></span><span class="curVal">'+fmtNum(g)+'</span>'+
+  '<button class="curPlus" data-cur-plus type="button" aria-label="Conseguir gemas na loja">+</button></span>'}
 function refreshCurrency(){var c=me?me.coins:2000;
   document.querySelectorAll("[data-currency]").forEach(function(el){el.innerHTML=currencyHTML()});
   document.querySelectorAll(".shopFoot").forEach(function(el){el.textContent="Saldo: "+fmtNum(c)+" moedas"});
@@ -1605,8 +1893,14 @@ function refreshCurrency(){var c=me?me.coins:2000;
   if(shownCoins!==c){var from=shownCoins,t0=performance.now();
     (function step(t){var k=Math.min(1,(t-t0)/650);k=1-Math.pow(1-k,3);
       shownCoins=from+(c-from)*k;
-      document.querySelectorAll(".curVal").forEach(function(el){el.textContent=fmtNum(shownCoins)});
+      document.querySelectorAll(".curChip:first-child .curVal").forEach(function(el){el.textContent=fmtNum(shownCoins)});
       if(k<1)requestAnimationFrame(step);else shownCoins=c})(t0)}}
+var lastBuzz=0;
+document.addEventListener("pointerdown",function(e){
+  if(!e.target.closest||!e.target.closest("button"))return;
+  if(document.body.classList.contains("match"))return;
+  var now=performance.now();if(now-lastBuzz<70)return;lastBuzz=now;
+  if(navigator.vibrate)try{navigator.vibrate(7)}catch(err){}},true);
 document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("[data-cur-plus]")){
     if(!me||curScreen==="scrShop")return;
@@ -1711,7 +2005,11 @@ function doLocalAuth(name,pass,err,note){
   }
   if(note&&me)toast(note);
   $("authPass").value="";$("authConfirm").value="";}
-$("btnLogout").addEventListener("click",function(){sfxClick();openSheet("sair")});
+$("btnCfgLogout").addEventListener("click",function(){sfxClick();openSheet("sair")});
+$("btnCfgFull").addEventListener("click",function(){initAudio();sfxClick();toggleFullscreen()});
+$("btnCfgRotate").addEventListener("click",function(){initAudio();sfxClick();forceLandscape()});
+$("btnPauseFull").addEventListener("click",function(){initAudio();sfxClick();toggleFullscreen()});
+$("btnPauseRotate").addEventListener("click",function(){initAudio();sfxClick();forceLandscape()});
 function doLogout(){netClearSession();closeSheet();
   db.session=null;saveDB();me=null;shownCoins=null;setAuthMode("login");show("scrLogin")}
 function avatarColor(name){var cols=["#ffa514","#1e96e6","#5ac85a","#c850dc","#f05050","#28c8be","#f5be32","#8c6eff"];
@@ -1724,11 +2022,14 @@ function enterLobby(){
   if(curScreen==="scrLogin"&&!enteringLobby&&!reduced){
     enteringLobby=true;var scr=$("scrLogin");scr.classList.add("leaving");
     setTimeout(function(){enteringLobby=false;scr.classList.remove("leaving");
-      rebuildLobbyJet();refreshLobby();show("scrLobby")},340);return}
-  rebuildLobbyJet();refreshLobby();show("scrLobby")}
+      rebuildLobbyJet();refreshLobby();show("scrLobby");maybeShowDaily()},340);return}
+  rebuildLobbyJet();refreshLobby();show("scrLobby");maybeShowDaily()}
 function teamMode(){return me&&me.mode>=3}
 function teamSize(){return teamMode()?me.mode-2:0}
-var SKIN_CLASS=["Caçador","Selva","Deserto","Furtivo","Assalto","Oceano","Real","Neon","Gelo","Fogo","Sombra"];
+var SKIN_CLASS=["Caçador","Explorador","Equilibrado","Furtivo","Assalto","Interceptador","Real","Neon","Defensor","Incendiário","Sombra"];
+var SKIN_RARITY=[["Comum",0],["Comum",0],["Raro",1],["Raro",1],["Raro",1],["Épico",2],["Épico",2],["Épico",2],["Lendário",3],["Lendário",3],["Mítico",4]];
+var SKIN_STAT=[[0,2,2],[3,0,1],[4,1,3],[-2,9,5],[7,3,9],[3,5,4],[9,2,7],[1,8,6],[5,5,2],[4,10,8],[8,7,10]];
+var previewSkin=null,lastEquippedSeen=null,shownStat={hp:null,sp:null,dmg:null};
 var STORY=[
  {nm:"Primeiro voo",sub:"Treino · 2 bots · Fácil",mode:0,bots:2,diff:0},
  {nm:"Patrulha do deserto",sub:"Treino · 3 bots · Fácil",mode:0,bots:3,diff:0},
@@ -1745,22 +2046,75 @@ var MISSIONS=[
  {id:"m4",nm:"Jogar 10 partidas",goal:10,rw:800,get:function(){return me.stats.matches}},
  {id:"m5",nm:"Vencer 5 partidas",goal:5,rw:1200,get:function(){return me.stats.wins}},
  {id:"m6",nm:"Abater 40 jatos",goal:40,rw:1500,get:function(){return me.stats.kills}}];
+var DAILY_POOL=[
+ {id:"d_match",nm:"Jogar 3 partidas hoje",goal:3,rw:300,stat:"matches"},
+ {id:"d_win",nm:"Vencer 1 partida hoje",goal:1,rw:350,stat:"wins"},
+ {id:"d_kills",nm:"Abater 8 jatos hoje",goal:8,rw:400,stat:"kills"},
+ {id:"d_match5",nm:"Jogar 5 partidas hoje",goal:5,rw:500,stat:"matches"},
+ {id:"d_kills15",nm:"Abater 15 jatos hoje",goal:15,rw:600,stat:"kills"},
+ {id:"d_win2",nm:"Vencer 2 partidas hoje",goal:2,rw:600,stat:"wins"}];
+function todayKey(){var d=new Date();
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dailyMission(){ensureMe();var tk=todayKey();
+  if(!me.daily||me.daily.day!==tk){
+    var seed=0;for(var i=0;i<tk.length;i++)seed=(seed*31+tk.charCodeAt(i))>>>0;
+    var pickM=DAILY_POOL[seed%DAILY_POOL.length];
+    me.daily={day:tk,id:pickM.id,base:me.stats[pickM.stat]||0,claimed:false};saveDB();}
+  var m=DAILY_POOL.filter(function(x){return x.id===me.daily.id})[0]||DAILY_POOL[0];
+  var cur=clamp((me.stats[m.stat]||0)-me.daily.base,0,m.goal);
+  return{m:m,cur:cur,ready:cur>=m.goal&&!me.daily.claimed,done:!!me.daily.claimed}}
+function claimDailyMission(){var d=dailyMission();if(!d.ready)return;
+  me.daily.claimed=true;me.coins+=d.m.rw;saveDB();sfxOk();
+  if(navigator.vibrate)try{navigator.vibrate([12,40,12])}catch(e){}
+  toast("Missão do dia feita: +"+fmtNum(d.m.rw)+" ouro");refreshLobby()}
+function dailyRewardAmt(){return 200+pilotLevel().lv*50}
+function maybeShowDaily(){if(!me)return;ensureMe();
+  if(me.lastDaily===todayKey())return;
+  setTimeout(function(){if(curScreen!=="scrLobby"||!me||me.lastDaily===todayKey())return;
+    $("dailyPopTxt").textContent="+"+fmtNum(dailyRewardAmt())+" ouro por entrar hoje";
+    $("dailyPop").classList.remove("hidden")},700)}
+$("btnDailyClaim").addEventListener("click",function(){if(!me)return;initAudio();
+  var amt=dailyRewardAmt();me.lastDaily=todayKey();me.coins+=amt;saveDB();
+  $("dailyPop").classList.add("hidden");sfxOk();
+  if(navigator.vibrate)try{navigator.vibrate([14,45,14])}catch(e){}
+  toast("Recompensa do dia: +"+fmtNum(amt)+" ouro");refreshLobby()});
+$("dailyCard").addEventListener("click",function(){if(!me)return;initAudio();sfxClick();
+  if(dailyMission().ready)claimDailyMission();else openSheet("missoes")});
 function ensureMe(){if(!me)return;
   if(typeof me.gems!=="number")me.gems=0;
   if(typeof me.storyPhase!=="number")me.storyPhase=0;
   if(!Array.isArray(me.missionsClaimed))me.missionsClaimed=[];
   if(["sala","historia","mundo"].indexOf(me.lobbyKind)<0)me.lobbyKind="sala";
   if(!me.stats)me.stats={matches:0,wins:0,kills:0,deaths:0}}
-function pilotLevel(){var xp=me.stats.matches*120+me.stats.wins*180+me.stats.kills*25;
-  return{lv:1+Math.floor(xp/500),prog:(xp%500)/500}}
+function pilotLevel(){var xp=me.stats.matches*24+me.stats.wins*36+me.stats.kills*5;
+  return{lv:1+Math.floor(xp/100),prog:(xp%100)/100,xpIn:xp%100,xpNeed:100}}
 function missionsReady(){ensureMe();
   return MISSIONS.filter(function(m){return m.get()>=m.goal&&me.missionsClaimed.indexOf(m.id)<0}).length}
 function titleMode(){return MODES[me.mode].charAt(0)+MODES[me.mode].slice(1).toLowerCase()}
+var connBusy=false,connServerDown=false;
+function updateConnUI(){
+  var st=!navigator.onLine?"offline":connBusy?"connecting"
+    :(typeof netMode==="function"&&netMode())?(connServerDown?"down":"online"):"local";
+  var labels={online:"Online",connecting:"Conectando…",down:"Servidor dormindo",
+    offline:"Sem internet",local:"Neste aparelho"};
+  var dot=$("connDot"),txt=$("connTxt"),bar=$("offlineBar");
+  if(dot)dot.className="connDot "+(st==="online"?"on":st==="connecting"?"wait":st==="down"?"down":st==="offline"?"off":"");
+  if(txt)txt.textContent=labels[st];
+  if(bar)bar.classList.toggle("hidden",st!=="offline");
+  var chip=$("profileChip");if(chip)chip.title="Conexão: "+labels[st];}
+window.addEventListener("offline",function(){updateConnUI();
+  if(curScreen==="scrLobby")toast("Sem internet · modo neste aparelho")});
+window.addEventListener("online",function(){connServerDown=false;updateConnUI();
+  if(curScreen==="scrLobby")toast("Internet de volta");
+  if(typeof syncFriendsOnline==="function")syncFriendsOnline()});
 function refreshLobby(){if(!me)return;ensureMe();refreshCurrency();
   var pl=pilotLevel();
   $("profileChip").innerHTML=avatarHTML(me.name,false)+
-    '<span class="who"><span class="nm">'+esc(me.name)+'</span>'+
-    '<span class="lvl">Nv '+pl.lv+'<span class="xpBar"><i style="width:'+Math.round(pl.prog*100)+'%"></i></span></span></span>';
+    '<span class="who"><span class="nm">'+esc(me.name)+
+    '<span class="connDot" id="connDot"></span><span class="connTxt" id="connTxt"></span></span>'+
+    '<span class="lvl">Nv '+pl.lv+'<span class="xpBar"><i style="width:'+Math.round(pl.prog*100)+'%"></i></span>'+
+    '<span class="xpNum">'+pl.xpIn+'/'+pl.xpNeed+'</span></span></span>';
+  updateConnUI();
   document.querySelectorAll(".modeBtn").forEach(function(b){
     b.classList.toggle("sel",b.getAttribute("data-kind")===me.lobbyKind)});
   if(me.lobbyKind==="historia"){
@@ -1772,47 +2126,96 @@ function refreshLobby(){if(!me)return;ensureMe();refreshCurrency();
       ?"Repete qualquer fase quando quiser":STORY[f].sub;
   }else if(me.lobbyKind==="mundo"){
     $("salaMode").textContent="Deserto (dia) · voo livre";
-    $("salaDetail").textContent="Sem inimigos · decola, voa e pousa";
+    $("salaDetail").textContent="";
   }else{
     $("salaMode").textContent=titleMode()+" · Deserto (dia)";
     $("salaDetail").textContent=teamMode()
       ?teamSize()+"v"+teamSize()+" · tu no "+(me.team===0?"AZUL":"VERMELHO")+" · 10 pts"
       :me.bots+(me.bots===1?" bot":" bots")+" · "+DIFFS[me.diff];
   }
+  $("salaDetail").classList.toggle("empty",!$("salaDetail").textContent);
+  var dm=dailyMission();
+  $("dailyProg").textContent=dm.cur+"/"+dm.m.goal;
+  $("dailyFill").style.width=Math.round(dm.cur/dm.m.goal*100)+"%";
+  $("dailySub").textContent=dm.done?"Feita hoje · volta amanhã"
+    :dm.ready?"Pronta! Toca pra resgatar +"+fmtNum(dm.m.rw)+" ouro"
+    :dm.m.nm+" · +"+fmtNum(dm.m.rw)+" ouro";
+  $("dailyCard").classList.toggle("ready",dm.ready);
+  $("missionFill").style.width=Math.round(dm.cur/dm.m.goal*100)+"%";
   $("salaId").textContent="Teu ID: "+me.id;
   $("officeHint").textContent="Oficina: "+me.points+" pontos · cada partida encerrada dá +2";
   var n=me.requests.length,b=$("friendBadge");
   b.textContent=n;b.classList.toggle("hidden",n===0);
-  var mr=missionsReady(),mb=$("missionBadge");
+  var mr=missionsReady()+(dm.ready?1:0),mb=$("missionBadge");
   mb.textContent=mr;mb.classList.toggle("hidden",mr===0);
   var canBuy=SKINS.some(function(_,i){return me.ownedSkins.indexOf(i)<0&&skinPrice(i)<=me.coins})||
     LOADOUTS.some(function(_,i){return me.ownedLoads.indexOf(i)<0&&loadPrice(i)<=me.coins});
   $("shopDot").classList.toggle("hidden",!canBuy);
-  var owned=me.ownedSkins.slice().sort(function(a,b2){return a-b2});
-  $("skinVal").textContent=(owned.indexOf(me.skin)+1)+"/"+owned.length;
-  $("plateName").textContent=SKINS[me.skin];
-  $("plateClass").textContent=SKIN_CLASS[me.skin]+" · "+LOADOUTS[me.loadout];
-  var hp=50+me.upgrades[1]*9+me.skin*2,
-      sp=55+me.upgrades[0]*7+me.upgrades[4]*4,
-      dmg=55+me.upgrades[2]*6+me.upgrades[3]*6+(me.loadout===1?8:me.loadout===2?12:0);
+  if(previewSkin===null||lastEquippedSeen!==me.skin){previewSkin=me.skin;lastEquippedSeen=me.skin}
+  var pv=previewSkin,ownedPv=me.ownedSkins.indexOf(pv)>=0;
+  $("plateName").textContent=SKINS[pv];
+  var rar=$("plateRarity");rar.textContent=SKIN_RARITY[pv][0];
+  rar.className="plateRarity r"+SKIN_RARITY[pv][1];
+  $("plateLock").classList.toggle("hidden",ownedPv);
+  $("plateClass").textContent=SKIN_CLASS[pv];
+  $("plateDots").innerHTML=SKINS.map(function(nm,i){
+    return '<button type="button" data-dot="'+i+'" aria-label="'+esc(nm)+'" class="'+
+      (i===pv?"on ":"")+(me.ownedSkins.indexOf(i)>=0?"owned":"")+'"><i></i></button>'}).join("");
+  document.querySelectorAll("[data-dot]").forEach(function(b){
+    b.addEventListener("click",function(){var i=+b.getAttribute("data-dot");
+      if(i===previewSkin)return;initAudio();sfxClick();
+      previewTo(i,i>previewSkin?1:-1)})});
+  var act=$("plateAction");
+  if(pv===me.skin){act.className="plateAction equipped";act.textContent="Equipado ✓"}
+  else if(ownedPv){act.className="plateAction equip";act.textContent="Equipar"}
+  else{act.className="plateAction unlock";
+    act.textContent="Desbloquear · "+fmtNum(skinPrice(pv))}
+  var hp=clamp(48+me.upgrades[1]*8+SKIN_STAT[pv][0],4,100),
+      sp=clamp(52+me.upgrades[0]*7+me.upgrades[4]*4+SKIN_STAT[pv][1],4,100),
+      dmg=clamp(52+me.upgrades[2]*6+me.upgrades[3]*6+SKIN_STAT[pv][2]+(me.loadout===1?8:me.loadout===2?12:0),4,100);
   requestAnimationFrame(function(){
-    $("statHp").style.width=clamp(hp,4,100)+"%";
-    $("statSp").style.width=clamp(sp,4,100)+"%";
-    $("statDmg").style.width=clamp(dmg,4,100)+"%"});
+    $("statHp").style.width=hp+"%";
+    $("statSp").style.width=sp+"%";
+    $("statDmg").style.width=dmg+"%"});
+  animateStatNum("statHpNum","hp",hp);
+  animateStatNum("statSpNum","sp",sp);
+  animateStatNum("statDmgNum","dmg",dmg);
   $("loadVal").textContent=LOADOUTS[me.loadout];$("loadDesc").textContent=LOAD_DESC[me.loadout];
   $("sensVal").textContent=Math.round(me.sens*100)+"%";
   $("btnInvert").textContent="Controle "+(me.invert?"INVERTIDO":"NORMAL");
   $("btnAssist").textContent="Mira "+ASSISTS[me.assist+1];
   $("btnSoundLobby").textContent="Som: "+(soundOn?"LIGADO":"DESLIGADO");
   if(!$("lobbySheet").classList.contains("hidden"))renderSheetLists();}
-function cycleSkin(d){var owned=me.ownedSkins.slice().sort(function(a,b){return a-b});
-  var i=owned.indexOf(me.skin);i=(i+d+owned.length)%owned.length;me.skin=owned[i];
-  me.customSel[0]=me.skin;
-  if(me.customOwned[0].indexOf(me.skin)<0)me.customOwned[0].push(me.skin);
-  saveDB();rebuildLobbyJet();refreshLobby();sfxClick();
-  if(owned.length<SKINS.length)toast(SKINS[me.skin]+" - mais avioes na LOJA")}
+function animateStatNum(id,key,to){var el=$(id);if(!el)return;
+  var from=shownStat[key]===null?to:shownStat[key];shownStat[key]=to;
+  if(from===to){el.textContent=to;return}
+  var t0=performance.now();
+  (function step(t){var k=Math.min(1,(t-t0)/480);k=1-Math.pow(1-k,3);
+    el.textContent=Math.round(from+(to-from)*k);
+    if(k<1)requestAnimationFrame(step)})(t0)}
+function previewTo(i,dir){previewSkin=i;
+  var plate=$("lobbyPlate");
+  plate.classList.remove("swapL","swapR");void plate.offsetWidth;
+  plate.classList.add(dir>0?"swapL":"swapR");
+  rebuildLobbyJet(dir);refreshLobby();
+  if(navigator.vibrate)try{navigator.vibrate(7)}catch(e){}}
+function cycleSkin(d){if(!me)return;initAudio();sfxClick();
+  var cur=previewSkin===null?me.skin:previewSkin;
+  previewTo((cur+d+SKINS.length)%SKINS.length,d)}
 $("skinL").addEventListener("click",function(){cycleSkin(-1)});
 $("skinR").addEventListener("click",function(){cycleSkin(1)});
+$("plateAction").addEventListener("click",function(){if(!me)return;initAudio();
+  var pv=previewSkin===null?me.skin:previewSkin;
+  if(pv===me.skin){sfxClick();toast(SKINS[pv]+" já está equipado");return}
+  var owned=me.ownedSkins.indexOf(pv)>=0;
+  if(!owned){if(!spend(skinPrice(pv))){refreshLobby();return}
+    me.ownedSkins.push(pv)}
+  me.skin=pv;lastEquippedSeen=pv;me.customSel[0]=pv;
+  if(me.customOwned[0].indexOf(pv)<0)me.customOwned[0].push(pv);
+  saveDB();rebuildLobbyJet();refreshLobby();sfxOk();
+  if(navigator.vibrate)try{navigator.vibrate([12,40,12])}catch(e){}
+  toast(owned?SKINS[pv]+" equipado · voando nele"
+    :"Desbloqueado: "+SKINS[pv]+" · voando nele")});
 function cycleLoad(d){var owned=me.ownedLoads.slice().sort(function(a,b){return a-b});
   var i=owned.indexOf(me.loadout);i=(i+d+owned.length)%owned.length;me.loadout=owned[i];
   saveDB();refreshLobby();sfxClick();toast(LOADOUTS[me.loadout]+" - "+LOAD_DESC[me.loadout])}
@@ -1825,13 +2228,56 @@ $("btnAssist").addEventListener("click",function(){me.assist=me.assist>=2?-1:me.
   toast("Mira "+ASSISTS[me.assist+1]+(me.mode===3?" (no 1V1 fica desligada)":""))});
 $("btnPlay").addEventListener("click",function(){initAudio();sfxClick();
   if(navigator.vibrate)try{navigator.vibrate(14)}catch(e){}
-  ensureMe();
+  ensureMe();closeFriendPop();
+  if(previewSkin!==null&&previewSkin!==me.skin&&me.ownedSkins.indexOf(previewSkin)<0)
+    toast("Voando com o "+SKINS[me.skin]+" · desbloqueia o "+SKINS[previewSkin]+" na placa pra trocar");
   if(me.lobbyKind==="historia"){openSheet("historia");return}
   if(me.lobbyKind==="mundo"){pendingFree=true;pendingStory=-1;startMatch();return}
   renderRoom();show("scrRoom")});
 $("btnGarage").addEventListener("click",function(){sfxClick();renderGarage();show("scrGarage")});
 $("btnShop").addEventListener("click",function(){sfxClick();renderShop();show("scrShop")});
-$("btnFriends").addEventListener("click",function(){sfxClick();renderFriends();show("scrFriends");syncFriendsOnline()});
+$("btnFriends").addEventListener("click",function(){initAudio();sfxClick();
+  if(me&&me.requests.length){toggleFriendPop();return}
+  closeFriendPop();renderFriends();show("scrFriends");syncFriendsOnline()});
+function closeFriendPop(){var pop=$("friendPop");if(pop)pop.classList.add("hidden")}
+function toggleFriendPop(){var pop=$("friendPop");
+  if(!pop.classList.contains("hidden")){closeFriendPop();return}
+  renderFriendPop();pop.classList.remove("hidden")}
+function acceptRequest(id){var i=me.requests.findIndex(function(r){return r.id===id});
+  if(i<0)return;var r=me.requests.splice(i,1)[0];
+  if(netMode()&&!r.bot)api("/api/friends/respond","POST",{fromId:id,accept:true}).then(syncFriendsOnline).catch(function(){});
+  if(!me.friends.some(function(f){return f.id===id}))me.friends.push(r);
+  saveDB();sfxOk();toast(r.name+" agora é teu amigo!");
+  if(me.requests.length)renderFriendPop();else closeFriendPop();
+  refreshLobby();if(curScreen==="scrFriends")renderFriends()}
+function refuseRequest(id){var r=me.requests.find(function(x){return x.id===id});
+  if(netMode()&&r&&!r.bot)api("/api/friends/respond","POST",{fromId:id,accept:false}).then(syncFriendsOnline).catch(function(){});
+  me.requests=me.requests.filter(function(x){return x.id!==id});
+  saveDB();sfxClick();toast("Pedido de "+(r?r.name:"")+" recusado");
+  if(me.requests.length)renderFriendPop();else closeFriendPop();
+  refreshLobby();if(curScreen==="scrFriends")renderFriends()}
+function renderFriendPop(){var pop=$("friendPop");if(!pop||!me)return;
+  pop.innerHTML='<h4>Quem te chamou</h4>'+me.requests.slice(0,2).map(function(r){
+    return '<div class="person req">'+avatarHTML(r.name,r.bot)+
+    '<span class="grow"><span class="nm">'+esc(r.name)+'</span><br>'+
+    '<span class="meta">'+(r.bot?"piloto bot quer ser teu amigo":"quer ser teu amigo")+'</span></span>'+
+    '<button class="btn red mini" data-pop-refuse="'+esc(r.id)+'" type="button">RECUSAR</button>'+
+    '<button class="btn green mini" data-pop-accept="'+esc(r.id)+'" type="button">ACEITAR</button></div>'}).join("")+
+    (me.requests.length>2?'<div class="meta" style="color:#ffe1aa;font-weight:700;font-size:12px;margin-bottom:8px">+ '+(me.requests.length-2)+' pedido(s) depois desses</div>':'')+
+    '<div class="popFoot"><button class="btn blue" id="popCopyId" type="button">Copiar meu ID</button>'+
+    '<button class="btn blue" id="popAllFriends" type="button">Todos os amigos</button></div>';
+  pop.querySelectorAll("[data-pop-accept]").forEach(function(b){
+    b.addEventListener("click",function(){acceptRequest(b.getAttribute("data-pop-accept"))})});
+  pop.querySelectorAll("[data-pop-refuse]").forEach(function(b){
+    b.addEventListener("click",function(){refuseRequest(b.getAttribute("data-pop-refuse"))})});
+  $("popCopyId").addEventListener("click",function(){sfxClick();
+    copyText(me.id,function(){toast("ID copiado: "+me.id+" · manda pro amigo te adicionar")})});
+  $("popAllFriends").addEventListener("click",function(){sfxClick();closeFriendPop();
+    renderFriends();show("scrFriends");syncFriendsOnline()});}
+document.addEventListener("pointerdown",function(e){
+  var pop=$("friendPop");if(!pop||pop.classList.contains("hidden"))return;
+  if(e.target.closest&&!e.target.closest("#friendPop")&&!e.target.closest("#btnFriends"))
+    closeFriendPop()},true);
 $("btnCustom").addEventListener("click",function(){sfxClick();renderCustom();show("scrCustom")});
 $("btnCustomGarage").addEventListener("click",function(){sfxClick();renderCustom();show("scrCustom")});
 /* ===== menu principal v2 ===== */
@@ -1841,7 +2287,7 @@ document.querySelectorAll(".modeBtn").forEach(function(b){
     me.lobbyKind=b.getAttribute("data-kind");saveDB();refreshLobby();
     if(navigator.vibrate)try{navigator.vibrate(8)}catch(e){}})});
 function closeSheet(){$("lobbySheet").classList.add("hidden");sheetKind=null}
-function openSheet(kind){if(!me)return;ensureMe();sheetKind=kind;
+function openSheet(kind){if(!me)return;ensureMe();sheetKind=kind;closeFriendPop();
   var titles={hangar:"Hangar",config:"Configurações",cofre:"Cofre",eventos:"Eventos",
     missoes:"Missões",historia:"História · Capítulo 1",sair:"Sair da conta?"};
   $("sheetTitle").textContent=titles[kind]||"Menu";
@@ -1898,7 +2344,16 @@ function renderSheetLists(){if(!me||!sheetKind)return;ensureMe();
       me.mode=2;if(me.diff<1)me.diff=1;saveDB();pendingFree=false;pendingStory=-1;startMatch()});
   }
   if(sheetKind==="missoes"){
-    $("paneDynamic").innerHTML='<div class="listCol">'+MISSIONS.map(function(m){
+    var dm2=dailyMission();
+    $("paneDynamic").innerHTML='<div class="secLbl" style="margin-top:0">MISSÃO DO DIA</div>'+
+    '<div class="missRow"><div class="top"><span class="nm">'+dm2.m.nm+'</span>'+
+    (dm2.done?'<span class="claimBtn done">FEITA</span>'
+      :dm2.ready?'<button class="claimBtn" id="btnDailyMissionClaim" type="button">RESGATAR</button>'
+      :'<span class="rw">+'+fmtNum(dm2.m.rw)+' ouro</span>')+'</div>'+
+    '<div class="missBar"><i style="width:'+Math.round(dm2.cur/dm2.m.goal*100)+'%"></i></div>'+
+    '<div class="sub">'+dm2.cur+'/'+dm2.m.goal+' · renova amanhã'+
+    (dm2.ready?" · recompensa pronta: +"+fmtNum(dm2.m.rw)+" ouro":"")+'</div></div>'+
+    '<div class="secLbl">MISSÕES</div><div class="listCol">'+MISSIONS.map(function(m){
       var cur=Math.min(m.get(),m.goal),done=me.missionsClaimed.indexOf(m.id)>=0,ready=cur>=m.goal&&!done;
       return '<div class="missRow"><div class="top"><span class="nm">'+m.nm+'</span>'+
       (done?'<span class="claimBtn done">FEITA</span>'
@@ -1906,6 +2361,8 @@ function renderSheetLists(){if(!me||!sheetKind)return;ensureMe();
         :'<span class="rw">+'+fmtNum(m.rw)+' ouro</span>')+'</div>'+
       '<div class="missBar"><i style="width:'+Math.round(cur/m.goal*100)+'%"></i></div>'+
       '<div class="sub">'+cur+'/'+m.goal+(ready?" · recompensa pronta: +"+fmtNum(m.rw)+" ouro":"")+'</div></div>'}).join("")+'</div>';
+    var dmc=$("btnDailyMissionClaim");
+    if(dmc)dmc.addEventListener("click",function(){claimDailyMission()});
     document.querySelectorAll("[data-claim]").forEach(function(b){
       b.addEventListener("click",function(){
         var m=MISSIONS.filter(function(x){return x.id===b.getAttribute("data-claim")})[0];
@@ -1979,7 +2436,7 @@ function renderRoom(){
     if(i===1)return '<button class="mapCard open" data-map="'+i+'" type="button"><span class="cloud"></span><span class="sun"></span>'+
       '<span class="maint">LIBERADO</span><span class="foot"><b>'+m+'</b><span>'+subs[i]+'</span></span></button>';
     return '<button class="mapCard" data-map="'+i+'" type="button">'+
-      '<span class="maint">'+wrench+'EM MANUTENCAO</span><span class="foot"><b>'+m+'</b><span>'+subs[i]+'</span></span></button>'}).join("");
+      '<span class="maint">'+wrench+'EM MANUTENÇÃO</span><span class="foot"><b>'+m+'</b><span>'+subs[i]+'</span></span></button>'}).join("");
   document.querySelectorAll("[data-map]").forEach(function(b){
     b.addEventListener("click",function(){var i=+b.getAttribute("data-map");sfxClick();
       if(i!==1)toast(MAPS[i]+" em manutenção · volta depois, caprichado");
@@ -1993,13 +2450,13 @@ function renderRoom(){
   $("sideBlue").classList.toggle("off",me.team!==0);
   $("sideRed").classList.toggle("off",me.team!==1);
   $("roomNote").innerHTML=(me.mode===3
-    ?"1V1 sem mira assistida - canhao infinito - respawn - 10 pontos vence"
-    :teamMode()?"Times com respawn - 10 pontos vence - canhao infinito - resto completa com bots"
+    ?"1V1 sem mira assistida · canhão infinito · respawn · 10 pontos vence"
+    :teamMode()?"Times com respawn · 10 pontos vence · canhão infinito · resto completa com bots"
     :"Deserto de dia, céu limpo. Os outros mapas voltam depois da manutenção, caprichados.")+
     '<br><b>Cada partida encerrada dá +2 pontos de oficina.</b>';
   $("startSub").textContent=teamMode()
-    ?MODES[me.mode]+" - tu no "+(me.team===0?"AZUL":"VERMELHO")+" - Deserto (dia)"
-    :MODES[me.mode]+" - Deserto (dia)";
+    ?MODES[me.mode]+" · tu no "+(me.team===0?"AZUL":"VERMELHO")+" · Deserto (dia)"
+    :MODES[me.mode]+" · Deserto (dia)";
   $("netBox").classList.toggle("hidden",!netMode());updateNetStatus();
   refreshLobby();}
 $("botsL").addEventListener("click",function(){me.bots=clamp(me.bots-1,1,6);saveDB();renderRoom();sfxClick()});
@@ -2018,7 +2475,7 @@ function renderShop(){
     var owned=me.ownedSkins.indexOf(i)>=0,sel=me.skin===i;
     return '<button class="card'+(sel?" sel":"")+'" data-shopskin="'+i+'" type="button">'+
     '<span class="nm"><span class="dot" style="background:'+SKIN_COL[i]+'"></span>'+n+'</span>'+
-    '<span class="sub">'+(sel?"USANDO AGORA":owned?"JA E TEU - usar":skinPrice(i)+" moedas")+'</span></button>'}).join("");
+    '<span class="sub">'+(sel?"USANDO AGORA":owned?"JÁ É TEU · usar":skinPrice(i)+" moedas")+'</span></button>'}).join("");
   $("shopMaps").innerHTML=MAPS.map(function(n,i){
     var ok=i===1;
     return '<button class="card'+(ok?" sel":"")+'" data-shopmap="'+i+'" type="button">'+
@@ -2026,7 +2483,7 @@ function renderShop(){
   $("shopLoads").innerHTML=LOADOUTS.map(function(n,i){
     var owned=me.ownedLoads.indexOf(i)>=0,sel=me.loadout===i;
     return '<button class="card'+(sel?" sel":"")+'" data-shopload="'+i+'" type="button">'+
-    '<span class="nm">'+n+'</span><span class="sub">'+LOAD_DESC[i]+(sel?" - USANDO AGORA":owned?" - JA E TEU":" - "+loadPrice(i)+" moedas")+'</span></button>'}).join("");
+    '<span class="nm">'+n+'</span><span class="sub">'+LOAD_DESC[i]+(sel?" - USANDO AGORA":owned?" · JÁ É TEU":" - "+loadPrice(i)+" moedas")+'</span></button>'}).join("");
   document.querySelectorAll("[data-shopskin]").forEach(function(b){b.addEventListener("click",function(){
     var i=+b.getAttribute("data-shopskin"),was=me.ownedSkins.indexOf(i)>=0;
     if(!was&&!spend(skinPrice(i)))return;
@@ -2037,7 +2494,7 @@ function renderShop(){
     toast(was?SKINS[i]+" usando agora":SKINS[i]+" comprado! Saldo: "+me.coins+" moedas")})});
   document.querySelectorAll("[data-shopmap]").forEach(function(b){b.addEventListener("click",function(){
     var i=+b.getAttribute("data-shopmap");sfxClick();
-    toast(i===1?"Deserto (dia) usando agora":MAPS[i]+" em manutencao - volta depois")})});
+    toast(i===1?"Deserto (dia) usando agora":MAPS[i]+" em manutenção · volta depois")})});
   document.querySelectorAll("[data-shopload]").forEach(function(b){b.addEventListener("click",function(){
     var i=+b.getAttribute("data-shopload"),was=me.ownedLoads.indexOf(i)>=0;
     if(!was&&!spend(loadPrice(i)))return;
@@ -2058,7 +2515,7 @@ function renderGarage(){
     me.skin=i;me.customSel[0]=i;
     if(me.customOwned[0].indexOf(i)<0)me.customOwned[0].push(i);
     saveDB();rebuildLobbyJet();renderGarage();refreshLobby();sfxOk();
-    toast(SKINS[i]+" e teu aviao agora")})});
+    toast(SKINS[i]+" é teu avião agora")})});
   $("ptsHead").textContent="Pontos de oficina: "+me.points;
   $("upList").innerHTML=UPG_NAMES.map(function(n,i){
     var lv=me.upgrades[i],cost=lv+1;
@@ -2071,7 +2528,7 @@ function renderGarage(){
     var i=+b.getAttribute("data-up"),cost=me.upgrades[i]+1;
     if(me.points<cost){toast("Sem pontos: precisa de "+cost+". Cada partida dá +2.");sfxClick();return}
     me.points-=cost;me.upgrades[i]++;saveDB();renderGarage();refreshLobby();sfxOk();
-    toast(UPG_NAMES[i]+" melhorado pro nivel "+me.upgrades[i]+"!")})});
+    toast(UPG_NAMES[i]+" melhorado pro nível "+me.upgrades[i]+"!")})});
   $("garagePlate").textContent=SKINS[me.skin];
   $("garageStats").innerHTML="Velocidade "+(55+me.upgrades[0]*7+me.upgrades[4]*4)+
     "&nbsp;&nbsp;&nbsp;Blindagem "+(50+me.upgrades[1]*9)+
@@ -2091,7 +2548,7 @@ function renderCustom(){
     var sel=me.customSel[customCat]===i,owned=me.customOwned[customCat].indexOf(i)>=0;
     return '<button class="card'+(sel?" sel":"")+'" data-opt="'+i+'" type="button">'+
     '<span class="nm" style="font-size:13px"><span class="dot" style="background:'+customColor(customCat,i)+';width:16px;height:16px"></span>'+n+'</span>'+
-    '<span class="sub">'+(sel?"USANDO AGORA":owned?"JA E TEU - usar":"comprar - "+customPrice(i)+" moedas")+'</span></button>'}).join("");
+    '<span class="sub">'+(sel?"USANDO AGORA":owned?"JÁ É TEU · usar":"comprar - "+customPrice(i)+" moedas")+'</span></button>'}).join("");
   document.querySelectorAll("[data-opt]").forEach(function(b){b.addEventListener("click",function(){
     var i=+b.getAttribute("data-opt"),was=me.customOwned[customCat].indexOf(i)>=0;
     if(!was&&customCat===0&&me.ownedSkins.indexOf(i)>=0)was=true;
@@ -2106,12 +2563,12 @@ function renderCustom(){
 /* ===== amigos ===== */
 function idForFriend(f){return f.id}
 function renderFriends(){
-  $("friendsSub").textContent="Piloto "+me.name+" - teu ID: "+me.id;
+  $("friendsSub").textContent="Piloto "+me.name+" · teu ID: "+me.id;
   $("friendsTitle").textContent="MEUS AMIGOS ("+me.friends.length+")";
   $("friendList").innerHTML=me.friends.length?me.friends.map(function(f){
     return '<div class="person">'+avatarHTML(f.name,f.bot)+
     '<span class="grow"><span class="nm">'+esc(f.name)+' &nbsp;<span style="color:#96ffbe;font-size:12px">'+esc(f.id)+'</span></span><br>'+
-    '<span class="meta"><span class="onDot"></span>'+(f.bot?"piloto bot - no hangar":"piloto")+'</span></span>'+
+    '<span class="meta"><span class="onDot"></span>'+(f.bot?"piloto bot · no hangar":"piloto")+'</span></span>'+
     '<button class="btn red mini" data-remove="'+esc(f.id)+'" type="button">REMOVER</button></div>'}).join("")
     :'<div class="emptyTxt">Nenhum amigo ainda.<br>Aceita um pedido ali do lado<br>ou adiciona pelo ID dele.</div>';
   $("reqTitle").textContent="PEDIDOS RECEBIDOS ("+me.requests.length+")";
@@ -2122,20 +2579,20 @@ function renderFriends(){
     '<button class="btn red mini" data-refuse="'+esc(r.id)+'" type="button">RECUSAR</button>'+
     '<button class="btn green mini" data-accept="'+esc(r.id)+'" type="button">ACEITAR</button></div>'}).join("")+
     (me.requests.length>3?'<div class="meta" style="color:#ffe1aa;font-weight:700;font-size:12px">+ '+(me.requests.length-3)+' pedido(s) depois desses</div>':'')
-    :'<div class="emptyTxt" style="padding:10px">Nenhum pedido esperando. Quando alguem te chamar, aparece aqui.</div>';
+    :'<div class="emptyTxt" style="padding:10px">Nenhum pedido esperando. Quando alguém te chamar, aparece aqui.</div>';
   $("myIdLine").textContent="TEU ID: "+me.id;
   $("botGrid").innerHTML=BOT_NAMES.map(function(n,i){
     var isF=me.friends.some(function(f){return f.id===botId(i)});
     var asked=me.requests.some(function(r){return r.id===botId(i)});
     return '<button class="person" data-botadd="'+i+'" type="button"'+(isF?' style="background:rgba(20,80,48,.92);border-color:#5affa0"':'')+'>'+
     avatarHTML(n,true)+'<span class="grow"><span class="nm" style="font-size:13.5px">'+n+'</span><br>'+
-    '<span class="meta">'+(isF?"ja e amigo":asked?"pedido recebido":"piloto bot - adicionar")+'</span></span></button>'}).join("");
+    '<span class="meta">'+(isF?"já é amigo":asked?"pedido recebido":"piloto bot · adicionar")+'</span></span></button>'}).join("");
   document.querySelectorAll("[data-accept]").forEach(function(b){b.addEventListener("click",function(){
     var id=b.getAttribute("data-accept"),i=me.requests.findIndex(function(r){return r.id===id});
     if(i<0)return;var r=me.requests.splice(i,1)[0];
     if(netMode()&&!r.bot)api("/api/friends/respond","POST",{fromId:id,accept:true}).then(syncFriendsOnline).catch(function(){});
     if(!me.friends.some(function(f){return f.id===id}))me.friends.push(r);
-    saveDB();renderFriends();refreshLobby();sfxOk();toast(r.name+" agora e teu amigo!")})});
+    saveDB();renderFriends();refreshLobby();sfxOk();toast(r.name+" agora é teu amigo!")})});
   document.querySelectorAll("[data-refuse]").forEach(function(b){b.addEventListener("click",function(){
     var id=b.getAttribute("data-refuse");
     var r=me.requests.find(function(x){return x.id===id});
@@ -2158,22 +2615,22 @@ function addFriend(raw){
   var asId=raw.toUpperCase().replace(/\s+/g,"");
   if(asId.indexOf("GJ")===0&&asId.indexOf("-")<0)asId="GJ-"+asId.slice(2);
   var botIdx=-1;BOT_NAMES.forEach(function(n,i){if(n.toLowerCase()===raw.toLowerCase()||botId(i)===asId)botIdx=i});
-  if(asId===me.id||raw.toLowerCase()===me.name.toLowerCase()){toast("Tu nao pode adicionar tu mesmo");return}
+  if(asId===me.id||raw.toLowerCase()===me.name.toLowerCase()){toast("Tu não pode adicionar tu mesmo");return}
   if(botIdx>=0){
     var bid=botId(botIdx),bname=BOT_NAMES[botIdx];
-    if(me.friends.some(function(f){return f.id===bid})){toast(bname+" ja e teu amigo");return}
-    if(me.requests.some(function(r){return r.id===bid})){toast(bname+" ja te mandou pedido: aceita ali em cima");return}
+    if(me.friends.some(function(f){return f.id===bid})){toast(bname+" já é teu amigo");return}
+    if(me.requests.some(function(r){return r.id===bid})){toast(bname+" já te mandou pedido: aceita ali em cima");return}
     me.friends.push({name:bname,id:bid,bot:true});
     saveDB();renderFriends();sfxOk();toast(bname+" (piloto bot) aceitou teu pedido!");return}
   if(netMode()){
     api("/api/friends/request","POST",{targetId:asId.indexOf("GJ-")===0?asId:raw}).then(function(){
-      toast("Pedido enviado!");syncFriendsOnline()}).catch(function(e){toast(e.message||"Nao deu pra enviar o pedido")});
+      toast("Pedido enviado!");syncFriendsOnline()}).catch(function(e){toast(e.message||"Não deu pra enviar o pedido")});
     return}
   var acc=accountById(asId)||accountByName(raw);
-  if(!acc){toast("Piloto nao encontrado. Confere o ID ou o nome.");return}
-  if(me.friends.some(function(f){return f.id===acc.id})){toast(acc.name+" ja e teu amigo");return}
-  if(me.requests.some(function(r){return r.id===acc.id})){toast(acc.name+" ja te mandou pedido: aceita ali em cima");return}
-  if(me.pending.indexOf(acc.id)>=0){toast("Pedido pra "+acc.name+" ja foi enviado");return}
+  if(!acc){toast("Piloto não encontrado. Confere o ID ou o nome.");return}
+  if(me.friends.some(function(f){return f.id===acc.id})){toast(acc.name+" já é teu amigo");return}
+  if(me.requests.some(function(r){return r.id===acc.id})){toast(acc.name+" já te mandou pedido: aceita ali em cima");return}
+  if(me.pending.indexOf(acc.id)>=0){toast("Pedido pra "+acc.name+" já foi enviado");return}
   if(!acc.requests.some(function(r){return r.id===me.id}))
     acc.requests.push({name:me.name,id:me.id,bot:false});
   me.pending.push(acc.id);saveDB();renderFriends();sfxOk();
@@ -2228,7 +2685,7 @@ function setAuthWaiting(on,txt){
   var g=$("btnGuest");if(g)g.disabled=!!on;}
 function wakeServer(url,err){
   var started=Date.now(),attempt=0;
-  net.url=url;
+  net.url=url;connBusy=true;connServerDown=false;updateConnUI();
   function tick(){
     var sec=Math.round((Date.now()-started)/1000);
     setAuthWaiting(true,sec<4?"Aquecendo os motores…":
@@ -2242,7 +2699,8 @@ function wakeServer(url,err){
         if(e&&e.status){clearInterval(iv);return true}
         if(Date.now()-started>=75000){clearInterval(iv);return false}
         return new Promise(function(res){setTimeout(res,1500)}).then(tryOnce)});}
-  return tryOnce().then(function(ok){clearInterval(iv);return ok});}
+  return tryOnce().then(function(ok){clearInterval(iv);
+    connBusy=false;connServerDown=!ok;updateConnUI();return ok});}
 function doServerAuth(url,name,pass,err){
   if(authMode==="create"&&pass!==$("authConfirm").value){showAuthErr("As senhas não batem. Confere aí.","authConfirm");return}
   net.url=url;net.token="";err.textContent="";
@@ -2265,6 +2723,7 @@ function doServerAuth(url,name,pass,err){
       me=acc;db.session=remember?key:null;saveDB();netSaveSession();
       $("authPass").value="";$("authConfirm").value="";err.textContent="";
       setAuthWaiting(false);
+      connServerDown=false;updateConnUI();
       enterLobby();syncFriendsOnline();
       toast("Bem-vindo, "+me.name+"! ID "+me.id);sfxOk();
     }).catch(function(e){
@@ -2279,8 +2738,9 @@ function netPerson(p){if(!p)return null;
   if(id===undefined||id===null)return null;
   return {name:String(p.username||p.name||("Piloto "+id)),id:String(id),bot:false}}
 function syncFriendsOnline(){
-  if(!netMode()||!me)return Promise.resolve();
+  if(!netMode()||!me){updateConnUI();return Promise.resolve()}
   return api("/api/friends","GET").then(function(d){
+    connServerDown=false;updateConnUI();
     var fr=Array.isArray(d)?d:(d.friends||[]);
     var rq=Array.isArray(d)?[]:(d.requests||d.incoming||d.pendingRequests||[]);
     var botF=me.friends.filter(function(f){return f.bot});
@@ -2291,7 +2751,7 @@ function syncFriendsOnline(){
       return !botR.some(function(b){return b.id===r.id})}));
     saveDB();refreshLobby();
     if(curScreen==="scrFriends")renderFriends();
-  }).catch(function(){})}
+  }).catch(function(){connServerDown=true;updateConnUI()})}
 function netModeName(){return teamMode()?MODES[me.mode].toLowerCase():"1v1"}
 function netSideName(){return me.team===1?"vermelho":"azul"}
 function applyRoomInfo(room){
@@ -2309,8 +2769,8 @@ function applyRoomInfo(room){
 function updateNetStatus(){
   var st=$("netStatus");if(!st)return;
   if(net.roomCode){
-    st.textContent="CODIGO DA SALA: "+net.roomCode+" - "+Math.max(1,net.players)+" piloto(s)"+
-      (net.isHost?" - tu e o anfitriao":" - esperando o anfitriao iniciar");
+    st.textContent="CÓDIGO DA SALA: "+net.roomCode+" - "+Math.max(1,net.players)+" piloto(s)"+
+      (net.isHost?" · tu é o anfitrião":" · esperando o anfitrião iniciar");
     $("btnNetCopy").classList.remove("hidden");
     $("netCodeInput").value=net.roomCode;
   }else{
@@ -2335,19 +2795,19 @@ $("btnNetCreate").addEventListener("click",function(){sfxClick();
   $("netStatus").textContent="CRIANDO SALA ONLINE...";
   api("/api/rooms","POST",{mode:netModeName(),side:netSideName()},60000).then(function(d){
     var code=d.code||(d.room&&d.room.code);
-    if(!code)throw new Error("Servidor nao devolveu o codigo da sala");
+    if(!code)throw new Error("Servidor não devolveu o código da sala");
     net.roomCode=String(code);net.isHost=true;net.players=1;
     net.startedFlag=false;net.startedMatch=false;
     applyRoomInfo(d.room);renderRoom();
     updateNetStatus();startRoomPoll();sfxOk();
-    toast("Sala criada! Codigo: "+net.roomCode+" - manda pro amigo entrar");
+    toast("Sala criada! Código: "+net.roomCode+" · manda pro amigo entrar");
   }).catch(function(e){updateNetStatus();
-    toast(e&&e.status?(e.message||"Nao deu pra criar a sala")
-      :"Servidor nao respondeu - tenta de novo ou toca INICIAR pra jogar contra bots neste aparelho")})});
+    toast(e&&e.status?(e.message||"Não deu pra criar a sala")
+      :"Servidor não respondeu · tenta de novo ou toca INICIAR pra jogar contra bots neste aparelho")})});
 $("btnNetJoin").addEventListener("click",function(){sfxClick();
   if(!netMode()){toast("Entra na conta online primeiro pra entrar na sala");return}
   var code=$("netCodeInput").value.trim().toUpperCase();
-  if(!code){toast("Digita o codigo da sala");return}
+  if(!code){toast("Digita o código da sala");return}
   $("netStatus").textContent="ENTRANDO NA SALA "+code+"...";
   api("/api/rooms/join","POST",{code:code,side:netSideName()},60000).then(function(d){
     var room=(d&&d.room)||d||{};
@@ -2356,12 +2816,12 @@ $("btnNetJoin").addEventListener("click",function(){sfxClick();
     net.startedMatch=false;
     applyRoomInfo(room);renderRoom();
     updateNetStatus();startRoomPoll();sfxOk();
-    toast("Entrou na sala "+net.roomCode+"! Esperando o anfitriao iniciar");
+    toast("Entrou na sala "+net.roomCode+"! Esperando o anfitrião iniciar");
   }).catch(function(e){updateNetStatus();
-    toast(e&&e.status?(e.message||"Nao deu pra entrar nessa sala")
-      :"Servidor nao respondeu - tenta de novo ou toca INICIAR pra jogar contra bots neste aparelho")})});
+    toast(e&&e.status?(e.message||"Não deu pra entrar nessa sala")
+      :"Servidor não respondeu · tenta de novo ou toca INICIAR pra jogar contra bots neste aparelho")})});
 $("btnNetCopy").addEventListener("click",function(){
-  if(net.roomCode)copyText(net.roomCode,function(){toast("Codigo "+net.roomCode+" copiado!");sfxOk()})});
+  if(net.roomCode)copyText(net.roomCode,function(){toast("Código "+net.roomCode+" copiado!");sfxOk()})});
 function stopNetSync(){if(net.syncTimer){clearInterval(net.syncTimer);net.syncTimer=null}net.busy=false}
 function startNetSync(){
   stopNetSync();
@@ -2440,6 +2900,7 @@ function applyNetState(d){
 /* ===== 3D ===== */
 var renderer,scene,camera,lobbyGroup,matchGroup,cloudGroup,softTex;
 var lobbyJet=null,lobbyYaw=.7,lobbyTilt=0,lobbyDrag=null,lobbyIdle=0,platformLights=[];
+var ringSpin=null,ringSpin2=null,ringMats=[],jetSwapDir=0,jetSwapAt=0,lobbyVel=0;
 function canvasTexture(w,h,draw){var c=document.createElement("canvas");c.width=w;c.height=h;
   draw(c.getContext("2d"),w,h);var t=new THREE.CanvasTexture(c);
   if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;return t}
@@ -2453,9 +2914,29 @@ function initScene(){
   scene=new THREE.Scene();
   camera=new THREE.PerspectiveCamera(60,VW()/VH(),.5,7000);
   camera.position.set(0,8,36);
-  scene.add(new THREE.HemisphereLight(0xcfe6ff,0xe0aa5e,1.3));
+  scene.add(new THREE.HemisphereLight(0xcfe6ff,0xe0aa5e,1.15));
   var sun=new THREE.DirectionalLight(0xfff1d6,2.3);sun.position.set(160,260,120);scene.add(sun);
-  var fill=new THREE.DirectionalLight(0x9fd0ff,.65);fill.position.set(-140,90,-160);scene.add(fill);
+  var fill=new THREE.DirectionalLight(0x9fd0ff,1.05);fill.position.set(-140,90,-160);scene.add(fill);
+  /* rim light azul do neon do hangar, atrás do jato */
+  var rim=new THREE.DirectionalLight(0x6fd2ff,1.9);rim.position.set(-50,42,-190);scene.add(rim);
+  /* reflexo quente do pôr do sol na lateral */
+  var sunset=new THREE.DirectionalLight(0xff9a4d,.75);sunset.position.set(150,34,-110);scene.add(sunset);
+  /* ambiente do hangar pra metal e canopy refletirem de verdade */
+  try{
+    var envTex=canvasTexture(512,256,function(g,w,h){
+      var gr=g.createLinearGradient(0,0,0,h);
+      gr.addColorStop(0,"#0a1a38");gr.addColorStop(.42,"#2a4a7a");
+      gr.addColorStop(.55,"#ff9a4d");gr.addColorStop(.62,"#3a2a3a");
+      gr.addColorStop(1,"#0a0f18");g.fillStyle=gr;g.fillRect(0,0,w,h);
+      g.fillStyle="rgba(120,220,255,.95)";
+      [40,150,300,430].forEach(function(x){g.fillRect(x,52,54,7)});
+      g.fillStyle="rgba(255,220,170,.9)";g.fillRect(330,118,120,16);
+      g.fillStyle="rgba(255,255,255,.85)";g.fillRect(70,96,80,10);});
+    envTex.mapping=THREE.EquirectangularReflectionMapping;
+    var pm=new THREE.PMREMGenerator(renderer);
+    scene.environment=pm.fromEquirectangular(envTex).texture;
+    if("environmentIntensity" in scene)scene.environmentIntensity=.42;
+  }catch(e){}
   softTex=canvasTexture(128,128,function(g){var gr=g.createRadialGradient(64,64,2,64,64,62);
     gr.addColorStop(0,"rgba(255,255,255,1)");gr.addColorStop(.45,"rgba(255,255,255,.55)");
     gr.addColorStop(1,"rgba(255,255,255,0)");g.fillStyle=gr;g.fillRect(0,0,128,128)});
@@ -2493,6 +2974,23 @@ function buildLobbyPlatform(){
     var bulb=new THREE.Mesh(new THREE.SphereGeometry(.36,12,10),
       new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:2.2}));
     bulb.position.set(x,.62,z);lobbyGroup.add(bulb);platformLights.push(bulb);}
+  /* anéis de neon girando devagar, um pra cada lado */
+  function glowRing(radius,tube,col,y){
+    var mat=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:1.8,
+      roughness:.35,metalness:.2});
+    ringMats.push(mat);
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,10,72),mat);
+    ring.rotation.x=Math.PI/2;ring.position.y=y;
+    var holder=new THREE.Group();holder.add(ring);lobbyGroup.add(holder);return holder}
+  ringSpin=glowRing(15.6,.13,0x35d0ff,.16);
+  ringSpin2=glowRing(12.7,.11,0xffc837,.14);
+  var segMat=new THREE.MeshStandardMaterial({color:0xffc837,emissive:0xffb020,
+    emissiveIntensity:1.5,roughness:.4,metalness:.3});
+  ringMats.push(segMat);
+  for(var sg=0;sg<24;sg++){var sa=sg/24*Math.PI*2;
+    var seg=new THREE.Mesh(new THREE.BoxGeometry(1.5,.14,.42),segMat);
+    seg.position.set(Math.cos(sa)*17.9,.14,Math.sin(sa)*17.9);
+    seg.rotation.y=-sa;ringSpin.add(seg)}
   var shadow=new THREE.Mesh(new THREE.CircleGeometry(13.5,28),
     new THREE.MeshBasicMaterial({map:softTex,color:0x000000,transparent:true,opacity:.36,depthWrite:false}));
   shadow.rotation.x=-Math.PI/2;shadow.position.y=.06;lobbyGroup.add(shadow);}
@@ -2722,20 +3220,43 @@ function buildJet(cols,gearDown,teamCol){
   var g=new THREE.Group();
   if(!jetPanelTex){jetPanelTex=canvasTexture(512,512,function(gg,w,h){
     gg.fillStyle="#ffffff";gg.fillRect(0,0,w,h);
-    gg.strokeStyle="rgba(30,38,48,.34)";gg.lineWidth=2;
+    /* manchas suaves de camuflagem e desgaste, pra não parecer bloco chapado */
+    for(var b=0;b<46;b++){var bx=Math.random()*w,by=Math.random()*h,br=36+Math.random()*110;
+      var bgr=gg.createRadialGradient(bx,by,4,bx,by,br);
+      var darkB=Math.random()<.55;
+      bgr.addColorStop(0,darkB?"rgba(38,48,62,.11)":"rgba(255,255,255,.26)");
+      bgr.addColorStop(1,"rgba(0,0,0,0)");gg.fillStyle=bgr;
+      gg.beginPath();gg.arc(bx,by,br,0,Math.PI*2);gg.fill()}
+    /* painéis com leve sombreado */
+    for(var px=0;px<8;px++)for(var py=0;py<8;py++){
+      gg.fillStyle="rgba(30,38,48,"+(Math.random()*.05)+")";
+      gg.fillRect(px*w/8,py*h/8,w/8,h/8)}
+    gg.strokeStyle="rgba(24,32,44,.36)";gg.lineWidth=2;
     for(var i=0;i<=8;i++){gg.beginPath();gg.moveTo(i*w/8,0);gg.lineTo(i*w/8,h);gg.stroke();
       gg.beginPath();gg.moveTo(0,i*h/8);gg.lineTo(w,i*h/8);gg.stroke()}
-    gg.fillStyle="rgba(30,38,48,.4)";
+    gg.strokeStyle="rgba(255,255,255,.4)";gg.lineWidth=1;
+    for(var j=0;j<=8;j++){gg.beginPath();gg.moveTo(j*w/8+2,0);gg.lineTo(j*w/8+2,h);gg.stroke()}
+    gg.fillStyle="rgba(24,32,44,.55)";
     for(var r=0;r<9;r++)for(var c=0;c<40;c++){
-      gg.beginPath();gg.arc(c*w/40+6,r*h/8+7,2,0,Math.PI*2);gg.fill()}
-    for(var n=0;n<2600;n++){gg.fillStyle="rgba(60,70,84,.12)";
-      gg.fillRect(Math.random()*w,Math.random()*h,3,3)}});
-    jetPanelTex.wrapS=jetPanelTex.wrapT=THREE.RepeatWrapping;}
-  var paint=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.paint),map:jetPanelTex,roughness:.3,metalness:.55});
-  var paintDark=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.paint).multiplyScalar(.6),roughness:.42,metalness:.5});
-  var tipM=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.tip),roughness:.35,metalness:.4,emissive:new THREE.Color(cols.tip),emissiveIntensity:.22});
-  var tailM=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.tail),roughness:.38,metalness:.45});
-  var metal=new THREE.MeshStandardMaterial({color:0x3c454f,roughness:.3,metalness:.9});
+      gg.beginPath();gg.arc(c*w/40+6,r*h/8+7,2.1,0,Math.PI*2);gg.fill()}
+    /* riscos e sujeira de uso */
+    for(var n=0;n<3400;n++){gg.fillStyle="rgba(60,70,84,.13)";
+      gg.fillRect(Math.random()*w,Math.random()*h,3,3)}
+    gg.strokeStyle="rgba(40,50,66,.22)";gg.lineWidth=1.4;
+    for(var sc=0;sc<70;sc++){var sx=Math.random()*w,sy=Math.random()*h;
+      gg.beginPath();gg.moveTo(sx,sy);
+      gg.lineTo(sx+(Math.random()-.5)*70,sy+(Math.random()-.5)*16);gg.stroke()}});
+    jetPanelTex.wrapS=jetPanelTex.wrapT=THREE.RepeatWrapping;
+    jetPanelTex.anisotropy=4;}
+  var paint=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.paint),map:jetPanelTex,
+    bumpMap:jetPanelTex,bumpScale:.06,roughness:.3,metalness:.52,envMapIntensity:1.05});
+  var paintDark=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.paint).multiplyScalar(.58),
+    map:jetPanelTex,roughness:.38,metalness:.55,envMapIntensity:.9});
+  var tipM=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.tip),roughness:.28,metalness:.55,
+    emissive:new THREE.Color(cols.tip),emissiveIntensity:.22,envMapIntensity:1.1});
+  var tailM=new THREE.MeshStandardMaterial({color:new THREE.Color(cols.tail),map:jetPanelTex,
+    roughness:.34,metalness:.52,envMapIntensity:.95});
+  var metal=new THREE.MeshStandardMaterial({color:0x46525e,roughness:.22,metalness:.95,envMapIntensity:1.4});
   var dark=new THREE.MeshStandardMaterial({color:0x14181e,roughness:.6,metalness:.4});
   var profile=[[0.02,8.6],[.42,7.6],[.78,6.2],[1.12,4.4],[1.34,2.2],[1.42,0],[1.4,-2.4],[1.28,-4.6],[1.08,-6.4],[.9,-7.6]]
     .map(function(p){return new THREE.Vector2(p[0],p[1])});
@@ -2744,8 +3265,9 @@ function buildJet(cols,gearDown,teamCol){
   var spine=new THREE.Mesh(new THREE.BoxGeometry(.72,.55,8.6),paintDark);
   spine.position.set(0,1.18,-1.4);g.add(spine);
   var canopy=new THREE.Mesh(new THREE.SphereGeometry(1.14,20,14),
-    new THREE.MeshPhysicalMaterial({color:new THREE.Color(cols.canopy),roughness:.07,metalness:.15,
-      transparent:true,opacity:.92,emissive:new THREE.Color(cols.canopy),emissiveIntensity:.5}));
+    new THREE.MeshPhysicalMaterial({color:new THREE.Color(cols.canopy),roughness:.05,metalness:.1,
+      clearcoat:1,clearcoatRoughness:.08,envMapIntensity:1.8,
+      transparent:true,opacity:.94,emissive:new THREE.Color(cols.canopy),emissiveIntensity:.42}));
   canopy.scale.set(.84,.6,1.45);canopy.position.set(0,1.08,3.35);g.add(canopy);
   var noseTip=new THREE.Mesh(new THREE.ConeGeometry(.3,1.7,12),tipM);
   noseTip.rotation.x=Math.PI/2;noseTip.position.set(0,0,9.15);g.add(noseTip);
@@ -2929,11 +3451,15 @@ function setFlame(mesh,ratio,t){
   var blink=(Math.sin(t*4.4)>0.55)?3.2:.5;
   ["navL","navR"].forEach(function(k){var n=mesh.userData[k];
     if(n)n.material.emissiveIntensity=blink});}
-function rebuildLobbyJet(){
+function rebuildLobbyJet(dir){
   if(!lobbyGroup)return;
   if(lobbyJet){lobbyGroup.remove(lobbyJet)}
-  lobbyJet=buildJet(jetColors(),true,null);
+  var cols=jetColors();
+  if(me&&previewSkin!==null&&previewSkin!==me.skin){
+    cols.paint=SKIN_COL[previewSkin];cols.tail=SKIN_COL[previewSkin];}
+  lobbyJet=buildJet(cols,true,null);
   lobbyJet.scale.setScalar(1.52);lobbyJet.position.y=4.3;lobbyJet.rotation.y=lobbyYaw;
+  jetSwapDir=dir||0;jetSwapAt=performance.now();
   lobbyGroup.add(lobbyJet);}
 /* arrastar pra girar 360 */
 ["dragZone","dragZone2","dragZone3"].forEach(function(id){
@@ -2942,12 +3468,13 @@ function rebuildLobbyJet(){
     try{el.setPointerCapture(e.pointerId)}catch(err){}});
   el.addEventListener("pointermove",function(e){
     if(!lobbyDrag||e.pointerId!==lobbyDrag.id)return;
-    var vp=vPoint(e);
-    lobbyYaw+=(vp.x-lobbyDrag.x)*.011;
+    var vp=vPoint(e),dx=vp.x-lobbyDrag.x;
+    lobbyYaw+=dx*.011;
+    lobbyVel=clamp(dx*.16,-3.2,3.2);
     lobbyTilt=clamp(lobbyTilt+(vp.y-lobbyDrag.y)*.004,-.35,.5);
     lobbyDrag.x=vp.x;lobbyDrag.y=vp.y;lobbyIdle=0;});
   ["pointerup","pointercancel"].forEach(function(ev){
-    el.addEventListener(ev,function(){lobbyDrag=null})});});
+    el.addEventListener(ev,function(){lobbyDrag=null;lobbyIdle=0})});});
 
 /* ===== partida ===== */
 var DIFF=[{hp:.85,dmg:.55,acc:.4,turn:.8,fireGap:.17},{hp:1,dmg:.85,acc:.62,turn:.97,fireGap:.125},{hp:1.22,dmg:1.18,acc:.9,turn:1.14,fireGap:.09}];
@@ -3169,7 +3696,7 @@ function spawnWave(wave){
     var e=makeEntity(names[i%names.length],1,false,i,count);
     e.maxHp=e.hp=Math.round(e.maxHp*(1+(wave-1)*.16));
     e.dmgMul*=1+(wave-1)*.08;}
-  showMsg("ONDA "+wave+" - bots mais fortes!");sfxOk();updateObjective();}
+  showMsg("ONDA "+wave+" · bots mais fortes!");sfxOk();updateObjective();}
 function quitToLobby(){
   stopNetSync();cleanupMatch();stopEngine();G.mode="menu";G.paused=false;
   document.body.classList.remove("match");$("hud").classList.remove("on");
@@ -3179,9 +3706,9 @@ $("btnStart").addEventListener("click",function(){sfxOk();
   if(netMode()&&net.roomCode){
     if(net.isHost){
       api("/api/rooms/"+encodeURIComponent(net.roomCode)+"/start","POST",{}).then(function(){
-        net.startedMatch=true;startMatch()}).catch(function(e){toast(e.message||"Nao deu pra iniciar a sala")});
+        net.startedMatch=true;startMatch()}).catch(function(e){toast(e.message||"Não deu pra iniciar a sala")});
     }else if(net.startedFlag){net.startedMatch=true;startMatch()}
-    else toast("Esperando o anfitriao iniciar a partida...");
+    else toast("Esperando o anfitrião iniciar a partida...");
     return}
   startMatch()});
 $("btnAgain").addEventListener("click",function(){sfxOk();
@@ -3190,7 +3717,7 @@ $("btnResLobby").addEventListener("click",function(){sfxClick();quitToLobby()});
 $("btnResGarage").addEventListener("click",function(){sfxClick();quitToLobby();renderGarage();show("scrGarage")});
 $("btnPause").addEventListener("click",function(){
   if(G.mode!=="match"||G.over)return;G.paused=true;sfxClick();
-  $("pauseSub").textContent=MODES[me.mode]+" - Deserto (dia) - abates "+(player?player.kills:0);
+  $("pauseSub").textContent=MODES[me.mode]+" · Deserto (dia) · abates "+(player?player.kills:0);
   $("pauseScr").classList.add("on");});
 $("btnResume").addEventListener("click",function(){G.paused=false;$("pauseScr").classList.remove("on");sfxClick()});
 $("btnPauseSound").addEventListener("click",function(){
@@ -3387,7 +3914,7 @@ function dropBomb(shooter){
   return true;}
 function useFlare(){
   if(!player||!player.alive||player.flares<=0||player.flareCd>0){
-    if(player&&player.flares<=0)toast("Sem flare - recarrega sozinho");return}
+    if(player&&player.flares<=0)toast("Sem flare · recarrega sozinho");return}
   player.flares--;player.flareCd=1.2;
   fwdOf(player,V1);
   for(var i=0;i<7;i++){
@@ -3445,7 +3972,7 @@ function killEntity(target,attacker){
       G.over=true;setTimeout(finishMatch,1500);return;}
     target.respawnT=2.8;
     if(target.isPlayer){
-      $("deadSub").textContent="respawn ja ja - placar AZUL "+G.score[0]+" x "+G.score[1]+" VERMELHO";
+      $("deadSub").textContent="respawn já já · placar AZUL "+G.score[0]+" x "+G.score[1]+" VERMELHO";
       $("deadBanner").classList.add("on");}
     return;}
   if(target.isPlayer){
@@ -3492,7 +4019,7 @@ function finishMatch(){
     :MODES[me.mode]+" · Deserto (dia)";
   var el=Math.floor(G.time);
   var rows=[
-    teamMode()?"Placar: AZUL "+G.score[0]+" x "+G.score[1]+" VERMELHO"+(won?" - VITORIA!":"")
+    teamMode()?"Placar: AZUL "+G.score[0]+" x "+G.score[1]+" VERMELHO"+(won?" · VITÓRIA!":"")
       :"Abates: "+(player?player.kills:0),
     teamMode()?"Teus abates: "+(player?player.kills:0):"Quedas: "+(player?player.deaths:0),
     "Tempo: "+String(Math.floor(el/60)).padStart(2,"0")+":"+String(el%60).padStart(2,"0"),
@@ -3632,7 +4159,7 @@ function updateMatch(dt){
     if(n!==countShown&&n>=1){countShown=n;tone(520,.15,"triangle",.14)}
     $("countNum").textContent=G.countdown>.6?Math.max(1,n):"VAI!";
     $("countSub").textContent=G.countdown>.6
-      ?(me.mode===3?"1V1 SEM MIRA ASSISTIDA - PREPARA O MOTOR...":"PREPARA O MOTOR...")
+      ?(me.mode===3?"1V1 SEM MIRA ASSISTIDA · PREPARA O MOTOR...":"PREPARA O MOTOR...")
       :(G.free?"BOM VOO, PILOTO!":"BOA CAÇADA, PILOTO!");
     if(G.countdown<=0){
       $("countdown").classList.add("on");
@@ -3669,7 +4196,7 @@ function updateMatch(dt){
       fireBullet(player);player.fireCd=.045;}
     var horiz=Math.sqrt(player.mesh.position.x*player.mesh.position.x+
       player.mesh.position.z*player.mesh.position.z);
-    $("warn").textContent=horiz>ARENA_R-80?"LIMITE DO MAPA - VOLTA PRA AREA DE GUERRA!":"";
+    $("warn").textContent=horiz>ARENA_R-80?"LIMITE DO MAPA · VOLTA PRA ÁREA DE GUERRA!":"";
     if(turboHeld&&Math.random()<dt*2.2)banner("TURBO!");
   }
   entities.forEach(function(e){
@@ -3901,17 +4428,17 @@ function updateMatch(dt){
     try{missEl.setPointerCapture(e.pointerId)}catch(err){}
     missTimer=setTimeout(function(){missHeld=true;
       if(G.mode==="match"&&player&&player.alive&&!G.paused){
-        if(!dropBomb(player))toast(player.ammoB<=0?"Sem bombas - recarrega sozinho":"Bomba recarregando");}
+        if(!dropBomb(player))toast(player.ammoB<=0?"Sem bombas · recarrega sozinho":"Bomba recarregando");}
     },430);});
   ["pointerup","pointercancel"].forEach(function(ev){
     missEl.addEventListener(ev,function(){
       missEl.classList.remove("held");
       if(missTimer)clearTimeout(missTimer);
       if(ev==="pointerup"&&!missHeld&&G.mode==="match"&&player&&player.alive&&!G.paused&&!G.over){
-        if(player.ammoM<=0)toast("Sem misseis - recarrega sozinho");
-        else if(player.missileCd>0)toast("Missil recarregando...");
-        else if(!lockOn)toast("TRAVA desligada - toca em TRAVAR pra ligar");
-        else if(!lockTarget||lockT<.75)toast("Sem trava. Mira no bot ate aparecer TRAVADO.");
+        if(player.ammoM<=0)toast("Sem mísseis · recarrega sozinho");
+        else if(player.missileCd>0)toast("Míssil recarregando…");
+        else if(!lockOn)toast("TRAVA desligada · toca em TRAVAR pra ligar");
+        else if(!lockTarget||lockT<.75)toast("Sem trava. Mira no bot até aparecer TRAVADO.");
         else fireMissile(player,lockTarget);}
       missHeld=false;});});
   $("btnFlare").addEventListener("pointerdown",function(e){e.preventDefault();initAudio();
@@ -3954,6 +4481,11 @@ function frame(now){
     if(cloudGroup)cloudGroup.rotation.y+=dt*.004;
     platformLights.forEach(function(b,i){
       b.material.emissiveIntensity=1.7+Math.sin(now*.0042+i*.85)*1.15});
+    if(lobbyGroup&&lobbyGroup.visible){
+      if(ringSpin)ringSpin.rotation.y+=dt*.14;
+      if(ringSpin2)ringSpin2.rotation.y-=dt*.08;
+      ringMats.forEach(function(m,i){
+        m.emissiveIntensity=1.55+Math.sin(now*.0028+i*1.7)*.65});}
     flashes=flashes.filter(function(f){
       f.t+=dt;var k=f.t/.42;
       if(k>=1){scene.remove(f.sprite);return false}
@@ -3963,13 +4495,18 @@ function frame(now){
       if(!G.paused&&!G.holding)updateMatch(dt);
     }else{
       lobbyIdle+=dt;
-      if(!lobbyDrag&&lobbyIdle>2.6)lobbyYaw+=dt*.22;
+      if(!lobbyDrag){
+        if(Math.abs(lobbyVel)>.03){lobbyYaw+=lobbyVel*dt;lobbyVel*=Math.pow(.1,dt)}
+        else if(lobbyIdle>2.2)lobbyYaw+=dt*.2;}
       if(lobbyJet){
         var enterK=clamp((now-lobbyEnterAt)/750,0,1);
         enterK=1-Math.pow(1-enterK,3);
+        var swapK=clamp((now-jetSwapAt)/460,0,1);
+        swapK=1-Math.pow(1-swapK,3);
         lobbyJet.scale.setScalar(1.52*(.8+.2*enterK));
-        lobbyJet.rotation.y=lobbyYaw-(1-enterK)*1.15;
+        lobbyJet.rotation.y=lobbyYaw-(1-enterK)*1.15+(1-swapK)*jetSwapDir*.55;
         lobbyJet.rotation.x=lobbyTilt*.55;
+        lobbyJet.position.x=(1-swapK)*jetSwapDir*15;
         lobbyJet.position.y=4.3+Math.sin(now*.0016)*.14-(1-enterK)*.7;
         setFlame(lobbyJet,.2,now*.001);}
       var portrait=VH()>VW();
