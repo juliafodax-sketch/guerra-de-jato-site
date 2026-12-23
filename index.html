@@ -806,7 +806,7 @@ body:not(.forcedLandscape) .skinCard .jetIco svg{width:116px;height:66px}}
     <button class="dockBtn" id="btnCofre" type="button">
       <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></svg><span>Cofre</span></button>
   </div>
-  <div class="lobbyVer">v61</div>
+  <div class="lobbyVer">v62</div>
 
   <div id="dailyPop" class="hidden">
     <div class="dailyPopCard">
@@ -859,7 +859,7 @@ body:not(.forcedLandscape) .skinCard .jetIco svg{width:116px;height:66px}}
             <button class="btn blue" id="btnCfgRotate" type="button">Virar tela</button>
           </div>
           <button class="btn red sheetWide" id="btnCfgLogout" type="button">Sair da conta</button>
-          <div class="sheetNote">Guerra de Jato · v61</div>
+          <div class="sheetNote">Guerra de Jato · v62</div>
         </div>
         <div class="sheetPane hidden" id="paneCofre">
           <div class="listCol" id="cofreList"></div>
@@ -1049,7 +1049,7 @@ body:not(.forcedLandscape) .skinCard .jetIco svg{width:116px;height:66px}}
 
 <section class="screen" id="scrResult">
   <div class="topbar"><div></div><div class="currency" data-currency></div></div>
-  <div class="panel centerCard"><h3>FIM DE PARTIDA</h3>
+  <div class="panel centerCard"><h3 id="resTitle">FIM DE PARTIDA</h3>
     <div class="resCause" id="resCause">TREINO VS BOTS</div>
     <div class="resMode" id="resMode">TREINO VS BOTS · Deserto (dia)</div>
     <div id="resRows"></div>
@@ -1644,11 +1644,20 @@ body #hud.free #objBar,body #hud.free #objProg{display:none}
 body #objBar{margin-right:36px}
 body #objProg{right:13px;bottom:3px;font-size:11px}
 #runwayHint{position:absolute;left:50%;top:calc(70px + var(--sat));transform:translateX(-50%);z-index:3;
-display:flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;white-space:nowrap;
+display:none;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;white-space:nowrap;
 background:rgba(5,16,38,.78);border:1.5px solid rgba(140,210,255,.75);color:#eaf4ff;
 font-size:12.5px;letter-spacing:.04em;text-shadow:0 1px 3px #000;box-shadow:0 4px 14px rgba(0,0,0,.4)}
 #runwayArrow{display:inline-block;color:#ffd23c;font-size:17px;line-height:1;will-change:transform;
 text-shadow:0 0 8px rgba(255,190,40,.85)}
+#hud.free #runwayHint,#hud.landing #runwayHint{display:flex}
+#hud.landing #runwayHint{top:calc(118px + var(--sat));font-size:16.5px;padding:9px 18px;color:#fff3d0;
+background:rgba(74,44,2,.88);border:2px solid #ffc837;animation:landPulse .9s ease-in-out infinite}
+#hud.landing #runwayArrow{font-size:23px;color:#ffc837}
+@keyframes landPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,200,55,.75)}50%{box-shadow:0 0 0 12px rgba(255,200,55,0)}}
+#hudBanner.big{font-size:clamp(30px,calc(7.2*var(--vmin)),52px);color:#ffe9b0;
+background:rgba(58,34,2,.9);border:2.5px solid #ffc837;box-shadow:0 0 34px rgba(255,190,40,.55)}
+#resTitle.win{color:#8dff9a;text-shadow:0 0 18px rgba(70,255,130,.45)}
+@media (prefers-reduced-motion:reduce){#hud.landing #runwayHint{animation:none}}
 body #hudAlt{left:calc(12px + var(--sal));right:auto;top:calc(92px + var(--sat));
 width:min(226px,calc(29*var(--vw)));grid-template-columns:1fr 1fr;column-gap:12px;padding:6px 11px}
 body #hudAlt .lab{font-size:10px}
@@ -2563,14 +2572,14 @@ var SKIN_RARITY=[["Comum",0],["Comum",0],["Raro",1],["Raro",1],["Raro",1],["Épi
 var SKIN_STAT=[[0,2,2],[3,0,1],[4,1,3],[-2,9,5],[7,3,9],[3,5,4],[9,2,7],[1,8,6],[5,5,2],[4,10,8],[8,7,10],[4,6,5],[2,9,7],[7,4,9],[0,11,6],[9,8,11],[10,9,12]];
 var previewSkin=null,lastEquippedSeen=null,shownStat={hp:null,sp:null,dmg:null};
 var STORY=[
- {nm:"Primeiro voo",sub:"Treino · 2 bots · Fácil",mode:0,bots:2,diff:0},
- {nm:"Patrulha do deserto",sub:"Treino · 3 bots · Fácil",mode:0,bots:3,diff:0},
- {nm:"Emboscada",sub:"Batalha Rápida · 3 bots · Normal",mode:1,bots:3,diff:1},
- {nm:"Céu fechado",sub:"Treino · 4 bots · Normal",mode:0,bots:4,diff:1},
- {nm:"Chuva de fogo",sub:"Sobrevivência · Normal",mode:2,bots:3,diff:1},
- {nm:"Duelo ao sol",sub:"1V1 · sem mira assistida",mode:3,bots:1,diff:1},
- {nm:"Esquadrão inimigo",sub:"2V2 · 10 pontos",mode:4,bots:2,diff:1},
- {nm:"O Leviatã do deserto",sub:"Sobrevivência · Difícil · fase final",mode:2,bots:5,diff:2}];
+ {nm:"Primeiro voo",sub:"Derruba 2 jatos e pousa na pista",mode:0,bots:2,diff:0,goal:2,land:true},
+ {nm:"Patrulha do deserto",sub:"Derruba 3 jatos e pousa na pista",mode:0,bots:3,diff:0,goal:3,land:true},
+ {nm:"Emboscada",sub:"Derruba os 3 jatos e pousa na pista",mode:1,bots:3,diff:1,goal:3,land:true},
+ {nm:"Céu fechado",sub:"Derruba 4 jatos e pousa na pista",mode:0,bots:4,diff:1,goal:4,land:true},
+ {nm:"Chuva de fogo",sub:"Sobrevivência · derruba 6 jatos e pousa",mode:2,bots:3,diff:1,goal:6,land:true},
+ {nm:"Duelo ao sol",sub:"1V1 · derruba o rival 3 vezes",mode:3,bots:1,diff:1,goal:3,land:false},
+ {nm:"Esquadrão inimigo",sub:"2V2 · faz 5 pontos",mode:4,bots:2,diff:1,goal:5,land:false},
+ {nm:"O Leviatã do deserto",sub:"Sobrevivência · derruba 10 jatos e pousa · fase final",mode:2,bots:5,diff:2,goal:10,land:true}];
 var MISSIONS=[
  {id:"m1",nm:"Jogar 3 partidas",goal:3,rw:220,get:function(){return me.stats.matches}},
  {id:"m2",nm:"Vencer 2 partidas",goal:2,rw:380,get:function(){return me.stats.wins}},
@@ -3798,7 +3807,7 @@ function applyNetState(d){
   })}
 
 /* ===== 3D ===== */
-var renderer,scene,camera,lobbyGroup,matchGroup,cloudGroup,softTex,viewerGroup;
+var renderer,scene,camera,lobbyGroup,matchGroup,cloudGroup,softTex,viewerGroup,landBeacon=null;
 var viewerJet=null,viewerOpen=false,viewerYaw=.7,viewerYawT=.7,viewerPitch=.32,viewerPitchT=.32,
   viewerDist=27,viewerDistT=27,viewerSpin=true,viewerIdle=0,viewerDrag=null,viewerPinch=0;
 var lobbyJet=null,lobbyYaw=.7,lobbyTilt=0,lobbyDrag=null,lobbyIdle=0,platformLights=[],platformLightMats=[];
@@ -3873,10 +3882,10 @@ function initScene(){
     var p=o;while(p){if(p===ringSpin||p===ringSpin2)return true;p=p.parent}
     return platformLights.indexOf(o)>=0;});
   mergeStaticMeshes(matchGroup,function(o){
-    var p=o;while(p){if(p===cloudGroup)return true;p=p.parent}
+    var p=o;while(p){if(p===cloudGroup||p===landBeacon)return true;p=p.parent}
     return false;},1050);
   [lobbyGroup,matchGroup].forEach(function(gr){gr.traverse(function(o){
-    if(o!==gr&&o!==ringSpin&&o!==ringSpin2&&o!==cloudGroup){
+    if(o!==gr&&o!==ringSpin&&o!==ringSpin2&&o!==cloudGroup&&o!==landBeacon&&(!landBeacon||landBeacon.children.indexOf(o)<0)){
       o.matrixAutoUpdate=false;o.updateMatrix();}})});
   buildPools();
   window.addEventListener("resize",onResize);}
@@ -4117,6 +4126,22 @@ function buildDesert(){
       pole.position.set(lx,2.5,lz);matchGroup.add(pole);
       var bulb=new THREE.Mesh(new THREE.SphereGeometry(1.05,9,8),lightMat);
       bulb.position.set(lx,5.4,lz);matchGroup.add(bulb);});}
+  /* feixe de luz da pista: acende quando e hora de pousar */
+  landBeacon=new THREE.Group();
+  var beam=new THREE.Mesh(new THREE.CylinderGeometry(30,46,360,26,1,true),
+    new THREE.MeshBasicMaterial({color:0xffc837,transparent:true,opacity:.15,
+      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  beam.position.y=180;landBeacon.add(beam);
+  var beamCore=new THREE.Mesh(new THREE.CylinderGeometry(9,15,360,18,1,true),
+    new THREE.MeshBasicMaterial({color:0xfff0b0,transparent:true,opacity:.28,
+      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  beamCore.position.y=180;landBeacon.add(beamCore);
+  var beamRing=new THREE.Mesh(new THREE.RingGeometry(48,62,40),
+    new THREE.MeshBasicMaterial({color:0xffc837,transparent:true,opacity:.85,
+      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+  beamRing.rotation.x=-Math.PI/2;beamRing.position.y=1.2;landBeacon.add(beamRing);
+  landBeacon.position.set(-380,0,-260);landBeacon.visible=false;
+  matchGroup.add(landBeacon);
   /* hangares, torre, tanques e caixas da base */
   var wallMat=new THREE.MeshStandardMaterial({color:0x9aa4ae,roughness:.65,metalness:.35});
   var roofMat=new THREE.MeshStandardMaterial({color:0x5a6a7a,roughness:.55,metalness:.5});
@@ -4757,7 +4782,8 @@ function collideSolids(e){
 var DIFF=[{hp:.85,dmg:.55,acc:.4,turn:.8,fireGap:.17},{hp:1,dmg:.85,acc:.62,turn:.97,fireGap:.125},{hp:1.22,dmg:1.18,acc:.9,turn:1.14,fireGap:.09}];
 var ARENA_R=1500,MAX_ALT=620,MIN_ALT=22;
 var G={mode:"menu",paused:false,holding:false,countdown:0,over:false,rewarded:true,time:0,free:false,story:-1,
-  score:[0,0],wave:1,shake:0,camMode:0,rotateOk:false,cause:""};
+  score:[0,0],wave:1,shake:0,camMode:0,rotateOk:false,cause:"",
+  storyStage:"fight",storyWon:false,landDone:false,nextStory:-1};
 var entities=[],player=null,bullets=[],missiles=[],bombs=[],flashes=[];
 var joy={x:0,y:0},keys={},fireHeld=false,turboHeld=false,throttle=.6;
 var lockOn=true,lockTarget=null,lockT=0,lockDist=0,beepT=0,waveTimer=0,minimapT=0,platesT=0,lastRadioAt=0,recoil=0;
@@ -4914,8 +4940,10 @@ function botSay(cat,botIdx,force){
   tone(880+Math.random()*240,.06,"square",.025);}
 function showMsg(t){var m=$("msg");m.textContent=t;m.style.opacity="1";
   clearTimeout(m._t);m._t=setTimeout(function(){m.style.opacity="0"},2600)}
-function banner(t){var b=$("hudBanner");b.textContent=t;b.style.opacity="1";
-  clearTimeout(b._t);b._t=setTimeout(function(){b.style.opacity="0"},1300)}
+function banner(t,ms,big){var b=$("hudBanner");b.textContent=t;b.style.opacity="1";
+  b.classList.toggle("big",!!big);
+  clearTimeout(b._t);b._t=setTimeout(function(){b.style.opacity="0";
+    b.classList.remove("big")},ms||1300)}
 function shuffledBotNames(){var n=BOT_NAMES.slice();
   for(var i=n.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=n[i];n[i]=n[j];n[j]=t}
   return n}
@@ -5014,12 +5042,22 @@ function runwayLocal(p){
   var dx=p.x+380,dz=p.z+260;
   return{lat:dx*Math.cos(.5)-dz*Math.sin(.5),
          lon:dx*Math.sin(.5)+dz*Math.cos(.5)};}
+function onRunway(p){var loc=runwayLocal(p);
+  return Math.abs(loc.lat)<56&&Math.abs(loc.lon)<438}
+function storyLandWin(){
+  if(G.landDone||G.over)return;G.landDone=true;G.storyWon=true;
+  G.cause="MISSÃO CUMPRIDA!";G.over=true;
+  banner("POUSO PERFEITO!",2400,true);
+  tone(880,.22,"triangle",.14);
+  setTimeout(function(){tone(1174,.24,"triangle",.13)},160);
+  setTimeout(function(){tone(1568,.34,"triangle",.13)},340);
+  if(navigator.vibrate)try{navigator.vibrate([20,40,20,40,60])}catch(err){}
+  setTimeout(finishMatch,1900);}
 function touchdown(e){
   var loc=runwayLocal(e.mesh.position);
-  var onStrip=Math.abs(loc.lat)<38&&Math.abs(loc.lon)<392;
-  var axis=.5,headErr=Math.min(Math.abs(angleWrap(e.yaw-axis)),
-    Math.abs(angleWrap(e.yaw-axis-Math.PI)));
-  var gentle=Math.abs(e.pitch)<.17&&Math.abs(e.roll)<.24&&e.speed>48&&e.speed<132;
+  var onStrip=Math.abs(loc.lat)<56&&Math.abs(loc.lon)<438;
+  var gentle=Math.abs(e.pitch)<.3&&Math.abs(e.roll)<.42&&e.speed<152;
+  var landing=G.story>=0&&G.storyStage==="land";
   fwdOf(e,V1);
   spawnDust(e.mesh.position,onStrip?34:46,onStrip?0xcfd6dd:0xd9b878,17,1.5,6,
     V2.copy(V1).multiplyScalar(-e.speed*.32));
@@ -5027,9 +5065,13 @@ function touchdown(e){
   G.shake=Math.min(1,G.shake+(gentle?.22:.55));
   noiseHit(.5,.24,520);
   if(navigator.vibrate)try{navigator.vibrate(gentle?[16,35,16]:45)}catch(err){}
-  if(e.pitch<-.62){explodeAt(e.mesh.position,true);killEntity(e,e.lastHitBy);return}
-  if(e.pitch<-.4){damage(e,26,null);banner("POUSO DURO!");}
-  else if(onStrip&&gentle&&headErr<.36&&Math.abs(loc.lat)<27){
+  if(e.pitch<-.62&&!landing){explodeAt(e.mesh.position,true);killEntity(e,e.lastHitBy);return}
+  if(landing&&onStrip&&e.speed<168){e.speed*=.9;storyLandWin();return}
+  if(landing&&onStrip){banner("DEVAGAR! REDUZ O MOTOR E POUSA DE NOVO",2200,true);}
+  else if(landing){banner("QUASE! POUSA NA PISTA LUMINOSA",2200,true);
+    showMsg("Segue a seta dourada e o feixe de luz");}
+  else if(e.pitch<-.4){damage(e,26,null);banner("POUSO DURO!");}
+  else if(onStrip&&gentle){
     banner("POUSO PERFEITO!");tone(880,.22,"triangle",.14);
     setTimeout(function(){tone(1318,.3,"triangle",.12)},150);}
   else if(onStrip)banner("POUSO NA PISTA");
@@ -5050,6 +5092,8 @@ function startMatch(){
   if(!me)return;initAudio();cleanupMatch();ensureMe();
   G.free=pendingFree;G.story=pendingStory;pendingFree=false;pendingStory=-1;closeSheet();
   G.mode="match";G.paused=false;G.over=false;G.rewarded=false;G.time=0;
+  G.storyStage="fight";G.storyWon=false;G.landDone=false;G.nextStory=-1;
+  if(landBeacon)landBeacon.visible=!!G.free;
   applyPixelRatio();warnTxt=null;alertOn=null;lockCache.on=null;
   objCache.title="";objCache.prog="";objCache.bar=-1;objCache.gone=null;
   G.score=[0,0];G.wave=1;G.shake=0;G.cause="";waveTimer=0;
@@ -5060,6 +5104,7 @@ function startMatch(){
   SCREENS.forEach(function(s){$(s).classList.remove("on")});
   curScreen="none";$("hud").classList.add("on");
   $("hud").classList.toggle("free",G.free);
+  $("hud").classList.remove("landing");
   $("hud").classList.remove("missileAlert");
   $("hudObj").classList.remove("gone");
   $("btnFlare").classList.remove("alert");
@@ -5104,7 +5149,8 @@ function spawnWave(wave){
 function quitToLobby(){
   stopNetSync();cleanupMatch();stopEngine();G.mode="menu";G.paused=false;
   applyPixelRatio();
-  document.body.classList.remove("match");$("hud").classList.remove("on","free","missileAlert");
+  document.body.classList.remove("match");$("hud").classList.remove("on","free","missileAlert","landing");
+  if(landBeacon)landBeacon.visible=false;
   $("speedLines").classList.remove("on");$("btnFlare").classList.remove("alert");
   $("rotateHint").classList.remove("on");
   rebuildLobbyJet();refreshLobby();show("scrLobby");}
@@ -5118,12 +5164,19 @@ $("btnStart").addEventListener("click",function(){sfxOk();
     return}
   startMatch()});
 $("btnAgain").addEventListener("click",function(){sfxOk();
+  if(G.story>=0&&G.nextStory>=0){
+    var nf=STORY[G.nextStory];me.mode=nf.mode;me.bots=nf.bots;me.diff=nf.diff;saveDB();
+    pendingFree=false;pendingStory=G.nextStory;startMatch();return}
   pendingFree=G.free;pendingStory=G.story;startMatch()});
 $("btnResLobby").addEventListener("click",function(){sfxClick();quitToLobby()});
 $("btnResGarage").addEventListener("click",function(){sfxClick();quitToLobby();renderGarage();show("scrGarage")});
 $("btnPause").addEventListener("click",function(){
   if(G.mode!=="match"||G.over)return;G.paused=true;sfxClick();
-  $("pauseSub").textContent=MODES[me.mode]+" · Deserto (dia) · abates "+(player?player.kills:0);
+  $("pauseSub").textContent=G.story>=0
+    ?("Fase "+(G.story+1)+" · "+STORY[G.story].nm+" · "
+      +(G.storyStage==="land"?"objetivo cumprido, pousa na pista luminosa"
+        :"abates "+(player?player.kills:0)+"/"+goalOf()))
+    :(MODES[me.mode]+" · Deserto (dia) · abates "+(player?player.kills:0));
   $("pauseScr").classList.add("on");});
 $("btnResume").addEventListener("click",function(){G.paused=false;$("pauseScr").classList.remove("on");sfxClick()});
 $("btnPauseSound").addEventListener("click",function(){
@@ -5131,7 +5184,8 @@ $("btnPauseSound").addEventListener("click",function(){
   if(!soundOn)stopEngine();else if(G.mode==="match")startEngine();});
 $("btnFinish").addEventListener("click",function(){
   G.paused=false;$("pauseScr").classList.remove("on");
-  if(!G.cause)G.cause=MODES[me.mode];
+  if(G.story>=0&&G.storyStage==="land"){G.storyWon=true;G.cause="MISSÃO CUMPRIDA!"}
+  else if(!G.cause)G.cause=G.story>=0?"MISSÃO FALHOU":MODES[me.mode];
   finishMatch();});
 
 /* ===== HUD ===== */
@@ -5147,6 +5201,7 @@ function paintSegs(el,frac){
     var on=frac>=(i+1)/kids.length-.001;
     kids[i].className=on?(frac<.3&&el.id==="segLife"?"on low":"on"):"";}}
 function goalOf(){
+  if(G.story>=0)return STORY[G.story].goal;
   if(teamMode())return 10;
   if(me.mode===1)return me.bots+2;
   if(me.mode===2)return G.wave*me.bots;
@@ -5168,9 +5223,14 @@ function updateObjective(){
     if(objCache.gone!==gone){objCache.gone=gone;
       $("hudObj").classList.toggle("gone",gone);}
     return}
-  if(G.story>=0&&!teamMode()){
-    setObjective("HISTÓRIA · "+STORY[G.story].nm.toUpperCase(),
-      player?player.kills:0,goal,false);return}
+  if(G.story>=0){
+    var f=STORY[G.story];
+    if(G.storyStage==="land"){
+      setObjective("POUSE NA PISTA LUMINOSA",goal,goal,false);return}
+    var verb=teamMode()?(me.mode===3?"DERRUBA O RIVAL ":"FAZ "):"DERRUBE ";
+    var unit=teamMode()?(me.mode===3?"x":" PONTOS"):" JATOS";
+    setObjective("FASE "+(G.story+1)+" · "+verb+goal+unit,
+      teamMode()?G.score[me.team]:(player?player.kills:0),goal,false);return}
   if(teamMode()){t=MODES[me.mode]+" &nbsp;AZUL "+G.score[0]+" x "+G.score[1]+" VERMELHO";
     prog=G.score[me.team];}
   else if(me.mode===2){t="SOBREVIVA - ONDA "+G.wave;prog=player?player.kills:0}
@@ -5185,8 +5245,10 @@ function updateRunwayHint(){
   var arrowEl=$("runwayArrow"),relR=Math.round(rel*40)/40;
   if(arrowEl._rel!==relR){arrowEl._rel=relR;
     arrowEl.style.transform="rotate("+relR+"rad)";}
-  setText($("runwayTxt"),"PISTA "+(meters<950?Math.round(meters/10)*10+" m"
-    :(meters/1000).toFixed(1).replace(".",",")+" km"));}
+  var distTxt=meters<950?Math.round(meters/10)*10+" m"
+    :(meters/1000).toFixed(1).replace(".",",")+" km";
+  setText($("runwayTxt"),(G.storyStage==="land"&&G.story>=0
+    ?"POUSE NA PISTA · ":"PISTA ")+distTxt);}
 var hudMotorCache=-1,speedLinesOn=null;
 function updateHUD(){
   if(!player)return;
@@ -5196,7 +5258,7 @@ function updateHUD(){
   setText($("hudDeaths"),"QUEDAS "+player.deaths);
   var el=Math.floor(G.time);
   setText($("hudTime"),"TEMPO "+String(Math.floor(el/60)).padStart(2,"0")+":"+String(el%60).padStart(2,"0"));
-  setText($("altVal"),Math.round(player.mesh.position.y*3)+" m");
+  setText($("altVal"),Math.max(0,Math.round((player.mesh.position.y-4.85)*3))+" m");
   setText($("spdVal"),String(Math.round(player.speed*6.2)));
   setText($("ammoM"),player.ammoM+"/"+player.maxAmmoM);
   setText($("ammoB"),String(player.ammoB));
@@ -5396,6 +5458,7 @@ function useFlare(){
   updateHUD();}
 function damage(target,amount,attacker){
   if(!target.alive||target.invulnT>0||G.over)return;
+  if(target.isPlayer&&G.story>=0&&G.storyStage==="land")return;
   target.lastHitBy=attacker;target.lastHurtAt=G.time;
   var left=amount;
   if(target.shield>0){var absorbed=Math.min(target.shield,left);
@@ -5417,6 +5480,27 @@ function damage(target,amount,attacker){
   }else if(Math.random()<.16)botSay(2,target.botIdx);
   if(target.hp<=0)killEntity(target,attacker);
   if(target.isPlayer)updateHUD();}
+function enterLanding(){
+  G.storyStage="land";waveTimer=0;
+  $("hud").classList.add("landing");
+  if(landBeacon)landBeacon.visible=true;
+  entities.forEach(function(e){if(!e.isPlayer){e.respawnT=999;e.target=null}});
+  banner("MISSÃO CUMPRIDA!",2600,true);
+  showMsg("Agora pousa na pista luminosa · segue a seta dourada");
+  tone(784,.2,"triangle",.14);
+  setTimeout(function(){tone(1046,.24,"triangle",.14)},170);
+  setTimeout(function(){tone(1318,.36,"triangle",.14)},360);
+  if(navigator.vibrate)try{navigator.vibrate([25,45,25,45,70])}catch(err){}
+  updateObjective();updateHUD();}
+function storyObjectiveDone(){
+  if(G.storyStage!=="fight"||G.over)return;
+  if(STORY[G.story].land){enterLanding();return}
+  G.storyStage="done";G.storyWon=true;G.cause="MISSÃO CUMPRIDA!";G.over=true;
+  banner("MISSÃO CUMPRIDA!",2600,true);
+  tone(784,.2,"triangle",.14);
+  setTimeout(function(){tone(1046,.24,"triangle",.14)},170);
+  setTimeout(function(){tone(1318,.36,"triangle",.14)},360);
+  setTimeout(finishMatch,2000);}
 function killEntity(target,attacker){
   if(!target.alive)return;
   target.hp=0;target.alive=false;target.wreck=true;target.wreckT=2.6;target.deaths++;
@@ -5436,21 +5520,34 @@ function killEntity(target,attacker){
   if(!target.isPlayer)botSay(4,target.botIdx,true);
   updateHUD();updateObjective();
   if(teamMode()){
-    if(G.score[0]>=10||G.score[1]>=10){
+    var tGoal=G.story>=0?goalOf():10;
+    if(G.score[0]>=tGoal||G.score[1]>=tGoal){
       var mine=G.score[me.team],foe=G.score[1-me.team];
-      G.cause=mine>=10?"TEU TIME VENCEU "+mine+" x "+foe+"!":"TIME INIMIGO VENCEU "+foe+" x "+mine;
+      if(G.story>=0&&mine>=tGoal){storyObjectiveDone();return}
+      G.cause=G.story>=0?"MISSÃO FALHOU"
+        :(mine>=tGoal?"TEU TIME VENCEU "+mine+" x "+foe+"!":"TIME INIMIGO VENCEU "+foe+" x "+mine);
+      if(G.story>=0)banner("MISSÃO FALHOU",2200,true);
       G.over=true;setTimeout(finishMatch,1500);return;}
     target.respawnT=2.8;
     if(target.isPlayer){
       $("deadSub").textContent="respawn já já · placar AZUL "+G.score[0]+" x "+G.score[1]+" VERMELHO";
       $("deadBanner").classList.add("on");}
     return;}
+  if(target.isPlayer&&G.story>=0&&G.storyStage==="land"){
+    G.storyWon=true;G.cause="MISSÃO CUMPRIDA!";G.over=true;
+    setTimeout(finishMatch,1200);return;}
   if(target.isPlayer){
     $("deadSub").textContent="contando tuas recompensas";
     $("deadBanner").classList.add("on");
     G.cause="JATO DESTRUÍDO";
     G.over=true;setTimeout(finishMatch,2800);return;}
-  target.respawnT=me.mode===2?999:4.5;
+  target.respawnT=(me.mode===2||G.story>=0)?999:4.5;
+  if(G.story>=0){
+    if(player.kills>=goalOf()){storyObjectiveDone();return}
+    if(me.mode===2){
+      var sLeft=entities.filter(function(e){return e.team===1&&e.alive}).length;
+      if(sLeft===0&&!G.over&&G.storyStage==="fight")waveTimer=2.4;}
+    return;}
   if(me.mode===0&&player.kills>=goalOf()){
     G.cause="OBJETIVO CUMPRIDO!";G.over=true;setTimeout(finishMatch,1400);}
   else if(me.mode===1&&player.kills>=goalOf()){
@@ -5472,25 +5569,41 @@ function finishMatch(){
   if(G.rewarded||G.mode!=="match")return;
   G.rewarded=true;G.over=true;stopEngine();G.countdown=0;
   $("deadBanner").classList.remove("on");$("countdown").classList.remove("on");
-  var won=teamMode()?G.score[me.team]>=10:(G.cause==="OBJETIVO CUMPRIDO!");
+  var won=G.story>=0?G.storyWon
+    :(teamMode()?G.score[me.team]>=10:(G.cause==="OBJETIVO CUMPRIDO!"));
   var coins=G.free?Math.min(140,35+Math.floor(G.time/2))
     :260+(player?player.kills:0)*45+(teamMode()&&won?450:0)+(won&&!teamMode()?150:0);
-  var storyBonus=0,gemsWon=0;
+  var storyBonus=0,gemsWon=0,unlockedNext=-1;G.nextStory=-1;
   ensureMe();
   if(won&&!G.free)gemsWon+=1;
   if(G.story>=0&&won){storyBonus=200;coins+=storyBonus;
-    if(G.story===me.storyPhase&&me.storyPhase<STORY.length){me.storyPhase++;gemsWon+=3}}
+    if(G.story===me.storyPhase&&me.storyPhase<STORY.length){me.storyPhase++;gemsWon+=3;
+      if(me.storyPhase<STORY.length)unlockedNext=me.storyPhase}}
+  if(G.story>=0&&won&&G.story+1<STORY.length)G.nextStory=G.story+1;
   me.coins+=coins;me.gems+=gemsWon;stopNetSync();
   me.points+=2;me.stats.matches++;if(won)me.stats.wins++;
   me.stats.kills+=player?player.kills:0;me.stats.deaths+=player?player.deaths:0;
   saveDB();refreshLobby();
-  document.body.classList.remove("match");$("hud").classList.remove("on","free","missileAlert");
+  document.body.classList.remove("match");$("hud").classList.remove("on","free","missileAlert","landing");
+  if(landBeacon)landBeacon.visible=false;
   $("speedLines").classList.remove("on");$("btnFlare").classList.remove("alert");
   lobbyGroup.visible=true;matchGroup.visible=false;
-  $("resCause").textContent=G.cause||MODES[me.mode];
-  $("resMode").textContent=G.free?"MUNDO ABERTO · Deserto (dia)"
-    :G.story>=0?"HISTÓRIA · Fase "+(G.story+1)+" · "+STORY[G.story].nm
-    :MODES[me.mode]+" · Deserto (dia)";
+  var resTitle=$("resTitle");
+  if(G.story>=0){
+    resTitle.textContent=won?(G.story+1>=STORY.length?"CAPÍTULO 1 ZERADO!":"MISSÃO CUMPRIDA!")
+      :"MISSÃO FALHOU";
+    resTitle.classList.toggle("win",won);
+    $("resCause").textContent="Fase "+(G.story+1)+" · "+STORY[G.story].nm;
+    $("resMode").textContent="HISTÓRIA · Capítulo 1 · "+STORY[G.story].sub;
+    $("btnAgain").textContent=won&&G.nextStory>=0
+      ?"PRÓXIMA FASE · "+STORY[G.nextStory].nm.toUpperCase()
+      :(won?"JOGAR DE NOVO":"TENTAR DE NOVO");
+  }else{
+    resTitle.textContent="FIM DE PARTIDA";resTitle.classList.remove("win");
+    $("resCause").textContent=G.cause||MODES[me.mode];
+    $("resMode").textContent=G.free?"MUNDO ABERTO · Deserto (dia)"
+      :MODES[me.mode]+" · Deserto (dia)";
+    $("btnAgain").textContent="JOGAR DE NOVO";}
   var el=Math.floor(G.time);
   var rows=[
     teamMode()?"Placar: AZUL "+G.score[0]+" x "+G.score[1]+" VERMELHO"+(won?" · VITÓRIA!":"")
@@ -5501,6 +5614,9 @@ function finishMatch(){
     "Pontos de oficina: +2  (total "+me.points+")"];
   if(gemsWon)rows.push("Gemas: +"+gemsWon+(G.story>=0&&won?" · fase vencida":" · vitória"));
   if(storyBonus)rows.push("História: fase vencida · bônus +"+fmtNum(storyBonus)+" de ouro");
+  if(unlockedNext>=0)rows.push("Nova fase desbloqueada: "+STORY[unlockedNext].nm);
+  if(G.story>=0&&won&&G.story+1>=STORY.length)
+    rows.push("Você zerou o Capítulo 1, piloto!");
   if(G.free)rows.push("Voo livre: "+Math.floor(G.time)+"s no céu do deserto");
   $("resRows").innerHTML=rows.map(function(r,i){
     return '<div class="resRow'+(i>=3?" gold":"")+'">'+esc(r)+'</div>'}).join("");
@@ -5513,6 +5629,14 @@ function finishMatch(){
 /* ===== IA dos bots ===== */
 function updateBot(e,dt){
   var diff=DIFF[me.diff];
+  if(G.story>=0&&G.storyStage==="land"){
+    e.target=null;
+    var away=angleWrap(Math.atan2(e.mesh.position.x,e.mesh.position.z)-e.yaw);
+    e.yaw+=clamp(away,-dt*1.1,dt*1.1);
+    e.pitch+=(.34-e.pitch)*Math.min(1,dt*2);
+    e.roll+=(0-e.roll)*Math.min(1,dt*3);
+    e.speed+=(152-e.speed)*Math.min(1,dt);
+    return;}
   e.aiT-=dt;e.talkCd-=dt;
   if(e.talkCd<=0){e.talkCd=rand(9,22);
     if(Math.random()<.6)botSay(pick([5,6,7]),e.botIdx);}
@@ -5601,7 +5725,7 @@ function moveEntity(e,dt){
   e.mesh.position.addScaledVector(V1,e.speed*dt);
   var p=e.mesh.position;
   if(p.y>MAX_ALT){p.y=MAX_ALT;e.pitch=Math.min(e.pitch,0)}
-  if(e.isPlayer&&G.free){
+  if(e.isPlayer&&(G.free||(G.story>=0&&G.storyStage==="land"))){
     var groundY=4.85;
     if(p.y<=groundY+.05&&!(e.pitch>.14&&e.speed>68)){
       if(!e.grounded&&e.alive)touchdown(e);
@@ -5616,7 +5740,8 @@ function moveEntity(e,dt){
           spawnDust(p,3,Math.abs(runwayLocal(p).lat)<40?0xcfd6dd:0xd9b878,
             9,1.25,4.5,V3.copy(V2).multiplyScalar(-e.speed*.3));}}
     }else if(e.grounded&&p.y>groundY+2.2){
-      e.grounded=false;banner("DECOLOU!");
+      e.grounded=false;
+      banner(G.storyStage==="land"?"DECOLOU! POUSA NA PISTA LUMINOSA":"DECOLOU!");
       spawnDust(p,22,0xd9b878,13,1.4,5,null);
     }
     if(p.y<groundY)p.y=groundY;
@@ -5695,12 +5820,18 @@ function updateMatch(dt){
     camera.up.set(0,1,0);camera.lookAt(player.mesh.position);
     camPos.copy(camera.position);
     drawMinimap();updatePlates();updateHUD();return;}
-  if(me.mode===1&&!G.over&&G.time>=180){
+  if(me.mode===1&&G.story<0&&!G.over&&G.time>=180){
     G.cause=player.kills>=goalOf()?"OBJETIVO CUMPRIDO!":"TEMPO ESGOTADO";
     G.over=true;finishMatch();return;}
   if(waveTimer>0){waveTimer-=dt;
-    if(waveTimer<=0&&!G.over){G.wave++;player.hp=Math.min(player.maxHp,player.hp+35);
+    if(waveTimer<=0&&!G.over&&G.storyStage==="fight"){G.wave++;player.hp=Math.min(player.maxHp,player.hp+35);
       player.shield=player.maxShield;spawnWave(G.wave);updateHUD();}}
+  if(landBeacon&&landBeacon.visible){
+    var bp=.85+Math.sin(G.time*3.4)*.15;
+    landBeacon.children[0].material.opacity=.1+.09*bp;
+    landBeacon.children[2].scale.setScalar(1+Math.sin(G.time*3.4)*.08);}
+  if(G.story>=0&&G.storyStage==="land"&&player.alive&&player.grounded&&
+     onRunway(player.mesh.position)&&player.speed<62)storyLandWin();
   if(player.alive&&!G.over){
     var kx=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
     var ky=(keys.ArrowUp||keys.KeyW?1:0)-(keys.ArrowDown||keys.KeyS?1:0);
