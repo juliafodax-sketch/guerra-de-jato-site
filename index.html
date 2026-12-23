@@ -77,8 +77,6 @@ background:linear-gradient(#fff8cd,#ffc837 55%,#ff8c0f);-webkit-background-clip:
 border:2px solid var(--line);border-radius:16px;box-shadow:0 6px 0 rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);padding:36px 12px 12px}
 .panel>h3{position:absolute;top:7px;left:0;right:0;margin:0;text-align:center;font-size:clamp(13px,calc(2.6*var(--vmin)),19px);letter-spacing:.5px;color:#ffdc82;text-shadow:0 2px 2px #000}
 .panel>h3:after{content:"";display:block;width:64px;height:4px;border-radius:2px;background:var(--gold);margin:3px auto 0}
-.panel:before,.panel:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--gold);top:8px;box-shadow:0 0 6px var(--gold)}
-.panel:before{left:9px}.panel:after{right:9px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;font-weight:900;
 border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 0 rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.45);
 text-shadow:0 2px 2px rgba(0,0,0,.55);padding:10px 12px;font-size:clamp(13px,calc(2.4*var(--vmin)),17px);text-align:center}
@@ -462,6 +460,201 @@ body.forcedLandscape #btnGuest{padding:10px 0 2px}
 body.forcedLandscape .loginCard.createMode .fld input{height:44px}
 body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
 
+/* ===== v58: loja nova — jato provando a pintura, cartoes, abas ===== */
+#scrShop .topbar{background:linear-gradient(180deg,rgba(4,10,28,.8),rgba(4,10,28,0));align-items:center}
+#shopWrap{position:absolute;left:calc(12px + var(--sal));right:calc(12px + var(--sar));
+top:calc(70px + var(--sat));bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,min(620px,calc(54*var(--vw))));gap:12px;z-index:3}
+#shopStage{position:relative;min-width:0;pointer-events:none}
+#dragZoneShop{position:absolute;inset:0;pointer-events:auto;cursor:grab;touch-action:none}
+#dragZoneShop:active{cursor:grabbing}
+#shopPreview{position:absolute;left:2px;bottom:2px;max-width:96%;pointer-events:none;
+background:linear-gradient(180deg,rgba(13,30,62,.9),rgba(5,13,32,.94));
+border:1.5px solid rgba(140,200,255,.55);border-radius:15px;padding:9px 15px 10px;
+box-shadow:0 8px 24px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16)}
+#shopPreview .pvTop{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#shopPreview .pvName{font-size:21px;font-weight:900;line-height:1;text-shadow:0 2px 4px #000}
+#shopPreview .pvState{font-size:11px;font-weight:900;letter-spacing:.08em;padding:4px 9px;border-radius:999px;
+background:rgba(255,176,32,.18);border:1.5px solid rgba(255,190,80,.85);color:#ffd796;white-space:nowrap}
+#shopPreview .pvState.eq{background:rgba(24,150,80,.28);border-color:#5affa0;color:#96ffbe}
+#shopPreview .pvState.own{background:rgba(30,110,240,.25);border-color:#7cc4ff;color:#bfe2ff}
+#shopPreview .pvSub{margin-top:5px;font-size:13px;font-weight:800;color:#cfe6ff;text-shadow:0 1px 3px #000}
+#shopPanel{display:flex;flex-direction:column;min-height:0;border-radius:18px;overflow:hidden;
+background:linear-gradient(180deg,rgba(14,34,72,.92),rgba(6,15,36,.96));
+border:1.5px solid rgba(140,200,255,.5);box-shadow:-14px 0 44px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.15)}
+#shopTabs{display:flex;gap:7px;padding:11px 12px 9px}
+.shopTab{flex:1;padding:12px 4px;border-radius:13px;font-size:15px;font-weight:900;color:#b9d6f2;
+background:rgba(20,44,92,.75);border:1.5px solid rgba(140,200,255,.35);transition:transform .1s,background .2s}
+.shopTab.big{flex:1.45;font-size:17px}
+.shopTab.sel{color:#2a1500;background:linear-gradient(180deg,#ffb020,#f06400);border-color:rgba(255,230,170,.9);
+box-shadow:0 4px 16px rgba(240,100,0,.45),inset 0 1px 0 rgba(255,255,255,.55)}
+.shopTab:active{transform:scale(.96)}
+#shopTools{display:flex;align-items:center;gap:9px;padding:0 14px 9px}
+#shopCount{font-size:12.5px;font-weight:900;color:#9fc3e8;letter-spacing:.04em}
+#shopSort{margin-left:auto;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;
+font-size:13px;font-weight:900;color:#ffe1b8;background:rgba(20,44,92,.85);
+border:1.5px solid rgba(255,190,80,.55)}
+#shopSort svg{width:15px;height:15px;fill:#ffd796}
+#shopScrollWrap{position:relative;flex:1;min-height:0;display:flex}
+#shopScroll{flex:1;overflow-y:auto;overflow-x:hidden;padding:2px 12px 30px;scrollbar-width:thin;
+scrollbar-color:rgba(255,190,80,.75) rgba(10,24,52,.6);-webkit-overflow-scrolling:touch}
+#shopScroll::-webkit-scrollbar{width:9px}
+#shopScroll::-webkit-scrollbar-track{background:rgba(10,24,52,.55);border-radius:5px}
+#shopScroll::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffb020,#c25e00);border-radius:5px;
+border:2px solid rgba(6,15,36,.9)}
+#shopFade{position:absolute;left:0;right:9px;bottom:0;height:44px;pointer-events:none;
+background:linear-gradient(180deg,rgba(6,15,36,0),rgba(6,15,36,.94))}
+#shopFade:after{content:"";position:absolute;left:50%;bottom:5px;width:44px;height:5px;border-radius:3px;
+transform:translateX(-50%);background:rgba(255,210,130,.85);box-shadow:0 0 10px rgba(255,180,60,.7)}
+.offerBanner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;color:#fff;
+border-radius:16px;padding:12px 14px;margin-bottom:11px;position:relative;overflow:hidden;
+background:linear-gradient(120deg,rgba(150,62,0,.95),rgba(92,30,0,.96) 55%,rgba(58,18,0,.97));
+border:1.5px solid rgba(255,200,90,.9);box-shadow:0 6px 22px rgba(240,110,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.offerBanner:after{content:"";position:absolute;top:-40%;bottom:-40%;width:30%;left:-40%;pointer-events:none;
+background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);
+animation:playShine 3.6s ease-in-out infinite}
+.offerBanner .ofTag{font-size:11px;font-weight:900;letter-spacing:.12em;color:#ffe9b0}
+.offerBanner .ofName{font-size:18px;font-weight:900;line-height:1.15}
+.offerBanner .ofOff{flex:none;font-size:21px;font-weight:900;color:#fff;background:linear-gradient(180deg,#e8261a,#a81208);
+border:2px solid rgba(255,255,255,.85);border-radius:12px;padding:7px 10px;transform:rotate(-4deg);
+box-shadow:0 4px 12px rgba(0,0,0,.45);text-shadow:0 2px 3px rgba(0,0,0,.5)}
+.offerBanner .ofPrices{margin-left:auto;text-align:right;flex:none}
+.offerBanner .ofOld{display:block;font-size:13px;font-weight:800;color:#ffc9a0;text-decoration:line-through}
+.offerBanner .ofNew{display:flex;align-items:center;gap:6px;font-size:19px;font-weight:900;color:#ffe9b0}
+#shopGridCards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skinCard{position:relative;text-align:left;color:#fff;border-radius:16px;padding:10px 11px 11px;
+background:linear-gradient(180deg,rgba(24,50,102,.92),rgba(9,22,50,.96));
+border:2px solid rgba(140,200,255,.4);box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);
+transition:transform .1s,border-color .15s;display:flex;flex-direction:column;gap:3px;min-width:0}
+.skinCard:active{transform:scale(.97)}
+.skinCard.trying{border-color:#ffc837;box-shadow:0 4px 0 rgba(0,0,0,.4),0 0 0 2px rgba(255,200,55,.45),0 0 20px rgba(255,180,40,.35)}
+.skinCard.equipped{border-color:#5affa0;background:linear-gradient(180deg,rgba(22,86,54,.95),rgba(8,48,32,.97))}
+.skinCard .jetIco{display:block;height:52px;border-radius:11px;position:relative;overflow:hidden;
+background:radial-gradient(ellipse 90% 130% at 50% 115%,rgba(90,170,255,.4),rgba(8,20,48,.25) 70%)}
+.skinCard .jetIco svg{position:absolute;left:50%;top:50%;width:104px;height:52px;transform:translate(-50%,-52%) rotate(-8deg);
+filter:drop-shadow(0 5px 6px rgba(0,0,0,.55))}
+.skinCard.cant .jetIco,.skinCard.cant .scName,.skinCard.cant .scMeta{opacity:.45;filter:saturate(.35)}
+.skinCard .scName{font-size:15.5px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.skinCard .scMeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;row-gap:3px;font-size:11px;font-weight:900;color:#9fc3e8;
+letter-spacing:.05em;text-transform:uppercase}
+.skinCard .newSeal{position:absolute;top:8px;right:8px;z-index:2;font-size:10.5px;font-weight:900;letter-spacing:.08em;
+color:#fff;background:linear-gradient(180deg,#e8261a,#a81208);border:1.5px solid rgba(255,255,255,.85);
+border-radius:8px;padding:3px 7px;transform:rotate(4deg);box-shadow:0 3px 9px rgba(0,0,0,.5)}
+.skinCard .trySeal{position:absolute;top:8px;left:8px;z-index:2;font-size:10.5px;font-weight:900;letter-spacing:.08em;
+color:#2a1500;background:linear-gradient(180deg,#ffd94a,#ffb020);border-radius:8px;padding:3px 7px;
+box-shadow:0 3px 9px rgba(0,0,0,.45)}
+.scFoot{margin-top:6px;display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;
+border-radius:11px;font-size:15.5px;font-weight:900;padding:7px 8px;text-align:center}
+.scFoot.price{background:linear-gradient(180deg,rgba(255,190,60,.24),rgba(200,120,0,.2));
+border:1.5px solid rgba(255,200,80,.75);color:#ffe9b0}
+.scFoot.price .old{text-decoration:line-through;color:#d8a878;font-size:12.5px}
+.scFoot.equip{background:linear-gradient(180deg,#2f7fe8,#144a9c);border:1.5px solid rgba(160,215,255,.85);color:#fff;
+text-shadow:0 2px 3px rgba(0,20,60,.6)}
+.scFoot.eq{background:rgba(24,150,80,.3);border:1.5px solid #5affa0;color:#96ffbe;letter-spacing:.06em}
+.scFoot.cantP{background:rgba(60,40,30,.55);border:1.5px solid rgba(255,160,110,.5);color:#ffd9c4;flex-wrap:wrap;row-gap:0}
+.scFoot .miss{width:100%;font-size:11.5px;font-weight:900;color:#ff9d7a;letter-spacing:.02em}
+.coinIco{width:21px;height:21px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;
+background:radial-gradient(circle at 35% 30%,#fff2aa,#e8a014 72%);border:2.5px solid #965a00}
+.coinIco svg{width:11px;height:11px;fill:#965a00}
+.gemIco{width:22px;height:16px;flex:none;background:linear-gradient(135deg,#e3b8ff,#a53ce6 58%,#5f1996);
+clip-path:polygon(25% 0,75% 0,100% 40%,50% 100%,0 40%)}
+@keyframes cardShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}55%{transform:translateX(5px)}80%{transform:translateX(-3px)}}
+.skinCard.shake,.loadCard.shake{animation:cardShake .34s ease}
+.loadCard{position:relative;width:100%;text-align:left;color:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;
+background:linear-gradient(180deg,rgba(24,50,102,.92),rgba(9,22,50,.96));
+border:2px solid rgba(140,200,255,.4);box-shadow:0 4px 0 rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);
+transition:transform .1s}
+.loadCard:active{transform:scale(.985)}
+.loadCard.equipped{border-color:#5affa0;background:linear-gradient(180deg,rgba(22,86,54,.95),rgba(8,48,32,.97))}
+.loadCard.cant .lcBody{opacity:.45;filter:saturate(.35)}
+.loadCard .lcTop{display:flex;align-items:center;gap:10px}
+.loadCard .lcName{font-size:17.5px;font-weight:900;flex:1;min-width:0}
+.loadCard .lcAmmo{display:flex;gap:13px;margin:9px 0 4px}
+.ammoIco{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:900;color:#eaf4ff}
+.ammoIco svg{width:21px;height:21px;fill:#ffd678;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.ammoIco small{font-size:10.5px;font-weight:900;color:#9fc3e8;letter-spacing:.05em;text-transform:uppercase}
+.lcBars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.lcBar span{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#b9d6f2;
+letter-spacing:.05em;text-transform:uppercase}
+.lcBar span b{color:#fff;font-size:12.5px}
+.lcBar i{display:block;height:8px;border-radius:4px;background:rgba(120,170,230,.25);overflow:hidden;margin-top:3px}
+.lcBar i em{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#35b6ff,#7ce0ff)}
+.lcBar.dmg i em{background:linear-gradient(90deg,#ff8a1e,#ffc837)}
+.loadCard .scFoot{margin-top:11px}
+.mapNow{border-radius:16px;overflow:hidden;border:2px solid #5affa0;margin-bottom:11px;
+background:linear-gradient(180deg,#57b6f2 0 56%,#e8c07a 57% 100%);position:relative;min-height:118px}
+.mapNow .sun{position:absolute;top:14px;right:18px;width:30px;height:30px;border-radius:50%;
+background:#fff3b0;box-shadow:0 0 20px #ffe98a}
+.mapNow .cloud{position:absolute;top:16px;left:16px;width:64px;height:18px;border-radius:10px;background:rgba(255,255,255,.92)}
+.mapNow .cloud.c2{top:40px;left:110px;width:46px;height:14px;opacity:.8}
+.mapNow .mapFoot{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;
+background:rgba(4,12,30,.9);padding:10px 14px}
+.mapNow .mapFoot b{font-size:17px}
+.mapNow .mapFoot .st{margin-left:auto;font-size:12px;font-weight:900;letter-spacing:.06em;color:#96ffbe;
+border:1.5px solid #5affa0;border-radius:999px;padding:4px 11px;background:rgba(24,150,80,.25)}
+.mapSoon{border-radius:16px;padding:14px;background:rgba(10,22,50,.85);
+border:1.5px dashed rgba(150,190,235,.55)}
+.mapSoon .msTop{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:900;letter-spacing:.1em;color:#ffd796}
+.mapSoon .msTop svg{width:19px;height:19px;fill:#ffd796}
+.mapSoon .msList{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.mapSoon .msChip{font-size:13.5px;font-weight:800;color:#8fa8c4;background:rgba(40,60,100,.55);
+border:1.5px solid rgba(140,180,230,.3);border-radius:999px;padding:6px 12px;filter:grayscale(.6)}
+.mapSoon .msNote{margin-top:11px;font-size:13px;font-weight:700;color:#b9d6f2;line-height:1.45}
+.shopEmpty{text-align:center;color:#b9d6f2;font-weight:800;padding:26px 12px;line-height:1.55;font-size:14.5px}
+/* confirmacao de compra + sucesso */
+#buyPop,#earnPop{position:fixed;inset:0;z-index:46;display:flex;align-items:center;justify-content:center;
+background:rgba(3,9,26,.72);padding:calc(14px + var(--sat)) calc(14px + var(--sar)) calc(14px + var(--sab)) calc(14px + var(--sal))}
+#buyPop.hidden,#earnPop.hidden{display:none}
+.buyCard{width:min(400px,calc(94*var(--vw)));text-align:center;border-radius:20px;padding:20px 20px 17px;position:relative;
+background:linear-gradient(180deg,rgba(20,46,98,.98),rgba(7,18,44,.99));
+border:2px solid rgba(255,200,90,.8);box-shadow:0 22px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.2);
+animation:dailyPopIn .36s cubic-bezier(.18,1.35,.3,1)}
+.buyCard .buyJet{height:86px;border-radius:14px;position:relative;overflow:hidden;margin-bottom:12px;
+background:radial-gradient(ellipse 90% 140% at 50% 118%,rgba(90,170,255,.45),rgba(8,20,48,.3) 72%)}
+.buyCard .buyJet svg{position:absolute;left:50%;top:50%;width:180px;height:90px;transform:translate(-50%,-52%) rotate(-8deg);
+filter:drop-shadow(0 7px 9px rgba(0,0,0,.6))}
+.buyCard .buyJet.glow{box-shadow:inset 0 0 0 2px rgba(255,215,110,.9),0 0 34px rgba(255,190,60,.75)}
+.buyCard h3{margin:0;font-size:21px;font-weight:900;line-height:1.25}
+.buyCard .buyPrice{display:flex;align-items:center;justify-content:center;gap:8px;margin:11px 0 3px;
+font-size:25px;font-weight:900;color:#ffe9b0}
+.buyCard .buyPrice .old{text-decoration:line-through;color:#b98d5f;font-size:16px}
+.buyCard .buyPrice .coinIco{width:27px;height:27px}.buyCard .buyPrice .coinIco svg{width:14px;height:14px}
+.buyCard .buyPrice .gemIco{width:29px;height:21px}
+.buyCard .buyAfter{font-size:13.5px;font-weight:800;color:#b9d6f2}
+.buyBtns{display:grid;grid-template-columns:1fr 1.25fr;gap:10px;margin-top:16px}
+.buyBtns .btn{padding:14px 8px;font-size:16.5px;border-radius:14px}
+.buyBtns.one{grid-template-columns:1fr}
+#coinBurst{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}
+#coinBurst i{position:absolute;left:50%;top:64px;width:19px;height:19px;border-radius:50%;
+background:radial-gradient(circle at 35% 30%,#fff2aa,#e8a014 72%);border:2.5px solid #965a00;
+animation:coinFly .95s cubic-bezier(.15,.8,.4,1) forwards}
+@keyframes coinFly{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}
+18%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotateY(540deg);opacity:0}}
+.earnRow{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(14,30,62,.88);
+border:1.5px solid rgba(140,200,255,.35);border-radius:14px;padding:11px 13px;margin-top:9px}
+.earnRow .grow{flex:1;min-width:0}
+.earnRow .nm{font-weight:900;font-size:15px}
+.earnRow .ds{color:#b9d6f2;font-size:12.5px;font-weight:700;margin-top:2px;line-height:1.4}
+.earnRow .rw{color:#ffd796;font-weight:900;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.skinCard .plateRarity{padding:2px 7px;font-size:10px}
+@media (max-aspect-ratio:1/1){
+body:not(.forcedLandscape) #shopWrap{grid-template-columns:1fr;grid-template-rows:minmax(0,34%) minmax(0,1fr);
+top:calc(66px + var(--sat))}
+body:not(.forcedLandscape) #shopPreview .pvName{font-size:17px}
+body:not(.forcedLandscape) #shopPreview .pvSub{font-size:12px}
+body:not(.forcedLandscape) .skinCard .jetIco{height:44px}}
+@media (max-height:540px){
+#shopWrap{top:calc(60px + var(--sat))}
+.offerBanner{padding:8px 12px;margin-bottom:8px}
+.offerBanner .ofName{font-size:15.5px}.offerBanner .ofOff{font-size:17px;padding:5px 8px}
+.offerBanner .ofNew{font-size:16px}
+#shopTabs{padding:8px 10px 7px}#shopTools{padding-bottom:7px}
+.shopTab{padding:9px 4px;font-size:14px}.shopTab.big{font-size:15.5px}
+.skinCard .jetIco{height:42px}.skinCard .jetIco svg{width:88px;height:44px}
+#shopPreview .pvName{font-size:17px}}
+@media (prefers-reduced-motion:reduce){
+.offerBanner:after,#coinBurst i,.skinCard.shake,.loadCard.shake{animation:none}}
+
 </style>
 </head>
 <body>
@@ -594,7 +787,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
     <button class="dockBtn" id="btnCofre" type="button">
       <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></svg><span>Cofre</span></button>
   </div>
-  <div class="lobbyVer">v57</div>
+  <div class="lobbyVer">v58</div>
 
   <div id="dailyPop" class="hidden">
     <div class="dailyPopCard">
@@ -627,8 +820,8 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
             <button class="btn blue sheetWide" id="btnGarage" type="button">Oficina e melhorias</button>
           </div>
           <div class="hPane hidden" id="hVisual">
-            <div class="sheetNote" id="visualNote">117 itens pra deixar o jato do teu jeito.</div>
-            <button class="btn blue sheetWide" id="btnCustom" type="button">Abrir o Visual · 117 itens</button>
+            <div class="sheetNote" id="visualNote">123 itens pra deixar o jato do teu jeito.</div>
+            <button class="btn blue sheetWide" id="btnCustom" type="button">Abrir o Visual · 123 itens</button>
           </div>
         </div>
         <div class="sheetPane hidden" id="paneConfig">
@@ -647,7 +840,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
             <button class="btn blue" id="btnCfgRotate" type="button">Virar tela</button>
           </div>
           <button class="btn red sheetWide" id="btnCfgLogout" type="button">Sair da conta</button>
-          <div class="sheetNote">Guerra de Jato · v57</div>
+          <div class="sheetNote">Guerra de Jato · v58</div>
         </div>
         <div class="sheetPane hidden" id="paneCofre">
           <div class="listCol" id="cofreList"></div>
@@ -711,7 +904,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
               <button class="btn blue" id="diffR" type="button">&gt;</button>
             </div></div>
         </div>
-        <div class="roomNote" id="roomNote">Deserto de dia, céu limpo. Os outros mapas voltam depois da manutenção, caprichados.<br>
+        <div class="roomNote" id="roomNote">Deserto de dia, céu limpo. Os outros mapas estão sendo preparados e chegam em breve.<br>
         <b>Cada partida encerrada dá +2 pontos de oficina.</b></div>
         <div id="netBox" class="hidden" style="margin-top:10px">
           <div class="secLbl" id="netStatus" style="text-align:center;margin-top:0">SALA ONLINE</div>
@@ -734,17 +927,39 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
 <section class="screen" id="scrShop">
   <div class="topbar">
     <button class="btn blue back" data-back type="button">&lt; VOLTAR</button>
-    <div><div class="tt" style="color:#ffdc82;font-weight:900">LOJA</div>
-    <div class="ts">Compra o que quiser</div></div>
+    <div><div class="tt" style="color:#ffdc82;font-weight:900">LOJA</div></div>
     <div class="currency" data-currency></div>
   </div>
-  <div class="gridScr" id="shopGrid">
-    <div class="panel scrollY"><h3>PINTURAS / AVIÕES</h3><div id="shopSkins"></div></div>
-    <div class="panel scrollY"><h3>MAPAS</h3><div class="listCol" id="shopMaps"></div></div>
-    <div class="panel scrollY"><h3>CARGAS DE ARMAS</h3><div class="listCol" id="shopLoads"></div>
-      <div class="shopFoot">Saldo: 2000 moedas</div></div>
+  <div id="shopWrap">
+    <div id="shopStage">
+      <div id="dragZoneShop" aria-label="Arrasta pra girar o jato"></div>
+      <div id="shopPreview"></div>
+    </div>
+    <div id="shopPanel">
+      <div id="shopTabs">
+        <button class="shopTab big sel" data-shoptab="pinturas" type="button">Pinturas</button>
+        <button class="shopTab" data-shoptab="armas" type="button">Armas</button>
+        <button class="shopTab" data-shoptab="mapas" type="button">Mapas</button>
+      </div>
+      <div id="shopTools">
+        <span id="shopCount"></span>
+        <button id="shopSort" type="button" aria-label="Ordenar itens">
+          <svg viewBox="0 0 24 24"><path d="M4 5h13l-3.2-3.2L15.2 3 20 7.8 15.2 12.6 13.8 11.2 17 8H4zM20 19H7l3.2 3.2L8.8 21 4 16.2 8.8 11.4l1.4 1.4L7 16h13z" transform="scale(.92) translate(1,1)"/></svg>
+          <span id="shopSortTxt">Destaques</span></button>
+      </div>
+      <div id="shopScrollWrap">
+        <div id="shopScroll"></div>
+        <div id="shopFade"></div>
+      </div>
+    </div>
+  </div>
+  <div id="buyPop" class="hidden" role="dialog" aria-modal="true">
+    <div class="buyCard" id="buyCard"></div>
   </div>
 </section>
+<div id="earnPop" class="hidden" role="dialog" aria-modal="true">
+  <div class="buyCard" id="earnCard"></div>
+</div>
 
 <section class="screen" id="scrGarage">
   <div class="topbar">
@@ -761,7 +976,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
       <div class="ptsHead"><span id="ptsHead">Pontos de oficina: 0</span><small>cada partida dá +2 pontos</small></div>
       <div class="listCol" id="upList"></div>
       <button class="btn purple" id="btnCustomGarage" type="button" style="width:100%;margin-top:11px;padding:13px">
-        VISUAL DO JATO · 117 ITENS</button>
+        VISUAL DO JATO · 123 ITENS</button>
     </div>
   </div>
   <div class="plate"><span id="garagePlate">Cinza Furtivo</span></div>
@@ -772,7 +987,7 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
   <div class="topbar">
     <button class="btn blue back" data-back type="button">&lt; VOLTAR</button>
     <div><div class="tt" style="color:#ffdc82;font-weight:900">VISUAL</div>
-    <div class="ts">117 itens pra deixar o jato do teu jeito</div></div>
+    <div class="ts">123 itens pra deixar o jato do teu jeito</div></div>
     <div class="currency" data-currency></div>
   </div>
   <div id="dragZone3" style="position:absolute;left:27%;right:36%;top:70px;bottom:70px;z-index:2;cursor:grab"></div>
@@ -781,7 +996,6 @@ body.forcedLandscape .loginCard.createMode #authSubmit{padding:11px}
     <div></div>
     <div class="panel scrollY" style="pointer-events:auto"><h3 id="customCatTitle">PINTURA</h3>
       <div id="customOpts"></div>
-      <div class="shopFoot" style="font-size:13px">Saldo: 2000 moedas</div>
     </div>
   </div>
   <div class="plate"><span id="customPlate">Cinza Furtivo</span></div>
@@ -2046,12 +2260,13 @@ syncFsBtn();
 
 
 /* ===== dados iguais ao Android v17 ===== */
-var SKINS=["Cinza Furtivo","Verde Selva","Deserto","Noite Neon","Vermelho Guerra","Azul Oceano","Dourado Real","Roxo Neon","Branco Gelo","Laranja Fogo","Preto Furtivo"];
-var SKIN_COL=["#969faf","#468c46","#cdaa69","#232d6e","#c82d28","#246eb4","#d7af46","#7846b4","#e6f0fa","#f08228","#1e2026"];
+var SKINS=["Cinza Furtivo","Verde Selva","Deserto","Noite Neon","Vermelho Guerra","Azul Oceano","Dourado Real","Roxo Neon","Branco Gelo","Laranja Fogo","Preto Furtivo","Turquesa Maré","Rosa Choque","Cobre Brasa","Limão Elétrico","Galáxia Viva","Fênix Solar"];
+var SKIN_COL=["#969faf","#468c46","#cdaa69","#232d6e","#c82d28","#246eb4","#d7af46","#7846b4","#e6f0fa","#f08228","#1e2026","#14b8a6","#e83e9e","#b46a32","#a8d81e","#4a2a8c","#e8541e"];
 var MAPS=["Campo Verde","Deserto","Neve","Oceano","Cidade Noturna","Cânion","Cidade Pôr do Sol"];
-var LOADOUTS=["Equilibrado","Caçador de Mísseis","Bombardeiro"];
-var LOAD_DESC=["6 mísseis · canhão infinito · 4 bombas","12 mísseis · canhão infinito · 2 bombas","4 mísseis · canhão infinito · 10 bombas"];
-var LOAD_AMMO=[{m:6,b:4},{m:12,b:2},{m:4,b:10}];
+var LOADOUTS=["Equilibrado","Caçador de Mísseis","Bombardeiro","Interceptador","Fortaleza"];
+var LOAD_DESC=["6 mísseis · canhão infinito · 4 bombas","12 mísseis · canhão infinito · 2 bombas","4 mísseis · canhão infinito · 10 bombas","9 mísseis · canhão infinito · 3 bombas","8 mísseis · canhão infinito · 8 bombas"];
+var LOAD_AMMO=[{m:6,b:4},{m:12,b:2},{m:4,b:10},{m:9,b:3},{m:8,b:8}];
+var LOAD_DMG=[55,68,78,74,86];
 var DIFFS=["Fácil","Normal","Difícil"];
 var MODES=["TREINO VS BOTS","BATALHA RÁPIDA","SOBREVIVÊNCIA","1V1","2V2","3V3","4V4"];
 var MODE_DESC=["treina sem pressa","3 min · objetivo de abates","ondas cada vez mais fortes","duelo · sem mira assistida","time de 2 · 10 pontos","time de 3 · 10 pontos","time de 4 · 10 pontos"];
@@ -2060,7 +2275,7 @@ var UPG_NAMES=["MOTOR","BLINDAGEM","MÍSSEIS","CANHÃO","TURBO"];
 var UPG_DESC=["+ velocidade e aceleração","+ vida e escudo","+ dano e munição de míssil","+ dano do canhão","+ força do pós-queimador"];
 var CUSTOM_CATS=["PINTURA","ASAS","MOTOR / BOCAL","CANOPY","MÍSSEIS","CAUDA","TREM / RODAS","DECALQUES","LUZES","FUMAÇA / TRILHA"];
 var CUSTOM_OPTS=[
-["Cinza Furtivo","Verde Selva","Deserto","Noite Neon","Vermelho Guerra","Azul Oceano","Dourado Real","Roxo Neon","Branco Gelo","Laranja Fogo","Preto Furtivo"],
+["Cinza Furtivo","Verde Selva","Deserto","Noite Neon","Vermelho Guerra","Azul Oceano","Dourado Real","Roxo Neon","Branco Gelo","Laranja Fogo","Preto Furtivo","Turquesa Maré","Rosa Choque","Cobre Brasa","Limão Elétrico","Galáxia Viva","Fênix Solar"],
 ["Asa Clássica","Ponta Vermelha","Ponta Dourada","Asa Neon Azul","Asa Fogo","Asa Gelo","Listra de Guerra","Asa Roxa","Ponta Verde","Asa Carbono","Asa Solar","Asa Fantasma"],
 ["Chama Clássica","Chama Azul","Chama Roxa","Chama Verde","Chama Dourada","Chama Vermelha","Chama Rosa","Chama Gelo","Chama Arco-Íris","Chama Plasma","Chama Sombra","Chama Real"],
 ["Canopy Azul","Canopy Dourado","Canopy Roxo","Canopy Verde","Canopy Vermelho","Canopy Espelho","Canopy Rosa","Canopy Gelo","Canopy Fumaça","Canopy Neon","Canopy Solar","Canopy Noturno"],
@@ -2072,7 +2287,7 @@ var CUSTOM_OPTS=[
 ["Trilha Branca","Trilha Azul","Trilha Vermelha","Trilha Verde","Trilha Roxa","Trilha Dourada","Trilha Rosa","Trilha Fogo","Trilha Gelo","Trilha Arco-Íris","Trilha Plasma","Trilha Fantasma"]];
 var PALETTE=["#b8c4d4","#e83224","#f5b81e","#1e78f0","#22c85a","#8a3ffc","#ff6a00","#bfefff","#ff4fa3","#2a2e38","#ffd94a","#e8f4ff"];
 var DEFAULT_COLS=["#969faf","#b8c4d4","#ff9a2e","#35b6ff","#e8edf2","#969faf","#c8d2dc","#f5b81e","#35d0ff","#ffffff"];
-function customColor(cat,idx){if(cat===0)return SKIN_COL[Math.min(idx,10)];
+function customColor(cat,idx){if(cat===0)return SKIN_COL[Math.min(idx,SKIN_COL.length-1)];
   if(idx===0)return DEFAULT_COLS[cat];return PALETTE[(idx+cat*3)%12]}
 var BOT_NAMES=["Falcão","Tubarão","Relâmpago","Cobra","Águia","Lobo","Tigre","Fênix"];
 function botId(i){return "GJ-BOT0"+(i+1)}
@@ -2141,6 +2356,9 @@ function noiseHit(dur,vol,freq){if(!AC||!soundOn)return;var s=AC.createBufferSou
   s.connect(f);f.connect(g);g.connect(master);s.start();s.stop(AC.currentTime+dur+.02)}
 function sfxClick(){tone(720,.07,"triangle",.07)}
 function sfxOk(){tone(660,.14,"triangle",.12);setTimeout(function(){tone(990,.2,"triangle",.12)},110)}
+function sfxCoins(){[988,1319,1568,2093].forEach(function(f,i){
+  setTimeout(function(){tone(f,.16,"triangle",.13)},i*75)});
+  noiseHit(.28,.05,5200)}
 function startEngine(){if(!AC||engineN||!soundOn)return;
   var o=AC.createOscillator();o.type="sawtooth";o.frequency.value=64;
   var o2=AC.createOscillator();o2.type="square";o2.frequency.value=32;
@@ -2174,12 +2392,11 @@ function fmtNum(n){return Math.round(n).toLocaleString("pt-BR")}
 function currencyHTML(){var c=me?me.coins:2000,g=me&&(me.gems||0);
   return '<span class="curChip" title="Ouro"><span class="coin"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 7.6L23 9.3l-6.2 5.2 2 7.9L12 17.8 5.2 22.4l2-7.9L1 9.3l8.1-.7z"/></svg></span>'+
   '<span class="curVal">'+fmtNum(shownCoins===null?c:shownCoins)+'</span>'+
-  '<button class="curPlus" data-cur-plus type="button" aria-label="Conseguir ouro na loja">+</button></span>'+
+  '<button class="curPlus" data-cur-plus type="button" aria-label="Ganhar ouro">+</button></span>'+
   '<span class="curChip" title="Gemas"><span class="gem"></span><span class="curVal">'+fmtNum(g)+'</span>'+
-  '<button class="curPlus" data-cur-plus type="button" aria-label="Conseguir gemas na loja">+</button></span>'}
+  '<button class="curPlus" data-cur-plus type="button" aria-label="Ganhar gemas">+</button></span>'}
 function refreshCurrency(){var c=me?me.coins:2000;
   document.querySelectorAll("[data-currency]").forEach(function(el){el.innerHTML=currencyHTML()});
-  document.querySelectorAll(".shopFoot").forEach(function(el){el.textContent="Saldo: "+fmtNum(c)+" moedas"});
   if(shownCoins===null){shownCoins=c;return}
   if(shownCoins!==c){var from=shownCoins,t0=performance.now();
     (function step(t){var k=Math.min(1,(t-t0)/650);k=1-Math.pow(1-k,3);
@@ -2194,11 +2411,11 @@ document.addEventListener("pointerdown",function(e){
     e.target.closest(".actBtn,.motorStep")?12:7)}catch(err){}},true);
 document.addEventListener("click",function(e){
   if(e.target.closest&&e.target.closest("[data-cur-plus]")){
-    if(!me||curScreen==="scrShop")return;
-    sfxClick();closeSheet();renderShop();show("scrShop")}});
+    if(!me)return;
+    initAudio();sfxClick();openEarn()}});
 refreshCurrency();
 function spend(price){if(!price)return true;
-  if(me.coins<price){toast("Moedas insuficientes: precisa de "+price+". Joga partidas pra ganhar mais.");sfxClick();return false}
+  if(me.coins<price){toast("Faltam "+fmtNum(price-me.coins)+" de ouro. Joga partidas ou faz a missão do dia.");sfxClick();return false}
   me.coins-=price;return true}
 function sparks(container,n){for(var i=0;i<n;i++){var s=document.createElement("span");s.className="spark";
   s.style.left=(Math.random()*100)+"%";s.style.bottom=(Math.random()*30)+"%";
@@ -2286,7 +2503,7 @@ function doLocalAuth(name,pass,err,note){
     acc.requests=[{name:"Falcão",id:botId(0),bot:true},{name:"Águia",id:botId(4),bot:true}];
     db.accounts[key]=acc;me=acc;
     db.session=remember?key:null;saveDB();enterLobby();
-    toast("Conta criada. Bem-vindo! ID "+acc.id+" · 2.000 moedas pra começar");sfxOk();
+    toast("Conta criada. Bem-vindo! ID "+acc.id+" · 2.000 de ouro pra começar");sfxOk();
   }else{
     var a=db.accounts[key];
     if(!a){showAuthErr(note?note+" Conta neste aparelho não encontrada: toca em CRIAR CONTA ou tenta de novo daqui a pouco.":"Conta não encontrada. Toca em CRIAR CONTA.","authUser");return}
@@ -2317,9 +2534,9 @@ function enterLobby(){
   rebuildLobbyJet();refreshLobby();show("scrLobby");maybeShowDaily()}
 function teamMode(){return me&&me.mode>=3}
 function teamSize(){return teamMode()?me.mode-2:0}
-var SKIN_CLASS=["Caçador","Explorador","Equilibrado","Furtivo","Assalto","Interceptador","Real","Neon","Defensor","Incendiário","Sombra"];
-var SKIN_RARITY=[["Comum",0],["Comum",0],["Raro",1],["Raro",1],["Raro",1],["Épico",2],["Épico",2],["Épico",2],["Lendário",3],["Lendário",3],["Mítico",4]];
-var SKIN_STAT=[[0,2,2],[3,0,1],[4,1,3],[-2,9,5],[7,3,9],[3,5,4],[9,2,7],[1,8,6],[5,5,2],[4,10,8],[8,7,10]];
+var SKIN_CLASS=["Caçador","Explorador","Equilibrado","Furtivo","Assalto","Interceptador","Real","Neon","Defensor","Incendiário","Sombra","Maré","Choque","Brasa","Elétrico","Cósmico","Solar"];
+var SKIN_RARITY=[["Comum",0],["Comum",0],["Raro",1],["Raro",1],["Raro",1],["Épico",2],["Épico",2],["Épico",2],["Lendário",3],["Lendário",3],["Mítico",4],["Épico",2],["Épico",2],["Lendário",3],["Lendário",3],["Mítico",4],["Mítico",4]];
+var SKIN_STAT=[[0,2,2],[3,0,1],[4,1,3],[-2,9,5],[7,3,9],[3,5,4],[9,2,7],[1,8,6],[5,5,2],[4,10,8],[8,7,10],[4,6,5],[2,9,7],[7,4,9],[0,11,6],[9,8,11],[10,9,12]];
 var previewSkin=null,lastEquippedSeen=null,shownStat={hp:null,sp:null,dmg:null};
 var STORY=[
  {nm:"Primeiro voo",sub:"Treino · 2 bots · Fácil",mode:0,bots:2,diff:0},
@@ -2331,19 +2548,19 @@ var STORY=[
  {nm:"Esquadrão inimigo",sub:"2V2 · 10 pontos",mode:4,bots:2,diff:1},
  {nm:"O Leviatã do deserto",sub:"Sobrevivência · Difícil · fase final",mode:2,bots:5,diff:2}];
 var MISSIONS=[
- {id:"m1",nm:"Jogar 3 partidas",goal:3,rw:300,get:function(){return me.stats.matches}},
- {id:"m2",nm:"Vencer 2 partidas",goal:2,rw:500,get:function(){return me.stats.wins}},
- {id:"m3",nm:"Abater 15 jatos",goal:15,rw:600,get:function(){return me.stats.kills}},
- {id:"m4",nm:"Jogar 10 partidas",goal:10,rw:800,get:function(){return me.stats.matches}},
- {id:"m5",nm:"Vencer 5 partidas",goal:5,rw:1200,get:function(){return me.stats.wins}},
- {id:"m6",nm:"Abater 40 jatos",goal:40,rw:1500,get:function(){return me.stats.kills}}];
+ {id:"m1",nm:"Jogar 3 partidas",goal:3,rw:220,get:function(){return me.stats.matches}},
+ {id:"m2",nm:"Vencer 2 partidas",goal:2,rw:380,get:function(){return me.stats.wins}},
+ {id:"m3",nm:"Abater 15 jatos",goal:15,rw:450,get:function(){return me.stats.kills}},
+ {id:"m4",nm:"Jogar 10 partidas",goal:10,rw:600,get:function(){return me.stats.matches}},
+ {id:"m5",nm:"Vencer 5 partidas",goal:5,rw:900,get:function(){return me.stats.wins}},
+ {id:"m6",nm:"Abater 40 jatos",goal:40,rw:1100,get:function(){return me.stats.kills}}];
 var DAILY_POOL=[
- {id:"d_match",nm:"Jogar 3 partidas hoje",goal:3,rw:300,stat:"matches"},
- {id:"d_win",nm:"Vencer 1 partida hoje",goal:1,rw:350,stat:"wins"},
- {id:"d_kills",nm:"Abater 8 jatos hoje",goal:8,rw:400,stat:"kills"},
- {id:"d_match5",nm:"Jogar 5 partidas hoje",goal:5,rw:500,stat:"matches"},
- {id:"d_kills15",nm:"Abater 15 jatos hoje",goal:15,rw:600,stat:"kills"},
- {id:"d_win2",nm:"Vencer 2 partidas hoje",goal:2,rw:600,stat:"wins"}];
+ {id:"d_match",nm:"Jogar 3 partidas hoje",goal:3,rw:220,stat:"matches"},
+ {id:"d_win",nm:"Vencer 1 partida hoje",goal:1,rw:260,stat:"wins"},
+ {id:"d_kills",nm:"Abater 8 jatos hoje",goal:8,rw:300,stat:"kills"},
+ {id:"d_match5",nm:"Jogar 5 partidas hoje",goal:5,rw:380,stat:"matches"},
+ {id:"d_kills15",nm:"Abater 15 jatos hoje",goal:15,rw:450,stat:"kills"},
+ {id:"d_win2",nm:"Vencer 2 partidas hoje",goal:2,rw:450,stat:"wins"}];
 function todayKey(){var d=new Date();
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function dailyMission(){ensureMe();var tk=todayKey();
@@ -2355,10 +2572,10 @@ function dailyMission(){ensureMe();var tk=todayKey();
   var cur=clamp((me.stats[m.stat]||0)-me.daily.base,0,m.goal);
   return{m:m,cur:cur,ready:cur>=m.goal&&!me.daily.claimed,done:!!me.daily.claimed}}
 function claimDailyMission(){var d=dailyMission();if(!d.ready)return;
-  me.daily.claimed=true;me.coins+=d.m.rw;saveDB();sfxOk();
+  ensureMe();me.daily.claimed=true;me.coins+=d.m.rw;me.gems+=2;saveDB();sfxCoins();
   if(navigator.vibrate)try{navigator.vibrate([12,40,12])}catch(e){}
-  toast("Missão do dia feita: +"+fmtNum(d.m.rw)+" ouro");refreshLobby()}
-function dailyRewardAmt(){return 200+pilotLevel().lv*50}
+  toast("Missão do dia feita: +"+fmtNum(d.m.rw)+" de ouro e +2 gemas");refreshLobby()}
+function dailyRewardAmt(){return 150+pilotLevel().lv*30}
 function maybeShowDaily(){if(!me)return;ensureMe();
   if(me.lastDaily===todayKey())return;
   setTimeout(function(){if(curScreen!=="scrLobby"||!me||me.lastDaily===todayKey())return;
@@ -2439,7 +2656,8 @@ function refreshLobby(){if(!me)return;ensureMe();refreshCurrency();
   b.textContent=n;b.classList.toggle("hidden",n===0);
   var mr=missionsReady()+(dm.ready?1:0),mb=$("missionBadge");
   mb.textContent=mr;mb.classList.toggle("hidden",mr===0);
-  var canBuy=SKINS.some(function(_,i){return me.ownedSkins.indexOf(i)<0&&skinPrice(i)<=me.coins})||
+  var canBuy=SKINS.some(function(_,i){return me.ownedSkins.indexOf(i)<0&&
+      (skinGemPrice(i)>0?skinGemPrice(i)<=(me.gems||0):skinPrice(i)<=me.coins)})||
     LOADOUTS.some(function(_,i){return me.ownedLoads.indexOf(i)<0&&loadPrice(i)<=me.coins});
   $("shopDot").classList.toggle("hidden",!canBuy);
   if(previewSkin===null||lastEquippedSeen!==me.skin){previewSkin=me.skin;lastEquippedSeen=me.skin}
@@ -2460,7 +2678,8 @@ function refreshLobby(){if(!me)return;ensureMe();refreshCurrency();
   if(pv===me.skin){act.className="plateAction equipped";act.textContent="Equipado ✓"}
   else if(ownedPv){act.className="plateAction equip";act.textContent="Equipar"}
   else{act.className="plateAction unlock";
-    act.textContent="Desbloquear · "+fmtNum(skinPrice(pv))}
+    act.textContent=skinGemPrice(pv)>0?"Desbloquear · "+skinGemPrice(pv)+" gemas"
+      :"Desbloquear · "+fmtNum(skinPrice(pv))}
   var hp=clamp(48+me.upgrades[1]*8+SKIN_STAT[pv][0],4,100),
       sp=clamp(52+me.upgrades[0]*7+me.upgrades[4]*4+SKIN_STAT[pv][1],4,100),
       dmg=clamp(52+me.upgrades[2]*6+me.upgrades[3]*6+SKIN_STAT[pv][2]+(me.loadout===1?8:me.loadout===2?12:0),4,100);
@@ -2499,14 +2718,12 @@ $("plateAction").addEventListener("click",function(){if(!me)return;initAudio();
   var pv=previewSkin===null?me.skin:previewSkin;
   if(pv===me.skin){sfxClick();toast(SKINS[pv]+" já está equipado");return}
   var owned=me.ownedSkins.indexOf(pv)>=0;
-  if(!owned){if(!spend(skinPrice(pv))){refreshLobby();return}
-    me.ownedSkins.push(pv)}
+  if(!owned){previewSkin=pv;openShop();openBuy("skin",pv);return}
   me.skin=pv;lastEquippedSeen=pv;me.customSel[0]=pv;
   if(me.customOwned[0].indexOf(pv)<0)me.customOwned[0].push(pv);
   saveDB();rebuildLobbyJet();refreshLobby();sfxOk();
   if(navigator.vibrate)try{navigator.vibrate([12,40,12])}catch(e){}
-  toast(owned?SKINS[pv]+" equipado · voando nele"
-    :"Desbloqueado: "+SKINS[pv]+" · voando nele")});
+  toast(SKINS[pv]+" equipado · voando nele")});
 function cycleLoad(d){var owned=me.ownedLoads.slice().sort(function(a,b){return a-b});
   var i=owned.indexOf(me.loadout);i=(i+d+owned.length)%owned.length;me.loadout=owned[i];
   saveDB();refreshLobby();sfxClick();toast(LOADOUTS[me.loadout]+" - "+LOAD_DESC[me.loadout])}
@@ -2526,7 +2743,7 @@ $("btnPlay").addEventListener("click",function(){initAudio();sfxClick();
   if(me.lobbyKind==="mundo"){pendingFree=true;pendingStory=-1;startMatch();return}
   renderRoom();show("scrRoom")});
 $("btnGarage").addEventListener("click",function(){sfxClick();renderGarage();show("scrGarage")});
-$("btnShop").addEventListener("click",function(){sfxClick();renderShop();show("scrShop")});
+$("btnShop").addEventListener("click",function(){initAudio();sfxClick();openShop()});
 $("btnFriends").addEventListener("click",function(){initAudio();sfxClick();
   if(me&&me.requests.length){toggleFriendPop();return}
   closeFriendPop();renderFriends();show("scrFriends");syncFriendsOnline()});
@@ -2595,10 +2812,10 @@ function renderSheetLists(){if(!me||!sheetKind)return;ensureMe();
       return '<button class="card'+(sel?" sel":"")+'" data-hskin="'+i+'" type="button">'+
       '<span class="nm"><span class="dot" style="background:'+SKIN_COL[i]+'"></span>'+nm+
       '<span style="margin-left:auto;font-size:11px;color:#ffb35c">'+SKIN_CLASS[i].toUpperCase()+'</span></span>'+
-      '<span class="sub">'+(sel?"VOANDO AGORA":owned?"Toca pra voar nele":fmtNum(skinPrice(i))+" moedas · na Loja")+'</span></button>'}).join("");
+      '<span class="sub">'+(sel?"VOANDO AGORA":owned?"Toca pra voar nele":skinGemPrice(i)>0?skinGemPrice(i)+" gemas · na Loja":fmtNum(skinPrice(i))+" de ouro · na Loja")+'</span></button>'}).join("");
     document.querySelectorAll("[data-hskin]").forEach(function(b){
       b.addEventListener("click",function(){var i=+b.getAttribute("data-hskin");sfxClick();
-        if(me.ownedSkins.indexOf(i)<0){closeSheet();renderShop();show("scrShop");return}
+        if(me.ownedSkins.indexOf(i)<0){previewSkin=i;closeSheet();openShop();return}
         me.skin=i;me.customSel[0]=i;
         if(me.customOwned[0].indexOf(i)<0)me.customOwned[0].push(i);
         saveDB();rebuildLobbyJet();refreshLobby();toast(SKINS[i]+" · voando agora")})});
@@ -2609,14 +2826,14 @@ function renderSheetLists(){if(!me||!sheetKind)return;ensureMe();
       '<span class="rw">Nv '+lv+'/5</span></div><div class="pips">'+pips+'</div>'+
       '<div class="sub">'+UPG_DESC[i]+'</div></div>'}).join("");
     var itens=me.customOwned.reduce(function(a,c){return a+c.length},0);
-    $("visualNote").textContent="Tens "+itens+" de 117 itens · pintura atual: "+SKINS[me.skin]+".";
+    $("visualNote").textContent="Tens "+itens+" de 123 itens · pintura atual: "+SKINS[me.skin]+".";
   }
   if(sheetKind==="cofre"){
     var itens2=me.customOwned.reduce(function(a,c){return a+c.length},0);
     var rows=[["Ouro",fmtNum(me.coins)],["Gemas",fmtNum(me.gems||0)],
       ["Pontos de oficina",me.points],["Aviões",me.ownedSkins.length+" de "+SKINS.length],
       ["Cargas de armas",me.ownedLoads.length+" de "+LOADOUTS.length],
-      ["Itens do Visual",itens2+" de 117"],
+      ["Itens do Visual",itens2+" de 123"],
       ["Partidas",me.stats.matches+" · "+me.stats.wins+" vitórias · "+me.stats.kills+" abates"]];
     $("cofreList").innerHTML=rows.map(function(r){
       return '<div class="missRow"><div class="top"><span class="nm">'+r[0]+
@@ -2630,7 +2847,7 @@ function renderSheetLists(){if(!me||!sheetKind)return;ensureMe();
     '<button class="claimBtn" id="btnEventPlay" type="button" style="margin-top:13px;padding:12px 22px">JOGAR O EVENTO</button></div>'+
     '<div class="secLbl">MAPAS</div><div class="listCol">'+
     MAPS.map(function(m,i){return '<div class="missRow"><div class="top"><span class="nm">'+m+
-      '</span><span class="rw">'+(i===1?"LIBERADO":"EM MANUTENÇÃO")+'</span></div></div>'}).join("")+'</div>';
+      '</span><span class="rw">'+(i===1?"LIBERADO":"EM BREVE")+'</span></div></div>'}).join("")+'</div>';
     $("btnEventPlay").addEventListener("click",function(){sfxOk();closeSheet();
       me.mode=2;if(me.diff<1)me.diff=1;saveDB();pendingFree=false;pendingStory=-1;startMatch()});
   }
@@ -2730,7 +2947,7 @@ function renderRoom(){
       '<span class="maint">'+wrench+'EM MANUTENÇÃO</span><span class="foot"><b>'+m+'</b><span>'+subs[i]+'</span></span></button>'}).join("");
   document.querySelectorAll("[data-map]").forEach(function(b){
     b.addEventListener("click",function(){var i=+b.getAttribute("data-map");sfxClick();
-      if(i!==1)toast(MAPS[i]+" em manutenção · volta depois, caprichado");
+      if(i!==1)toast(MAPS[i]+" ainda está sendo preparado · em breve");
       else toast("Deserto (dia) · céu limpo, liberado")})});
   $("botsGrp").classList.toggle("hidden",teamMode());
   $("sideGrp").classList.toggle("hidden",!teamMode());
@@ -2743,7 +2960,7 @@ function renderRoom(){
   $("roomNote").innerHTML=(me.mode===3
     ?"1V1 sem mira assistida · canhão infinito · respawn · 10 pontos vence"
     :teamMode()?"Times com respawn · 10 pontos vence · canhão infinito · resto completa com bots"
-    :"Deserto de dia, céu limpo. Os outros mapas voltam depois da manutenção, caprichados.")+
+    :"Deserto de dia, céu limpo. Os outros mapas estão sendo preparados e chegam em breve.")+
     '<br><b>Cada partida encerrada dá +2 pontos de oficina.</b>';
   $("startSub").textContent=teamMode()
     ?MODES[me.mode]+" · tu no "+(me.team===0?"AZUL":"VERMELHO")+" · Deserto (dia)"
@@ -2757,41 +2974,300 @@ $("diffR").addEventListener("click",function(){me.diff=(me.diff+1)%3;saveDB();re
 $("sideBlue").addEventListener("click",function(){me.team=0;saveDB();renderRoom();sfxClick()});
 $("sideRed").addEventListener("click",function(){me.team=1;saveDB();renderRoom();sfxClick()});
 
-/* ===== loja ===== */
-function skinPrice(i){return i===0?0:500+i*250}
-function loadPrice(i){return i*800}
+/* ===== loja v58: provar antes de comprar, confirmacao, oferta do dia ===== */
+var SKIN_PRICE=[0,1200,1800,2600,3400,4500,6000,7500,9500,12000,15000,5200,6800,8800,11000,0,0];
+var SKIN_GEM=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,30,50];
+var SKIN_NEW=[11,12,13,14,15,16];
+var LOAD_PRICE=[0,3200,4800,6500,9800];
+function baseSkinPrice(i){return SKIN_PRICE[i]||0}
+function skinGemPrice(i){return SKIN_GEM[i]||0}
+function loadPrice(i){return LOAD_PRICE[i]||0}
 function customPrice(i){return i===0?0:200+i*60}
-function renderShop(){
-  $("shopSkins").innerHTML=SKINS.map(function(n,i){
-    var owned=me.ownedSkins.indexOf(i)>=0,sel=me.skin===i;
-    return '<button class="card'+(sel?" sel":"")+'" data-shopskin="'+i+'" type="button">'+
-    '<span class="nm"><span class="dot" style="background:'+SKIN_COL[i]+'"></span>'+n+'</span>'+
-    '<span class="sub">'+(sel?"USANDO AGORA":owned?"JÁ É TEU · usar":skinPrice(i)+" moedas")+'</span></button>'}).join("");
-  $("shopMaps").innerHTML=MAPS.map(function(n,i){
-    var ok=i===1;
-    return '<button class="card'+(ok?" sel":"")+'" data-shopmap="'+i+'" type="button">'+
-    '<span class="nm">'+n+'</span><span class="sub">'+(ok?"USANDO AGORA":"EM MANUTENÇÃO · volta depois")+'</span></button>'}).join("");
-  $("shopLoads").innerHTML=LOADOUTS.map(function(n,i){
-    var owned=me.ownedLoads.indexOf(i)>=0,sel=me.loadout===i;
-    return '<button class="card'+(sel?" sel":"")+'" data-shopload="'+i+'" type="button">'+
-    '<span class="nm">'+n+'</span><span class="sub">'+LOAD_DESC[i]+(sel?" - USANDO AGORA":owned?" · JÁ É TEU":" - "+loadPrice(i)+" moedas")+'</span></button>'}).join("");
-  document.querySelectorAll("[data-shopskin]").forEach(function(b){b.addEventListener("click",function(){
-    var i=+b.getAttribute("data-shopskin"),was=me.ownedSkins.indexOf(i)>=0;
-    if(!was&&!spend(skinPrice(i)))return;
-    if(!was)me.ownedSkins.push(i);
-    me.skin=i;me.customSel[0]=i;
+/* oferta do dia: uma pintura que voce ainda nao tem, 30% mais barata, muda todo dia */
+function offerToday(){
+  if(!me)return null;
+  var pool=SKINS.map(function(_,i){return i}).filter(function(i){
+    return i>0&&skinGemPrice(i)===0&&me.ownedSkins.indexOf(i)<0});
+  if(!pool.length)return null;
+  var tk=todayKey(),seed=0;
+  for(var k=0;k<tk.length;k++)seed=(seed*31+tk.charCodeAt(k))>>>0;
+  var i=pool[seed%pool.length],base=baseSkinPrice(i);
+  return{skin:i,base:base,price:Math.round(base*.7/10)*10,off:30};}
+function skinPrice(i){
+  var of=offerToday();
+  if(of&&of.skin===i)return of.price;
+  return baseSkinPrice(i);}
+var shopTab="pinturas",shopSort=0; /* 0 destaques, 1 menor preco, 2 maior preco */
+var COIN_SVG='<span class="coinIco"><svg viewBox="0 0 24 24"><path d="M12 1l2.9 7.6L23 9.3l-6.2 5.2 2 7.9L12 17.8 5.2 22.4l2-7.9L1 9.3l8.1-.7z"/></svg></span>';
+var GEM_SVG='<span class="gemIco"></span>';
+var LOCK_SVG='<svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3z"/></svg>';
+function jetIconSVG(col,accent){
+  return '<svg viewBox="0 0 120 60" aria-hidden="true">'+
+  '<path d="M4 34 L34 30 L52 14 L60 14 L56 29 L92 24 L112 30 L92 36 L58 34 L64 47 L54 47 L44 37 L22 40 L12 46 L10 38 Z" fill="'+col+'" stroke="rgba(0,0,0,.45)" stroke-width="1.6" stroke-linejoin="round"/>'+
+  '<path d="M52 14 L60 14 L56 29 L46 30 Z" fill="'+accent+'" opacity=".9"/>'+
+  '<ellipse cx="88" cy="29" rx="11" ry="4.6" fill="#9fdcff" stroke="rgba(0,0,0,.35)"/>'+
+  '<path d="M14 35 L34 32" stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round"/></svg>';}
+function skinAccent(i){
+  var c=SKIN_COL[i];
+  return i===15?"#c9a6ff":i===16?"#ffd94a":i===6?"#fff2aa":i===3||i===7?"#35d0ff":"rgba(255,255,255,.75)";}
+function priceHTML(kind,i){
+  if(kind==="skin"&&skinGemPrice(i)>0)return GEM_SVG+fmtNum(skinGemPrice(i));
+  var p=kind==="skin"?skinPrice(i):loadPrice(i),of=kind==="skin"?offerToday():null;
+  return (of&&of.skin===i?'<span class="old">'+fmtNum(of.base)+'</span>':'')+COIN_SVG+fmtNum(p);}
+function canAfford(kind,i){
+  if(kind==="skin"&&skinGemPrice(i)>0)return (me.gems||0)>=skinGemPrice(i);
+  return me.coins>=(kind==="skin"?skinPrice(i):loadPrice(i));}
+function missingAmt(kind,i){
+  if(kind==="skin"&&skinGemPrice(i)>0)return skinGemPrice(i)-(me.gems||0);
+  return (kind==="skin"?skinPrice(i):loadPrice(i))-me.coins;}
+function footHTML(kind,i,owned,equipped){
+  if(equipped)return '<span class="scFoot eq">EQUIPADO ✓</span>';
+  if(owned)return '<span class="scFoot equip" data-act="equip">Equipar</span>';
+  if(canAfford(kind,i))return '<span class="scFoot price" data-act="buy">'+priceHTML(kind,i)+'</span>';
+  var gem=kind==="skin"&&skinGemPrice(i)>0;
+  return '<span class="scFoot cantP" data-act="cant">'+priceHTML(kind,i)+
+    '<span class="miss">faltam '+fmtNum(missingAmt(kind,i))+(gem?" gemas":" de ouro")+'</span></span>';}
+function openShop(){if(!me)return;ensureMe();
+  shopTab="pinturas";
+  if(previewSkin===null)previewSkin=me.skin;
+  renderShop();show("scrShop");lobbyIdle=0;}
+function shopPreviewHTML(){
+  var i=previewSkin===null?me.skin:previewSkin;
+  var owned=me.ownedSkins.indexOf(i)>=0,eq=me.skin===i;
+  var state=eq?'<span class="pvState eq">EQUIPADO</span>'
+    :owned?'<span class="pvState own">VOCÊ TEM</span>'
+    :'<span class="pvState">PROVANDO</span>';
+  var sub=eq?"É o jato que você está voando. Arrasta pra girar."
+    :owned?"Toca em Equipar no cartão pra voar nele."
+    :"Provando antes de comprar. Arrasta pra girar e ver de todo lado.";
+  return '<div class="pvTop"><span class="pvName">'+esc(SKINS[i])+'</span>'+
+    '<span class="plateRarity r'+SKIN_RARITY[i][1]+'">'+SKIN_RARITY[i][0]+'</span>'+state+'</div>'+
+    '<div class="pvSub">'+esc(SKIN_CLASS[i])+' · '+sub+'</div>';}
+function sortIdx(list,priceFn){
+  var a=list.slice();
+  if(shopSort===1)a.sort(function(x,y){return priceFn(x)-priceFn(y)});
+  else if(shopSort===2)a.sort(function(x,y){return priceFn(y)-priceFn(x)});
+  return a;}
+function skinSortPrice(i){return skinGemPrice(i)>0?100000+skinGemPrice(i)*1000:skinPrice(i)}
+function renderShop(keepScroll){
+  if(!me)return;ensureMe();
+  if(previewSkin===null)previewSkin=me.skin;
+  var sc=$("shopScroll"),st=keepScroll?sc.scrollTop:0;
+  document.querySelectorAll("[data-shoptab]").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute("data-shoptab")===shopTab)});
+  $("shopSortTxt").textContent=["Destaques","Menor preço","Maior preço"][shopSort];
+  $("shopSort").style.visibility=shopTab==="mapas"?"hidden":"visible";
+  $("shopPreview").innerHTML=shopPreviewHTML();
+  var html="";
+  if(shopTab==="pinturas"){
+    $("shopCount").textContent=me.ownedSkins.length+" de "+SKINS.length+" pinturas suas";
+    var of=offerToday();
+    if(of)html+='<button class="offerBanner" id="offerBanner" type="button">'+
+      '<span><span class="ofTag">OFERTA DO DIA</span><br><span class="ofName">'+esc(SKINS[of.skin])+'</span></span>'+
+      '<span class="ofOff">-'+of.off+'%</span>'+
+      '<span class="ofPrices"><span class="ofOld">'+fmtNum(of.base)+'</span>'+
+      '<span class="ofNew">'+COIN_SVG+fmtNum(of.price)+'</span></span></button>';
+    var idx=sortIdx(SKINS.map(function(_,i){return i}),skinSortPrice);
+    html+='<div id="shopGridCards">'+idx.map(function(i){
+      var owned=me.ownedSkins.indexOf(i)>=0,eq=me.skin===i,trying=previewSkin===i;
+      var cant=!owned&&!canAfford("skin",i);
+      return '<button class="skinCard'+(eq?" equipped":"")+(trying?" trying":"")+(cant?" cant":"")+
+        '" data-shopskin="'+i+'" type="button" aria-label="'+esc(SKINS[i])+'">'+
+        (SKIN_NEW.indexOf(i)>=0&&!owned?'<span class="newSeal">NOVO</span>':'')+
+        (trying&&!eq?'<span class="trySeal">PROVANDO</span>':'')+
+        '<span class="jetIco">'+jetIconSVG(SKIN_COL[i],skinAccent(i))+'</span>'+
+        '<span class="scName">'+esc(SKINS[i])+'</span>'+
+        '<span class="scMeta"><span class="plateRarity r'+SKIN_RARITY[i][1]+'">'+SKIN_RARITY[i][0]+'</span>'+
+        esc(SKIN_CLASS[i])+'</span>'+
+        footHTML("skin",i,owned,eq)+'</button>'}).join("")+'</div>';
+  }else if(shopTab==="armas"){
+    $("shopCount").textContent=me.ownedLoads.length+" de "+LOADOUTS.length+" cargas suas";
+    var lidx=sortIdx(LOADOUTS.map(function(_,i){return i}),loadPrice);
+    html=lidx.map(function(i){
+      var owned=me.ownedLoads.indexOf(i)>=0,eq=me.loadout===i;
+      var cant=!owned&&!canAfford("load",i),ammo=LOAD_AMMO[i];
+      function bar(lab,val,max,cls){
+        return '<div class="lcBar '+(cls||"")+'"><span>'+lab+'<b>'+val+'</b></span>'+
+          '<i><em style="width:'+Math.round(val/max*100)+'%"></em></i></div>'}
+      return '<button class="loadCard'+(eq?" equipped":"")+(cant?" cant":"")+
+        '" data-shopload="'+i+'" type="button" aria-label="'+esc(LOADOUTS[i])+'">'+
+        '<span class="lcBody"><span class="lcTop"><span class="lcName">'+esc(LOADOUTS[i])+'</span>'+
+        (i>=3&&!owned?'<span class="newSeal" style="position:static;transform:rotate(3deg)">NOVO</span>':'')+'</span>'+
+        '<span class="lcAmmo">'+
+        '<span class="ammoIco"><svg viewBox="0 0 24 24"><path d="M12 1.8c2.7 2.7 3.8 6.4 3.8 10.7L12 16.3l-3.8-3.8C8.2 8.2 9.3 4.5 12 1.8zM8.4 13.5L4.6 19l3.9-1.2M15.6 13.5L19.4 19l-3.9-1.2M10.6 16.8h2.8l-.5 4.7h-1.8z"/></svg>'+ammo.m+'<small>mísseis</small></span>'+
+        '<span class="ammoIco"><svg viewBox="0 0 24 24"><circle cx="10" cy="15" r="7"/><path d="M14.5 9.5L19 5l1.8 1.8L16.3 11.3zM19 5c.8-1.6 2.4-2.4 4-2.2-.3 1.5-1.2 2.9-2.7 3.6z"/></svg>'+ammo.b+'<small>bombas</small></span>'+
+        '<span class="ammoIco"><svg viewBox="0 0 24 24"><path d="M3 15l11-7 2.4 3.4L8 17.5zM6 19h13v2.6H6zM15.5 5.2l3.8-2.4 1.6 2.5-3.8 2.4z"/></svg>∞<small>canhão</small></span>'+
+        '</span>'+
+        '<span class="lcBars">'+bar("Mísseis",ammo.m,12)+bar("Bombas",ammo.b,10)+
+        bar("Dano",LOAD_DMG[i],100,"dmg")+'</span></span>'+
+        footHTML("load",i,owned,eq)+'</button>'}).join("");
+  }else{
+    $("shopCount").textContent="1 mapa liberado";
+    var soon=MAPS.filter(function(_,i){return i!==1});
+    html='<div class="mapNow"><span class="sun"></span><span class="cloud"></span><span class="cloud c2"></span>'+
+      '<div class="mapFoot"><b>Deserto (dia)</b><span class="st">EM USO · GRÁTIS</span></div></div>'+
+      '<div class="mapSoon"><div class="msTop">'+LOCK_SVG+'EM BREVE</div>'+
+      '<div class="msList">'+soon.map(function(m){
+        return '<span class="msChip">'+esc(m)+'</span>'}).join("")+'</div>'+
+      '<div class="msNote">Esses mapas ainda estão sendo preparados. Quando um ficar pronto, ele aparece aqui pra você escolher.</div></div>';
+  }
+  sc.innerHTML=html;
+  sc.scrollTop=st;
+  $("shopFade").style.display=sc.scrollHeight>sc.clientHeight+8?"block":"none";
+  var ob=$("offerBanner");
+  if(ob)ob.addEventListener("click",function(){
+    var o=offerToday();if(!o)return;
+    initAudio();sfxClick();trySkin(o.skin);openBuy("skin",o.skin)});
+  document.querySelectorAll("[data-shopskin]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      var i=+b.getAttribute("data-shopskin");
+      var act=e.target.closest&&e.target.closest("[data-act]");
+      initAudio();
+      if(act){
+        var a=act.getAttribute("data-act");
+        if(a==="equip"){equipSkin(i);return}
+        if(a==="buy"){trySkin(i);openBuy("skin",i);return}
+        if(a==="cant"){cantFeedback(b,"skin",i);trySkin(i);return}
+      }
+      sfxClick();trySkin(i)})});
+  document.querySelectorAll("[data-shopload]").forEach(function(b){
+    b.addEventListener("click",function(e){
+      var i=+b.getAttribute("data-shopload");
+      var act=e.target.closest&&e.target.closest("[data-act]");
+      initAudio();
+      if(act){
+        var a=act.getAttribute("data-act");
+        if(a==="equip"){equipLoad(i);return}
+        if(a==="buy"){openBuy("load",i);return}
+        if(a==="cant"){cantFeedback(b,"load",i);return}
+      }
+      sfxClick();
+      toast(LOADOUTS[i]+" · "+LOAD_DESC[i])})});
+  refreshCurrency();}
+function trySkin(i){
+  if(previewSkin===i){$("shopPreview").innerHTML=shopPreviewHTML();return}
+  var dir=i>(previewSkin===null?me.skin:previewSkin)?1:-1;
+  previewSkin=i;lobbyIdle=0;
+  rebuildLobbyJet(dir);
+  renderShop(true);
+  if(navigator.vibrate)try{navigator.vibrate(7)}catch(e){}}
+function equipSkin(i){
+  me.skin=i;previewSkin=i;lastEquippedSeen=i;me.customSel[0]=i;
+  if(me.customOwned[0].indexOf(i)<0)me.customOwned[0].push(i);
+  saveDB();rebuildLobbyJet();renderShop(true);refreshLobby();sfxOk();
+  if(navigator.vibrate)try{navigator.vibrate([12,40,12])}catch(e){}
+  toast(SKINS[i]+" equipado · voando nele");}
+function equipLoad(i){
+  me.loadout=i;saveDB();renderShop(true);refreshLobby();sfxOk();
+  if(navigator.vibrate)try{navigator.vibrate([12,40,12])}catch(e){}
+  toast(LOADOUTS[i]+" equipado · "+LOAD_DESC[i]);}
+function cantFeedback(card,kind,i){
+  sfxClick();
+  card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");
+  if(navigator.vibrate)try{navigator.vibrate([16,40,16])}catch(e){}
+  var gem=kind==="skin"&&skinGemPrice(i)>0;
+  toast("Faltam "+fmtNum(missingAmt(kind,i))+(gem?" gemas. Vence partidas e faz a missão do dia pra juntar."
+    :" de ouro. Joga partidas ou faz a missão do dia."));}
+/* confirmacao: tocar no preco nao compra direto */
+var buyCtx=null;
+function openBuy(kind,i){
+  if(!me)return;ensureMe();initAudio();
+  if(!canAfford(kind,i)){sfxClick();
+    var g0=kind==="skin"&&skinGemPrice(i)>0;
+    toast("Faltam "+fmtNum(missingAmt(kind,i))+(g0?" gemas. Vence partidas e faz a missão do dia pra juntar."
+      :" de ouro. Joga partidas ou faz a missão do dia."));
+    if(navigator.vibrate)try{navigator.vibrate([16,40,16])}catch(e){}
+    return}
+  sfxClick();
+  buyCtx={kind:kind,i:i};
+  var gem=kind==="skin"&&skinGemPrice(i)>0;
+  var name=kind==="skin"?SKINS[i]:LOADOUTS[i];
+  var of=kind==="skin"?offerToday():null;
+  var price=gem?skinGemPrice(i):kind==="skin"?skinPrice(i):loadPrice(i);
+  var bal=gem?(me.gems||0):me.coins;
+  var visual=kind==="skin"
+    ?'<div class="buyJet">'+jetIconSVG(SKIN_COL[i],skinAccent(i))+'</div>'
+    :'<div class="buyJet">'+jetIconSVG(SKIN_COL[me.skin],skinAccent(me.skin))+'</div>';
+  $("buyCard").innerHTML=visual+
+    '<h3>Comprar '+esc(name)+'?</h3>'+
+    '<div class="buyPrice">'+(of&&of.skin===i?'<span class="old">'+fmtNum(of.base)+'</span>':'')+
+    (gem?GEM_SVG:COIN_SVG)+fmtNum(price)+'</div>'+
+    '<div class="buyAfter">Você fica com '+fmtNum(bal-price)+(gem?" gemas":" de ouro")+' depois da compra.</div>'+
+    '<div class="buyBtns"><button class="btn dark" id="buyCancel" type="button">Cancelar</button>'+
+    '<button class="btn green" id="buyConfirm" type="button">Comprar</button></div>';
+  $("buyPop").classList.remove("hidden");
+  $("buyCancel").addEventListener("click",function(){sfxClick();closeBuy()});
+  $("buyConfirm").addEventListener("click",confirmBuy);}
+function closeBuy(){$("buyPop").classList.add("hidden");buyCtx=null}
+$("buyPop").addEventListener("click",function(e){if(e.target===this)closeBuy()});
+function confirmBuy(){
+  if(!buyCtx||!me)return;
+  var kind=buyCtx.kind,i=buyCtx.i;
+  var gem=kind==="skin"&&skinGemPrice(i)>0;
+  if(!canAfford(kind,i)){closeBuy();renderShop(true);
+    toast("Faltam "+fmtNum(missingAmt(kind,i))+(gem?" gemas":" de ouro"));return}
+  if(gem)me.gems-=skinGemPrice(i);
+  else me.coins-=kind==="skin"?skinPrice(i):loadPrice(i);
+  if(kind==="skin"){
+    if(me.ownedSkins.indexOf(i)<0)me.ownedSkins.push(i);
     if(me.customOwned[0].indexOf(i)<0)me.customOwned[0].push(i);
-    saveDB();rebuildLobbyJet();renderShop();refreshLobby();sfxOk();
-    toast(was?SKINS[i]+" usando agora":SKINS[i]+" comprado! Saldo: "+me.coins+" moedas")})});
-  document.querySelectorAll("[data-shopmap]").forEach(function(b){b.addEventListener("click",function(){
-    var i=+b.getAttribute("data-shopmap");sfxClick();
-    toast(i===1?"Deserto (dia) usando agora":MAPS[i]+" em manutenção · volta depois")})});
-  document.querySelectorAll("[data-shopload]").forEach(function(b){b.addEventListener("click",function(){
-    var i=+b.getAttribute("data-shopload"),was=me.ownedLoads.indexOf(i)>=0;
-    if(!was&&!spend(loadPrice(i)))return;
-    if(!was)me.ownedLoads.push(i);
-    me.loadout=i;saveDB();renderShop();refreshLobby();sfxOk();
-    toast(was?LOADOUTS[i]+" selecionado":LOADOUTS[i]+" comprado! Saldo: "+me.coins+" moedas")})});refreshCurrency();}
+    previewSkin=i;
+  }else if(me.ownedLoads.indexOf(i)<0)me.ownedLoads.push(i);
+  saveDB();sfxCoins();
+  if(navigator.vibrate)try{navigator.vibrate([14,45,14,45,20])}catch(e){}
+  var name=kind==="skin"?SKINS[i]:LOADOUTS[i];
+  var burst="";
+  for(var k=0;k<16;k++){
+    var ang=k/16*Math.PI*2,dist=90+Math.random()*110;
+    burst+='<i style="--dx:'+Math.round(Math.cos(ang)*dist)+'px;--dy:'+
+      Math.round(Math.sin(ang)*dist*.72-26)+'px;animation-delay:'+(k*22)+'ms"></i>';}
+  $("buyCard").innerHTML='<div id="coinBurst">'+burst+'</div>'+
+    '<div class="buyJet glow">'+jetIconSVG(kind==="skin"?SKIN_COL[i]:SKIN_COL[me.skin],
+      skinAccent(kind==="skin"?i:me.skin))+'</div>'+
+    '<h3>'+esc(name)+' agora é seu!</h3>'+
+    '<div class="buyAfter">Quer equipar agora ou deixar pra depois?</div>'+
+    '<div class="buyBtns"><button class="btn dark" id="buyLater" type="button">Agora não</button>'+
+    '<button class="btn green" id="buyEquipNow" type="button">Equipar agora</button></div>';
+  renderShop(true);refreshLobby();
+  $("buyLater").addEventListener("click",function(){sfxClick();closeBuy();
+    toast(name+" guardado na sua coleção")});
+  $("buyEquipNow").addEventListener("click",function(){
+    closeBuy();
+    if(kind==="skin")equipSkin(i);else equipLoad(i)});}
+/* abas e ordenacao */
+document.querySelectorAll("[data-shoptab]").forEach(function(b){
+  b.addEventListener("click",function(){
+    initAudio();sfxClick();shopTab=b.getAttribute("data-shoptab");renderShop()})});
+$("shopSort").addEventListener("click",function(){
+  initAudio();sfxClick();shopSort=(shopSort+1)%3;renderShop()});
+/* + : ganhar ouro e gemas jogando, sem compra com dinheiro de verdade */
+function openEarn(){
+  if(!me)return;ensureMe();
+  var dm=dailyMission();
+  $("earnCard").innerHTML='<h3>Ganhar ouro e gemas</h3>'+
+    '<div class="buyAfter" style="margin-top:5px">Jogando você junta tudo, sem pagar nada.</div>'+
+    '<div class="earnRow"><div class="grow"><div class="nm">Jogar partidas</div>'+
+    '<div class="ds">Ouro por partida e por abate. Vencer dá +1 gema.</div></div>'+
+    '<span class="rw">'+COIN_SVG+'260+</span></div>'+
+    '<div class="earnRow"><div class="grow"><div class="nm">Missão do dia</div>'+
+    '<div class="ds">'+esc(dm.m.nm)+' · '+dm.cur+'/'+dm.m.goal+
+    (dm.done?" · feita hoje":dm.ready?" · pronta pra resgatar":"")+'</div></div>'+
+    '<span class="rw">'+COIN_SVG+fmtNum(dm.m.rw)+' '+GEM_SVG+'2</span></div>'+
+    '<div class="earnRow"><div class="grow"><div class="nm">Recompensa de todo dia</div>'+
+    '<div class="ds">Entrar no jogo todo dia rende ouro.</div></div>'+
+    '<span class="rw">'+COIN_SVG+fmtNum(dailyRewardAmt())+'</span></div>'+
+    '<div class="earnRow"><div class="grow"><div class="nm">História</div>'+
+    '<div class="ds">Vencer uma fase nova dá ouro e +3 gemas.</div></div>'+
+    '<span class="rw">'+GEM_SVG+'3</span></div>'+
+    '<div class="buyBtns"><button class="btn dark" id="earnMissions" type="button">Ver missões</button>'+
+    '<button class="btn green" id="earnPlay" type="button">Jogar agora</button></div>';
+  $("earnPop").classList.remove("hidden");
+  $("earnMissions").addEventListener("click",function(){
+    sfxClick();closeEarn();refreshLobby();show("scrLobby");openSheet("missoes")});
+  $("earnPlay").addEventListener("click",function(){
+    sfxClick();closeEarn();refreshLobby();show("scrLobby")});}
+function closeEarn(){$("earnPop").classList.add("hidden")}
+$("earnPop").addEventListener("click",function(e){if(e.target===this)closeEarn()});
 
 /* ===== garagem / oficina ===== */
 function renderGarage(){
@@ -2799,14 +3275,14 @@ function renderGarage(){
     var owned=me.ownedSkins.indexOf(i)>=0,sel=me.skin===i;
     return '<button class="card'+(sel?" sel":"")+'" data-gskin="'+i+'" type="button" style="padding:7px 11px">'+
     '<span class="nm" style="font-size:13.5px"><span class="dot" style="background:'+SKIN_COL[i]+';width:16px;height:16px"></span>'+n+
-    '<span style="margin-left:auto;color:'+(sel?"#96ffbe":"#ffe196")+'">'+(sel?"NO AR":owned?"teu":skinPrice(i))+'</span></span></button>'}).join("");
+    '<span style="margin-left:auto;color:'+(sel?"#96ffbe":"#ffe196")+'">'+(sel?"NO AR":owned?"você tem":skinGemPrice(i)>0?skinGemPrice(i)+" gemas":fmtNum(skinPrice(i)))+'</span></span></button>'}).join("");
   document.querySelectorAll("[data-gskin]").forEach(function(b){b.addEventListener("click",function(){
     var i=+b.getAttribute("data-gskin");
-    if(me.ownedSkins.indexOf(i)<0){if(!spend(skinPrice(i)))return;me.ownedSkins.push(i)}
+    if(me.ownedSkins.indexOf(i)<0){previewSkin=i;openShop();return}
     me.skin=i;me.customSel[0]=i;
     if(me.customOwned[0].indexOf(i)<0)me.customOwned[0].push(i);
     saveDB();rebuildLobbyJet();renderGarage();refreshLobby();sfxOk();
-    toast(SKINS[i]+" é teu avião agora")})});
+    toast(SKINS[i]+" equipado · voando nele")})});
   $("ptsHead").textContent="Pontos de oficina: "+me.points;
   $("upList").innerHTML=UPG_NAMES.map(function(n,i){
     var lv=me.upgrades[i],cost=lv+1;
@@ -2825,7 +3301,7 @@ function renderGarage(){
     "&nbsp;&nbsp;&nbsp;Blindagem "+(50+me.upgrades[1]*9)+
     "&nbsp;&nbsp;&nbsp;Fogo "+(55+me.upgrades[2]*6+me.upgrades[3]*6);}
 
-/* ===== personalizar 117 ===== */
+/* ===== personalizar 123 ===== */
 var customCat=0;
 function renderCustom(){
   $("customCats").innerHTML=CUSTOM_CATS.map(function(n,i){
@@ -2839,16 +3315,17 @@ function renderCustom(){
     var sel=me.customSel[customCat]===i,owned=me.customOwned[customCat].indexOf(i)>=0;
     return '<button class="card'+(sel?" sel":"")+'" data-opt="'+i+'" type="button">'+
     '<span class="nm" style="font-size:13px"><span class="dot" style="background:'+customColor(customCat,i)+';width:16px;height:16px"></span>'+n+'</span>'+
-    '<span class="sub">'+(sel?"USANDO AGORA":owned?"JÁ É TEU · usar":"comprar - "+customPrice(i)+" moedas")+'</span></button>'}).join("");
+    '<span class="sub">'+(sel?"USANDO AGORA":owned?"Você tem · usar":customCat===0?(skinGemPrice(i)>0?skinGemPrice(i)+" gemas · na Loja":fmtNum(skinPrice(i))+" de ouro · na Loja"):"comprar · "+fmtNum(customPrice(i))+" de ouro")+'</span></button>'}).join("");
   document.querySelectorAll("[data-opt]").forEach(function(b){b.addEventListener("click",function(){
     var i=+b.getAttribute("data-opt"),was=me.customOwned[customCat].indexOf(i)>=0;
     if(!was&&customCat===0&&me.ownedSkins.indexOf(i)>=0)was=true;
-    if(!was&&!spend(customCat===0?skinPrice(i):customPrice(i)))return;
+    if(!was&&customCat===0){previewSkin=i;openShop();return}
+    if(!was&&!spend(customPrice(i)))return;
     if(!was)me.customOwned[customCat].push(i);
     me.customSel[customCat]=i;
     if(customCat===0){me.skin=i;if(me.ownedSkins.indexOf(i)<0)me.ownedSkins.push(i)}
     saveDB();rebuildLobbyJet();renderCustom();refreshLobby();sfxOk();
-    toast(was?CUSTOM_OPTS[customCat][i]+" usando agora":CUSTOM_OPTS[customCat][i]+" comprado! Saldo: "+me.coins+" moedas")})});refreshCurrency();
+    toast(was?CUSTOM_OPTS[customCat][i]+" usando agora":CUSTOM_OPTS[customCat][i]+" comprado!")})});refreshCurrency();
   $("customPlate").textContent=CUSTOM_OPTS[customCat][me.customSel[customCat]];}
 
 /* ===== amigos ===== */
@@ -3595,7 +4072,13 @@ var JET_MODELS=[
  /* 7 Roxo Neon · Neon */ {len:1,rad:.95,span:7.8,sweep:1.6,chord:1,wingY:-.05,wingZ:-.9,tail:"v",finH:1,eng:2,engX:.7,engR:.98,canopy:1,canopyZ:3.5,intake:"side",canard:1,winglet:.9,nose:1.1},
  /* 8 Branco Gelo · Defensor */ {len:1.05,rad:1.04,span:8.9,sweep:-2.8,chord:1.45,wingY:-.3,wingZ:-.6,tail:"twin",finH:1.38,eng:2,engX:.78,engR:1.12,canopy:1.16,canopyZ:3.6,intake:"side",canard:1.1,winglet:1.4,nose:1.12},
  /* 9 Laranja Fogo · Incendiario */ {len:.92,rad:1.12,span:7.3,sweep:-2.4,chord:1.3,wingY:.02,wingZ:-.5,tail:"twin",finH:1.18,eng:2,engX:1.02,engR:1.42,canopy:.92,canopyZ:3,intake:"top",canard:0,winglet:.8,nose:.85},
- /* 10 Preto Furtivo · Sombra */ {len:1.06,rad:1.1,flat:.66,span:9.6,sweep:-3.4,chord:1.95,wingY:-.4,wingZ:-1,tail:"v",finH:.7,eng:2,engX:1.15,engR:.95,canopy:.78,canopyZ:3.2,intake:"flush",canard:0,winglet:.25,nose:1.35}];
+ /* 10 Preto Furtivo · Sombra */ {len:1.06,rad:1.1,flat:.66,span:9.6,sweep:-3.4,chord:1.95,wingY:-.4,wingZ:-1,tail:"v",finH:.7,eng:2,engX:1.15,engR:.95,canopy:.78,canopyZ:3.2,intake:"flush",canard:0,winglet:.25,nose:1.35},
+ /* 11 Turquesa Mare */ {len:1.14,rad:.9,span:8.8,sweep:-1.4,chord:.95,wingY:.05,wingZ:-.2,tail:"single",finH:1.22,eng:1,engX:0,engR:1.1,canopy:1.08,canopyZ:4,intake:"chin",canard:.7,winglet:1.6,nose:1.3},
+ /* 12 Rosa Choque */ {len:.94,rad:1.02,span:7.4,sweep:2.2,chord:1.1,wingY:-.18,wingZ:-1.1,tail:"twin",finH:1.05,eng:2,engX:.78,engR:1.05,canopy:.98,canopyZ:3.3,intake:"side",canard:1,winglet:.9,nose:1},
+ /* 13 Cobre Brasa */ {len:.98,rad:1.18,span:8.1,sweep:-2,chord:1.4,wingY:-.32,wingZ:-.4,tail:"twin",finH:1.2,eng:2,engX:.98,engR:1.36,canopy:.9,canopyZ:3.1,intake:"top",canard:0,winglet:.7,nose:.9},
+ /* 14 Limao Eletrico */ {len:1.18,rad:.8,span:6.6,sweep:-3.1,chord:.9,wingY:-.22,wingZ:-1.4,tail:"single",finH:1.28,eng:1,engX:0,engR:1.02,canopy:.86,canopyZ:4.4,intake:"side",canard:.9,winglet:1.1,nose:1.6},
+ /* 15 Galaxia Viva · premium */ {len:1.08,rad:1.02,flat:.8,span:9.2,sweep:-3,chord:1.7,wingY:-.36,wingZ:-.8,tail:"v",finH:.95,eng:2,engX:1.05,engR:1,canopy:.84,canopyZ:3.4,intake:"flush",canard:1,winglet:1.8,nose:1.4},
+ /* 16 Fenix Solar · premium */ {len:1.02,rad:1.06,span:9.8,sweep:-2.5,chord:1.25,wingY:-.05,wingZ:-.6,tail:"twin",finH:1.45,eng:2,engX:.84,engR:1.22,canopy:1.04,canopyZ:3.6,intake:"side",canard:1.2,winglet:2,nose:1.25}];
 function buildJet(cols,gearDown,teamCol,modelIdx){
   var M=JET_MODELS[clamp(modelIdx|0,0,JET_MODELS.length-1)]||JET_MODELS[0];
   var g=new THREE.Group();
@@ -3990,7 +4473,7 @@ function rebuildLobbyJet(dir){
   jetSwapDir=dir||0;jetSwapAt=performance.now();
   lobbyGroup.add(lobbyJet);}
 /* arrastar pra girar 360 */
-["dragZone","dragZone2","dragZone3"].forEach(function(id){
+["dragZone","dragZone2","dragZone3","dragZoneShop"].forEach(function(id){
   var el=$(id);if(!el)return;
   el.addEventListener("pointerdown",function(e){var vp=vPoint(e);
     lobbyDrag={x:vp.x,y:vp.y,id:e.pointerId,t:performance.now()};
@@ -4761,12 +5244,14 @@ function finishMatch(){
   G.rewarded=true;G.over=true;stopEngine();G.countdown=0;
   $("deadBanner").classList.remove("on");$("countdown").classList.remove("on");
   var won=teamMode()?G.score[me.team]>=10:(G.cause==="OBJETIVO CUMPRIDO!");
-  var coins=G.free?Math.min(300,50+Math.floor(G.time))
-    :500+(player?player.kills:0)*100+(teamMode()&&won?1000:0);
-  var storyBonus=0;
-  if(G.story>=0&&won){storyBonus=300;coins+=storyBonus;
-    if(G.story===me.storyPhase&&me.storyPhase<STORY.length)me.storyPhase++}
-  me.coins+=coins;stopNetSync();
+  var coins=G.free?Math.min(140,35+Math.floor(G.time/2))
+    :260+(player?player.kills:0)*45+(teamMode()&&won?450:0)+(won&&!teamMode()?150:0);
+  var storyBonus=0,gemsWon=0;
+  ensureMe();
+  if(won&&!G.free)gemsWon+=1;
+  if(G.story>=0&&won){storyBonus=200;coins+=storyBonus;
+    if(G.story===me.storyPhase&&me.storyPhase<STORY.length){me.storyPhase++;gemsWon+=3}}
+  me.coins+=coins;me.gems+=gemsWon;stopNetSync();
   me.points+=2;me.stats.matches++;if(won)me.stats.wins++;
   me.stats.kills+=player?player.kills:0;me.stats.deaths+=player?player.deaths:0;
   saveDB();refreshLobby();
@@ -4783,9 +5268,10 @@ function finishMatch(){
       :"Abates: "+(player?player.kills:0),
     teamMode()?"Teus abates: "+(player?player.kills:0):"Quedas: "+(player?player.deaths:0),
     "Tempo: "+String(Math.floor(el/60)).padStart(2,"0")+":"+String(el%60).padStart(2,"0"),
-    "Moedas ganhas: +"+fmtNum(coins)+"  (saldo "+fmtNum(me.coins)+")",
+    "Ouro ganho: +"+fmtNum(coins),
     "Pontos de oficina: +2  (total "+me.points+")"];
-  if(storyBonus)rows.push("História: fase vencida · bônus +"+storyBonus+" moedas");
+  if(gemsWon)rows.push("Gemas: +"+gemsWon+(G.story>=0&&won?" · fase vencida":" · vitória"));
+  if(storyBonus)rows.push("História: fase vencida · bônus +"+fmtNum(storyBonus)+" de ouro");
   if(G.free)rows.push("Voo livre: "+Math.floor(G.time)+"s no céu do deserto");
   $("resRows").innerHTML=rows.map(function(r,i){
     return '<div class="resRow'+(i>=3?" gold":"")+'">'+esc(r)+'</div>'}).join("");
@@ -5380,11 +5866,11 @@ function frame(now){
         setFlame(lobbyJet,.16,now*.001);}
       var portrait=VH()>VW();
       camera.up.set(0,1,0);
-      var inLobby=curScreen==="scrLobby";
-      var targetX=(inLobby&&!portrait)?2.1:0;
+      var inLobby=curScreen==="scrLobby",inShop=curScreen==="scrShop";
+      var targetX=portrait?0:inShop?-7.2:inLobby?2.1:0;
       lobbyGroup.position.x+=(targetX-lobbyGroup.position.x)*Math.min(1,dt*5);
-      camera.position.set(0,portrait?13:(inLobby?8.6:9),portrait?45:(inLobby?25.5:32));
-      camera.lookAt(lobbyGroup.position.x*.55,4.9,0);
+      camera.position.set(0,portrait?13:(inLobby?8.6:9),portrait?(inShop?60:45):(inLobby?25.5:inShop?29:32));
+      camera.lookAt(lobbyGroup.position.x*.55,inShop&&portrait?-2.6:4.9,0);
       if(camera.fov!==60){camera.fov=60;camera.updateProjectionMatrix()}}
     if(renderer&&(VW()!==lastRW||VH()!==lastRH))onResize();
     updateParticles(dt);
