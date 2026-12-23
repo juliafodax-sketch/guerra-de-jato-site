@@ -787,7 +787,7 @@ body:not(.forcedLandscape) .skinCard .jetIco{height:44px}}
     <button class="dockBtn" id="btnCofre" type="button">
       <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm8 3a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3.2a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6z"/></svg><span>Cofre</span></button>
   </div>
-  <div class="lobbyVer">v58</div>
+  <div class="lobbyVer">v59</div>
 
   <div id="dailyPop" class="hidden">
     <div class="dailyPopCard">
@@ -840,7 +840,7 @@ body:not(.forcedLandscape) .skinCard .jetIco{height:44px}}
             <button class="btn blue" id="btnCfgRotate" type="button">Virar tela</button>
           </div>
           <button class="btn red sheetWide" id="btnCfgLogout" type="button">Sair da conta</button>
-          <div class="sheetNote">Guerra de Jato · v58</div>
+          <div class="sheetNote">Guerra de Jato · v59</div>
         </div>
         <div class="sheetPane hidden" id="paneCofre">
           <div class="listCol" id="cofreList"></div>
@@ -2526,6 +2526,8 @@ function avatarHTML(name,bot){return '<span class="avatar" style="background:rad
   avatarColor(name)+' 65%)'+(bot?';border-color:#ffd26e':'')+'">'+esc(name.charAt(0).toUpperCase())+'</span>'}
 var enteringLobby=false;
 function enterLobby(){
+  /* entra sempre endireitado no angulo 3/4, girando devagar depois */
+  lobbyYaw=lobbyYawT=.7;lobbyVel=0;
   var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
   if(curScreen==="scrLogin"&&!enteringLobby&&!reduced){
     enteringLobby=true;var scr=$("scrLogin");scr.classList.add("leaving");
@@ -3030,6 +3032,9 @@ function footHTML(kind,i,owned,equipped){
 function openShop(){if(!me)return;ensureMe();
   shopTab="pinturas";
   if(previewSkin===null)previewSkin=me.skin;
+  /* jato endireitado no angulo 3/4 bonito ao entrar, nao no angulo
+     torto que o giro do lobby deixou; depois gira devagar sozinho */
+  lobbyYaw=lobbyYawT=.7;lobbyVel=0;
   renderShop();show("scrShop");lobbyIdle=0;}
 function shopPreviewHTML(){
   var i=previewSkin===null?me.skin:previewSkin;
@@ -3671,6 +3676,8 @@ var viewerJet=null,viewerOpen=false,viewerYaw=.7,viewerYawT=.7,viewerPitch=.32,v
   viewerDist=27,viewerDistT=27,viewerSpin=true,viewerIdle=0,viewerDrag=null,viewerPinch=0;
 var lobbyJet=null,lobbyYaw=.7,lobbyTilt=0,lobbyDrag=null,lobbyIdle=0,platformLights=[],platformLightMats=[];
 var lobbyYawT=.7,lobbyTiltT=0;
+/* enquadramento da camera do hangar, deslizando entre lobby e loja */
+var camFrame={y:9,z:32,lx:0,ly:4.9};
 var ringSpin=null,ringSpin2=null,ringMats=[],jetSwapDir=0,jetSwapAt=0,lobbyVel=0;
 function canvasTexture(w,h,draw){var c=document.createElement("canvas");c.width=w;c.height=h;
   draw(c.getContext("2d"),w,h);var t=new THREE.CanvasTexture(c);
@@ -5844,10 +5851,12 @@ function frame(now){
       camera.lookAt(0,0,0);
       if(camera.fov!==55){camera.fov=55;camera.updateProjectionMatrix()}
     }else{
+      var portrait=VH()>VW();
+      var inLobby=curScreen==="scrLobby",inShop=curScreen==="scrShop";
       lobbyIdle+=dt;
       if(!lobbyDrag){
         if(Math.abs(lobbyVel)>.03){lobbyYawT+=lobbyVel*dt;lobbyVel*=Math.exp(-dt*2.1)}
-        else if(lobbyIdle>1.6)lobbyYawT+=dt*.22;}
+        else if(lobbyIdle>1.6)lobbyYawT+=dt*(inShop?.16:.22);}
       /* o jato persegue o dedo com amortecimento: giro liso, sem travada */
       var damp=1-Math.exp(-dt*(lobbyDrag?16:7));
       lobbyYaw+=(lobbyYawT-lobbyYaw)*damp;
@@ -5857,20 +5866,43 @@ function frame(now){
         var swapK=clamp((now-jetSwapAt)/460,0,1);
         swapK=1-Math.pow(1-swapK,3);
         var jetScale=1.42*(.8+.2*enterK);
+        /* na loja a troca de pintura desliza pouco, sem sair da area
+           livre nem entrar torta atras do painel */
+        var swapTravel=inShop&&!portrait?3.5:15;
+        var swapTurn=inShop&&!portrait?.2:.55;
         lobbyJet.scale.setScalar(jetScale);
-        lobbyJet.rotation.y=lobbyYaw-(1-enterK)*1.15+(1-swapK)*jetSwapDir*.55;
+        lobbyJet.rotation.y=lobbyYaw-(1-enterK)*1.15+(1-swapK)*jetSwapDir*swapTurn;
         lobbyJet.rotation.x=0;
-        lobbyJet.position.x=(1-swapK)*jetSwapDir*15;
+        lobbyJet.rotation.z=0;
+        lobbyJet.position.x=(1-swapK)*jetSwapDir*swapTravel;
         /* cravado: rodas sempre encostadas na plataforma, girando 360 */
         lobbyJet.position.y=lobbyJet.userData.groundY*jetScale+.04;
         setFlame(lobbyJet,.16,now*.001);}
-      var portrait=VH()>VW();
       camera.up.set(0,1,0);
-      var inLobby=curScreen==="scrLobby",inShop=curScreen==="scrShop";
-      var targetX=portrait?0:inShop?-7.2:inLobby?2.1:0;
-      lobbyGroup.position.x+=(targetX-lobbyGroup.position.x)*Math.min(1,dt*5);
-      camera.position.set(0,portrait?13:(inLobby?8.6:9),portrait?(inShop?60:45):(inLobby?25.5:inShop?29:32));
-      camera.lookAt(lobbyGroup.position.x*.55,inShop&&portrait?-2.6:4.9,0);
+      var targetX=0,camY=9,camZ=32,lookX=0,lookY=4.9;
+      if(portrait){camY=13;camZ=inShop?60:45;lookY=inShop?-2.6:4.9}
+      else if(inLobby){targetX=2.1;camY=8.6;camZ=25.5;lookX=1.155}
+      else if(inShop){
+        /* jato inteiro no centro da area livre a esquerda do painel:
+           a largura real do painel manda no deslocamento e na distancia,
+           pra nao ficar cortado em nenhum angulo do giro */
+        var vw=VW(),panelW=Math.max(340,Math.min(620,vw*.54));
+        var stageW=Math.max(180,vw-36-panelW);
+        var ndcC=((12+stageW/2)/vw)*2-1;
+        var stageHalf=stageW/vw;
+        var tanH=Math.tan(Math.PI/6)*(vw/VH());
+        /* 18.5 = maior jato (nariz/asa) ja na escala do lobby, com folga */
+        camZ=clamp(18.5/(stageHalf*.92*tanH),34,52);
+        targetX=ndcC*camZ*tanH;
+        camY=10.2;lookY=3.7;}
+      var ck=Math.min(1,dt*5);
+      lobbyGroup.position.x+=(targetX-lobbyGroup.position.x)*ck;
+      camFrame.y+=(camY-camFrame.y)*ck;
+      camFrame.z+=(camZ-camFrame.z)*ck;
+      camFrame.lx+=(lookX-camFrame.lx)*ck;
+      camFrame.ly+=(lookY-camFrame.ly)*ck;
+      camera.position.set(0,camFrame.y,camFrame.z);
+      camera.lookAt(camFrame.lx,camFrame.ly,0);
       if(camera.fov!==60){camera.fov=60;camera.updateProjectionMatrix()}}
     if(renderer&&(VW()!==lastRW||VH()!==lastRH))onResize();
     updateParticles(dt);
